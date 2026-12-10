@@ -19,15 +19,11 @@ async function getEndpointStars() {
 export async function ProjectsSection() {
   const endpointStars = await getEndpointStars();
   return (
-    <section id="projects" aria-labelledby="projects-heading">
-      <div className="pixel-section-heading">
+    <section id="projects" aria-labelledby="projects-heading" className="portfolio-section">
+      <div className="portfolio-section-heading">
         <h2 id="projects-heading">Projects</h2>
-        <span className="pixel-section-line" aria-hidden="true" />
-        <span className="font-pixel text-xs uppercase tracking-[0.06em] text-muted-foreground">
-          {projects.length} BUILDS
-        </span>
       </div>
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+      <div className="flex flex-col gap-1">
         {projects.map((project, index) => (
           <AnimatedProject
             key={project.title}

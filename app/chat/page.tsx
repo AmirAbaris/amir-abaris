@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowLeftIcon } from "lucide-react";
 
 import { ChatView } from "@/components/chat/chat-view";
-import { PixelTopbar } from "@/components/pixel-topbar";
 import { profile } from "@/lib/profile-data";
 
 export const metadata: Metadata = {
@@ -13,15 +14,18 @@ export const metadata: Metadata = {
 
 export default function ChatPage() {
   return (
-    <div className="pixel-chat-shell flex h-dvh min-h-[28rem] flex-col">
-      <PixelTopbar mode="chat" />
-      <main
-        id="main"
-        className="pixel-chat-main mx-auto flex w-full max-w-[820px] min-h-0 flex-1 flex-col px-4 sm:px-6"
-      >
-        <h1 className="sr-only">Chat with Amir&apos;s AI clone</h1>
-        <ChatView />
-      </main>
-    </div>
+    <main id="main" className="portfolio-shell portfolio-chat-shell">
+      <header className="portfolio-header portfolio-chat-header">
+        <div>
+          <Link href="/" className="font-pixel text-[18px] font-medium tracking-[0.02em] text-foreground hover:underline">{profile.name}</Link>
+          <p className="mt-1 font-mono text-[13px] text-muted-foreground">{profile.noun}</p>
+        </div>
+        <nav aria-label="Page navigation">
+          <Link href="/" className="portfolio-quiet-link"><ArrowLeftIcon aria-hidden="true" className="size-3.5" /> Back to portfolio</Link>
+        </nav>
+      </header>
+      <h1 className="sr-only">Chat with Amir&apos;s AI clone</h1>
+      <div id="chat-content"><ChatView /></div>
+    </main>
   );
 }

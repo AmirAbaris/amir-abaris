@@ -62,14 +62,14 @@ export function ContributionGridInteractive({
   };
 
   return (
-    <div className="pixel-graph-wrapper">
+    <div className="portfolio-contribution-wrapper">
       <div
-        className="pixel-graph-scroll"
+        className="portfolio-graph-scroll"
         role="region"
         aria-label="GitHub contribution calendar"
         tabIndex={0}
       >
-        <div className="pixel-graph-months" aria-hidden="true">
+        <div className="portfolio-months" aria-hidden="true">
           {activity.days.map((day, index) => {
             const currentDate = new Date(`${day.date}T00:00:00Z`);
             const month = currentDate.getUTCMonth();
@@ -98,12 +98,12 @@ export function ContributionGridInteractive({
         </div>
 
         <div
-          className="pixel-graph-grid"
+          className="portfolio-graph"
           role="grid"
           aria-label={`${activity.total.toLocaleString("en-US")} contributions in the last year`}
         >
           {Array.from({ length: weekdayOffset }, (_, index) => (
-            <span key={`padding-${index}`} className="size-[10px]" aria-hidden="true" />
+            <span key={`padding-${index}`} className="portfolio-graph-empty" aria-hidden="true" />
           ))}
 
           {activity.days.map((day, index) => {
@@ -116,7 +116,7 @@ export function ContributionGridInteractive({
                 key={day.date}
                 id={`${gridId}-cell-${day.date}`}
                 type="button"
-                className={`pixel-graph-cell pixel-graph-level-${day.level} ${
+                className={`portfolio-graph-cell portfolio-graph-level-${day.level} ${
                   isDimmed ? "is-dimmed" : ""
                 } ${isHighlighted ? "is-highlighted" : ""} ${isActive ? "is-active" : ""}`}
                 aria-label={day.label}
@@ -132,41 +132,33 @@ export function ContributionGridInteractive({
         </div>
       </div>
 
-      <div className="pixel-graph-footer">
-        <div className="pixel-graph-status" aria-live="polite">
+      <div className="portfolio-graph-footer">
+        <div className="portfolio-graph-status" aria-live="polite">
           {activeDay ? (
-            <span className="inline-flex flex-wrap items-center gap-2">
+            <span className="portfolio-graph-status-active">
               <span
-                className={`inline-block size-2.5 shrink-0 border border-border-strong/30 pixel-graph-level-${activeDay.level}`}
+                className={`portfolio-graph-level-dot portfolio-graph-level-${activeDay.level}`}
                 aria-hidden="true"
               />
-              <strong className="font-pixel text-xs text-foreground">
-                {activeDay.count === 0 ? "0" : activeDay.count} contribution
-                {activeDay.count === 1 ? "" : "s"}
-              </strong>
-              <span className="font-mono text-xs text-muted-foreground">
-                on {formatDate(activeDay.date)}
-              </span>
+              <strong className="text-foreground">
+                {activeDay.count === 0 ? "No" : activeDay.count} contribution{activeDay.count === 1 ? "" : "s"}
+              </strong>{" "}
+              on {formatDate(activeDay.date)}
             </span>
           ) : (
-            <span className="inline-flex flex-wrap items-center gap-2">
-              <strong className="font-pixel text-xs text-foreground">
-                {activity.total.toLocaleString("en-US")}
-              </strong>
-              <span className="font-mono text-xs text-muted-foreground">
-                contributions in the last year
-              </span>
+            <span className="text-muted-foreground">
+              {activity.total.toLocaleString("en-US")} contributions in the last year
             </span>
           )}
         </div>
 
-        <div className="pixel-graph-legend" aria-label="Contribution activity legend">
-          <span className="mr-1 font-pixel text-[10px] uppercase tracking-[0.06em]">Less</span>
+        <div className="portfolio-graph-legend" aria-label="Contribution activity legend">
+          <span className="portfolio-graph-legend-label">Less</span>
           {[0, 1, 2, 3, 4].map((level) => (
             <button
               key={level}
               type="button"
-              className={`pixel-graph-legend-cell pixel-graph-level-${level} ${
+              className={`portfolio-graph-legend-cell portfolio-graph-level-${level} ${
                 hoveredLevel === level ? "is-active" : ""
               }`}
               aria-label={`Highlight level ${level} days`}
@@ -176,7 +168,7 @@ export function ContributionGridInteractive({
               onBlur={() => setHoveredLevel(null)}
             />
           ))}
-          <span className="ml-1 font-pixel text-[10px] uppercase tracking-[0.06em]">More</span>
+          <span className="portfolio-graph-legend-label">More</span>
         </div>
       </div>
     </div>

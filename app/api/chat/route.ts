@@ -1,4 +1,4 @@
-import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
+import { createGoogle } from "@ai-sdk/google";
 import { convertToModelMessages, streamText, type UIMessage } from "ai";
 
 import { profile } from "@/lib/profile-data";
@@ -9,17 +9,7 @@ const MAX_MESSAGES = 20;
 const MAX_MESSAGE_LENGTH = 2000;
 const MAX_BODY_BYTES = 50_000;
 
-const openrouter = createOpenAICompatible({
-  name: "openrouter",
-  baseURL: "https://openrouter.ai/api/v1",
-  apiKey: process.env.OPENROUTER_API_KEY,
-  headers: {
-    "HTTP-Referer": process.env.NEXT_PUBLIC_SITE_URL ?? "",
-    "X-Title": `${profile.name} Portfolio`,
-  },
-});
-
-const MODEL = process.env.OPENROUTER_MODEL || "openrouter/free";
+const MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
 
 function lastUserText(messages: UIMessage[]) {
   const lastUser = [...messages].reverse().find((message) => message.role === "user");
@@ -31,7 +21,8 @@ function lastUserText(messages: UIMessage[]) {
 }
 
 export async function POST(req: Request) {
-  if (!process.env.OPENROUTER_API_KEY) {
+  const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_GENERATIVE_AI_API_KEY;
+  if (!apiKey) {
     return Response.json(
       { error: "Chat is unavailable because the model API key is not configured." },
       { status: 503 },
@@ -91,8 +82,10 @@ Work experience is the most important topic. When asked about it, always name th
 Context about ${profile.name}:
 ${context}`;
 
+  const google = createGoogle({ apiKey });
+
   const result = streamText({
-    model: openrouter(MODEL),
+    model: google(MODEL),
     system,
     messages: await convertToModelMessages(messages),
   });

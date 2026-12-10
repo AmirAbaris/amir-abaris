@@ -9,7 +9,7 @@ const MAX_MESSAGES = 20;
 const MAX_MESSAGE_LENGTH = 2000;
 const MAX_BODY_BYTES = 50_000;
 
-const MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+const MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
 
 function lastUserText(messages: UIMessage[]) {
   const lastUser = [...messages].reverse().find((message) => message.role === "user");

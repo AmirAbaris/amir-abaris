@@ -1,128 +1,82 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
-import { BriefcaseBusinessIcon, ChevronDownIcon } from "lucide-react";
+import { useState } from "react";
+import { ChevronDownIcon } from "lucide-react";
 
 import { MetricText } from "@/components/metric-text";
 import { experiences } from "@/lib/site-data";
 
 export function ExperienceSection() {
-  const [expanded, setExpanded] = useState(false);
-  const timelineRef = useRef<HTMLDivElement>(null);
-  const detailsRef = useRef<HTMLDivElement>(null);
-  const [heights, setHeights] = useState<{ compact: number; detailed: number } | null>(null);
-
-  useLayoutEffect(() => {
-    const timeline = timelineRef.current;
-    const details = detailsRef.current;
-    if (!timeline || !details) return;
-
-    const measure = () => {
-      const compact = Math.ceil(timeline.getBoundingClientRect().height);
-      const detailed = Math.ceil(details.getBoundingClientRect().height);
-      setHeights((current) =>
-        current?.compact === compact && current.detailed === detailed
-          ? current
-          : { compact, detailed }
-      );
-    };
-
-    const observer = new ResizeObserver(measure);
-    observer.observe(timeline);
-    observer.observe(details);
-    measure();
-    return () => observer.disconnect();
-  }, []);
+  const [expanded, setExpanded] = useState(true);
 
   return (
-    <section id="experience" aria-labelledby="experience-heading" className="portfolio-section">
-      <div className="portfolio-section-heading">
+    <section id="experience" aria-labelledby="experience-heading">
+      <div className="pixel-section-heading">
         <h2 id="experience-heading">Experience</h2>
+        <span className="pixel-section-line" aria-hidden="true" />
         <button
           type="button"
-          className="portfolio-quiet-link portfolio-clickable"
+          className="pixel-btn pixel-btn-secondary h-7 px-2.5 text-[11px]"
           aria-expanded={expanded}
-          aria-controls="experience-details"
+          aria-controls="experience-timeline"
           onClick={() => setExpanded((value) => !value)}
         >
-          {expanded ? "See less" : "See more"}
+          <span>{expanded ? "Compact" : "Full Log"}</span>
           <ChevronDownIcon
             aria-hidden="true"
-            className={`size-3 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-              expanded ? "rotate-180" : ""
-            }`}
+            className={`size-3 transition-transform duration-150 ${expanded ? "rotate-180" : ""}`}
+            strokeWidth={2}
           />
         </button>
       </div>
 
-      <div
-        className={`portfolio-experience-panels ${expanded ? "is-expanded" : ""}`}
-        style={heights ? { height: expanded ? heights.detailed : heights.compact } : undefined}
+      <ol
+        id="experience-timeline"
+        className="relative flex flex-col gap-5 pl-6 before:absolute before:top-4 before:bottom-4 before:left-[5px] before:w-[2px] before:bg-border"
       >
-        <div
-          ref={timelineRef}
-          className="portfolio-experience-panel"
-          aria-hidden={expanded}
-          inert={expanded}
-        >
-          <ol className="portfolio-timeline">
-            {experiences.map((experience, index) => (
-              <li key={experience.company} className="portfolio-timeline-item">
-                <span
-                  className={`portfolio-timeline-dot ${
-                    index === 0 ? "portfolio-timeline-dot-current" : ""
-                  }`}
-                  aria-hidden="true"
-                />
-                <div className="portfolio-timeline-title">
-                  <span className="portfolio-mini-icon">
-                    <BriefcaseBusinessIcon
-                      aria-hidden="true"
-                      className="size-3.5"
-                      strokeWidth={1.6}
-                    />
-                  </span>
-                  <span>{experience.company}</span>
-                </div>
-                <p className="mt-1.5 text-xs text-muted-foreground">{experience.duration}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
+        {experiences.map((experience, index) => (
+          <li key={experience.company} className="relative">
+            <span
+              className={`absolute top-5 -left-6 size-3 border-2 border-background ${
+                index === 0 ? "bg-signal" : "bg-border-strong"
+              }`}
+              aria-hidden="true"
+            />
+            <article className="pixel-panel p-5">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h3 className="font-pixel text-sm text-foreground sm:text-base">
+                  {experience.title}
+                </h3>
+                <span className="font-mono text-xs tabular-nums text-muted-foreground">
+                  {experience.duration}
+                </span>
+              </div>
 
-        <div
-          ref={detailsRef}
-          id="experience-details"
-          className="portfolio-experience-panel"
-          aria-hidden={!expanded}
-          inert={!expanded}
-        >
-          <div className="portfolio-experience-details">
-            {experiences.map((experience) => (
-              <article key={experience.company} className="portfolio-experience-entry">
-                <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
-                  <div>
-                    <h3 className="text-sm font-medium text-foreground">
-                      {experience.title}{" "}
-                      <span className="text-muted-foreground">· {experience.company}</span>
-                    </h3>
-                    <p className="mt-1 text-xs text-muted-foreground">
-                      {experience.duration} · {experience.location}
-                    </p>
-                  </div>
-                </div>
-                <ul className="mt-2.5 flex flex-col gap-1.5 pl-4 text-[13px] leading-[1.55] text-muted-foreground marker:text-foreground list-disc">
+              <p className="mt-1 font-mono text-xs text-muted-foreground">
+                <span className="font-semibold text-foreground/85">{experience.company}</span>
+                {" · "}
+                {experience.location}
+              </p>
+
+              {expanded ? (
+                <ul className="mt-3.5 space-y-2 border-t-2 border-dashed border-border pt-3.5 text-[13px] leading-[1.6] text-muted-foreground">
                   {experience.achievements.map((achievement) => (
-                    <li key={achievement}>
-                      <MetricText>{achievement}</MetricText>
+                    <li key={achievement} className="flex items-start gap-2.5">
+                      <span
+                        className="mt-2 size-1.5 shrink-0 bg-foreground"
+                        aria-hidden="true"
+                      />
+                      <span>
+                        <MetricText>{achievement}</MetricText>
+                      </span>
                     </li>
                   ))}
                 </ul>
-              </article>
-            ))}
-          </div>
-        </div>
-      </div>
+              ) : null}
+            </article>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }

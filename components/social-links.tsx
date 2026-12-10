@@ -1,10 +1,7 @@
-"use client";
-
 import type { SVGProps } from "react";
 import Link from "next/link";
-import { FileTextIcon, GithubIcon, LinkedinIcon, MailIcon } from "lucide-react";
+import { ArrowUpRightIcon, FileTextIcon, GithubIcon, LinkedinIcon, MailIcon } from "lucide-react";
 
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { profile } from "@/lib/profile-data";
 
 function XLogo(props: SVGProps<SVGSVGElement>) {
@@ -15,48 +12,43 @@ function XLogo(props: SVGProps<SVGSVGElement>) {
   );
 }
 
-const links = [
+const socialItems = [
   { label: "GitHub", href: profile.links.github, icon: GithubIcon },
   { label: "LinkedIn", href: profile.links.linkedin, icon: LinkedinIcon },
   { label: "X", href: profile.links.x, icon: XLogo },
   { label: "Email", href: `mailto:${profile.email}`, icon: MailIcon },
-  { label: "Résumé", href: profile.links.resume, icon: FileTextIcon },
 ] as const;
 
 export function SocialLinks() {
   return (
-    <nav aria-label="Social links" className="flex items-center gap-0 sm:gap-2">
-      <TooltipProvider delayDuration={200}>
-        {links.map(({ label, href, icon: Icon }) => (
-          <div key={label} className={label === "Résumé" ? "portfolio-resume-link" : undefined}>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Link
-                  href={href}
-                  aria-label={label}
-                  target={href.startsWith("http") ? "_blank" : undefined}
-                  rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-                  className="portfolio-icon-link"
-                >
-                  <Icon aria-hidden="true" className="size-[15px]" strokeWidth={1.8} />
-                  {label === "Résumé" ? <span className="portfolio-resume-mobile-label" aria-hidden="true">Resume</span> : null}
-                </Link>
-              </TooltipTrigger>
-              <TooltipContent side="bottom" sideOffset={8} className="rounded-[5px] px-2 py-1 text-[11px]">
-                {label}
-              </TooltipContent>
-            </Tooltip>
-            {label === "Résumé" ? (
-              <span className="portfolio-resume-note" aria-hidden="true">
-                <span>My resume</span>
-                <svg viewBox="0 0 76 40" fill="none">
-                  <path d="M3 19C21 12 44 11 55 18C62 22 63 28 60 35M54 29L60 36L67 29" />
-                </svg>
-              </span>
-            ) : null}
-          </div>
-        ))}
-      </TooltipProvider>
+    <nav aria-label="Social and resume links" className="grid grid-cols-2 gap-2">
+      {socialItems.map(({ label, href, icon: Icon }) => {
+        const isExternal = href.startsWith("http");
+        return (
+          <Link
+            key={label}
+            href={href}
+            target={isExternal ? "_blank" : undefined}
+            rel={isExternal ? "noopener noreferrer" : undefined}
+            className="pixel-btn pixel-btn-secondary justify-start px-3 py-2 text-[11px]"
+          >
+            <Icon aria-hidden="true" className="size-3.5 shrink-0" strokeWidth={1.8} />
+            <span>{label}</span>
+          </Link>
+        );
+      })}
+      <Link
+        href={profile.links.resume}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="pixel-btn pixel-btn-primary col-span-2 justify-between px-3 py-2 text-[11px]"
+      >
+        <span className="inline-flex items-center gap-2">
+          <FileTextIcon aria-hidden="true" className="size-3.5 shrink-0" strokeWidth={1.8} />
+          <span>Résumé / CV</span>
+        </span>
+        <ArrowUpRightIcon aria-hidden="true" className="size-3.5 shrink-0" />
+      </Link>
     </nav>
   );
 }

@@ -2,7 +2,7 @@
 
 import type { SVGProps } from "react";
 import Link from "next/link";
-import { FileTextIcon, GithubIcon, LinkedinIcon, MailIcon } from "lucide-react";
+import { FileTextIcon, GithubIcon, LinkedinIcon, MailIcon, YoutubeIcon } from "lucide-react";
 
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -20,6 +20,7 @@ const links = [
   { label: "GitHub", href: profile.links.github, icon: GithubIcon },
   { label: "LinkedIn", href: profile.links.linkedin, icon: LinkedinIcon },
   { label: "X", href: profile.links.x, icon: XLogo },
+  { label: "YouTube", href: profile.links.youtube, icon: YoutubeIcon },
   { label: "Email", href: `mailto:${profile.email}`, icon: MailIcon },
   { label: "Résumé", href: profile.links.resume, icon: FileTextIcon },
 ] as const;

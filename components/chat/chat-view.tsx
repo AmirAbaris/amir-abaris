@@ -78,9 +78,9 @@ export function ChatView() {
       {isEmpty ? (
         <div className="portfolio-chat-welcome flex min-h-0 flex-1 flex-col overflow-y-auto px-1 pb-7">
           <div className="portfolio-chat-intro mt-auto">
-            <span className="portfolio-chat-eyebrow">A CONVERSATION WITH MY WORK</span>
-            <p className="portfolio-chat-title">Chat with {profile.name.split(" ")[0]}&apos;s AI clone</p>
-            <p>Ask about my full-stack experience, open-source tools, AI/RAG builds, or the roles I&apos;m looking for.</p>
+            <span className="portfolio-chat-eyebrow">INTERACTIVE PORTFOLIO</span>
+            <p className="portfolio-chat-title">Ask {profile.name.split(" ")[0]}&apos;s AI</p>
+            <p>Ask about my products, architecture choices, AI/RAG builds, or the roles I&apos;m open to.</p>
           </div>
           <div className="flex flex-wrap gap-2">
             {starterPrompts.map((prompt) => (

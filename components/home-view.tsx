@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRightIcon, MessageCircleIcon } from "lucide-react";
+import { ArrowRightIcon, ArrowUpRightIcon } from "lucide-react";
 
 import { ContributionGrid } from "@/components/contribution-grid";
 import { BrandMark } from "@/components/brand-mark";
@@ -30,13 +30,14 @@ export function HomeView() {
         </p>
       </div>
 
-      <div className="mt-6 flex flex-wrap items-center gap-2">
-        <Link href={`mailto:${profile.email}`} className="portfolio-button portfolio-button-primary">
-          Get in touch
+      <div className="mt-6 flex flex-wrap items-center gap-3">
+        <Link href="/chat" className="portfolio-button portfolio-button-ai">
+          <span className="portfolio-ai-dot" aria-hidden="true" />
+          <span>Ask my AI</span>
+          <ArrowRightIcon aria-hidden="true" className="portfolio-ai-arrow size-3.5" />
         </Link>
-        <Link href="/chat" className="portfolio-button portfolio-button-secondary">
-          <MessageCircleIcon aria-hidden="true" className="size-3.5" />
-          Chat with my AI clone
+        <Link href={`mailto:${profile.email}`} className="portfolio-button portfolio-button-secondary">
+          Get in touch
         </Link>
       </div>
 
@@ -63,7 +64,6 @@ export function HomeView() {
         </Link>
       </footer>
       <div className="portfolio-signoff">
-        <p className="portfolio-credit">Design inspired by <a href="https://maxkatz.me/" target="_blank" rel="noopener noreferrer">Max Katz</a>.</p>
         <BrandMark className="portfolio-footer-mark" />
       </div>
     </main>

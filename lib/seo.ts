@@ -3,13 +3,13 @@ import { skillGroups } from "@/lib/skills-data";
 
 export const seoConfig = {
   name: "Amir Mahdi Zarei Nejad",
-  title: "Amir Mahdi Zarei Nejad | Full-Stack Developer",
+  title: "Amir Mahdi Zarei Nejad | Software Engineer",
   titleTemplate: "%s | Amir Mahdi Zarei Nejad",
   description:
-    "Full-Stack Developer with 2+ years of production experience shipping end-to-end web platforms, APIs, and developer tools across TypeScript, Next.js, Node.js, Python/FastAPI, Go, PostgreSQL, and verification-first agentic workflows.",
+    "Software Engineer building and shipping products end to end—from web platforms and APIs to AI agents and open-source tools across TypeScript, Next.js, Node.js, Python/FastAPI, Go, and PostgreSQL.",
   locale: "en_US",
   category: "technology",
-  jobTitle: "Full-Stack Developer",
+  jobTitle: "Software Engineer",
   location: {
     city: "Karaj",
     country: "Iran",

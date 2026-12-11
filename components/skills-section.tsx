@@ -14,6 +14,8 @@ import type { LucideIcon } from "lucide-react";
 
 import { skillGroups, skillIcons } from "@/lib/skills-data";
 
+const coloredSkillIcons = new Set(["reactnative", "zustand", "nativewind", "docker", "tanstackquery"]);
+
 export function SkillsSection() {
   const fallbackIcons: Record<string, LucideIcon> = {
     "Design Systems": LayersIcon,
@@ -42,7 +44,14 @@ export function SkillsSection() {
               {group.skills.map((skill) => (
                 <span key={skill} className="portfolio-skill-chip">
                   {skillIcons[skill] ? (
-                    <Image src={`/icons/skills/${skillIcons[skill]}.svg`} alt="" aria-hidden="true" width={18} height={18} className="portfolio-skill-icon" />
+                    <Image
+                      src={`/icons/skills/${skillIcons[skill]}.svg`}
+                      alt=""
+                      aria-hidden="true"
+                      width={16}
+                      height={16}
+                      className={`portfolio-skill-icon ${coloredSkillIcons.has(skillIcons[skill]) ? "" : "dark:invert"}`}
+                    />
                   ) : (() => {
                     const Icon = fallbackIcons[skill] ?? CircleHelpIcon;
                     return <Icon aria-hidden="true" className="portfolio-skill-icon-fallback" />;

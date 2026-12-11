@@ -20,10 +20,10 @@ export function EducationSection() {
                   strokeWidth={1.6}
                 />
               </span>
-              <span>{education.institution}</span>
+              <span className="font-pixel text-[13px]">{education.institution}</span>
               <span className="text-muted-foreground">· {education.degree}</span>
             </h3>
-            <p className="mt-1.5 pl-[33px] text-xs text-muted-foreground">
+            <p className="mt-1.5 pl-[33px] font-mono text-[11px] text-muted-foreground">
               {education.duration} · {education.location}
             </p>
           </div>

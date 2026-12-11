@@ -13,7 +13,7 @@ const components: Components = {
     </a>
   ),
   code: ({ children }) => (
-    <code className="rounded bg-foreground/10 px-1 py-0.5 font-mono text-xs">{children}</code>
+    <code className="rounded-none border border-border bg-muted px-1 py-0.5 font-mono text-xs">{children}</code>
   ),
 };
 

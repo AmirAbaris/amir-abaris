@@ -57,13 +57,13 @@ export function AnimatedProject({
         >
           <span className="portfolio-project-icon"><Icon aria-hidden="true" className="size-[17px]" strokeWidth={1.7} /></span>
           <span className="min-w-0 flex-1">
-            <span className="portfolio-project-title block text-sm font-medium text-foreground">{project.title}</span>
+            <span className="portfolio-project-title font-pixel block text-[13px] font-medium text-foreground">{project.title}</span>
             <span className="block text-[13px] leading-5 text-muted-foreground">{project.tagline}</span>
           </span>
           {stars !== null && stars > 0 ? (
             <span className="portfolio-project-stars" aria-label={`${stars} GitHub stars`}><StarIcon aria-hidden="true" className="size-3.5" />{stars}</span>
           ) : null}
-          <span className="text-xs tabular-nums text-muted-foreground">{project.year}</span>
+          <span className="font-mono text-[11px] tabular-nums text-muted-foreground">{project.year}</span>
           <ChevronDownIcon aria-hidden="true" className="portfolio-project-chevron size-4" strokeWidth={1.7} />
         </button>
       </h3>

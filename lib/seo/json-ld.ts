@@ -11,6 +11,7 @@ export function buildHomeJsonLd() {
     seoConfig.links.github,
     seoConfig.links.linkedin,
     seoConfig.links.x,
+    seoConfig.links.youtube,
     seoConfig.links.resume,
   ];
 

@@ -6,14 +6,14 @@
  */
 export const profile = {
   name: "Amir Mahdi Zarei Nejad",
-  noun: "Full-Stack Developer",
+  noun: "Software Engineer",
   stackLine: "TypeScript · Node.js · Next.js · PostgreSQL · Python · Go",
 
   /**
    * The "who am I" answer.
    */
   summary:
-    "A Full-Stack Developer with 2+ years of production experience who treats agentic velocity as a verification discipline: strict proof gates, deterministic checks, and system design built to scale. After starting in frontend (React, Next.js, Angular, React Native), I ship high-cadence PRs end to end across TypeScript, Node.js, Python/FastAPI, Go, and PostgreSQL into live web platforms, APIs, and npm packages.",
+    "I build and ship products end to end—from web platforms and APIs to AI agents and open-source tools. I work natively with AI to move fast, backed by the systems thinking to keep what ships solid.",
 
   location: "Karaj, Iran",
   phone: "+98 990 809 7789",
@@ -29,6 +29,7 @@ export const profile = {
     github: "https://github.com/AmirAbaris",
     linkedin: "https://www.linkedin.com/in/amir-mahdi-zarei-nejad-40005526a",
     x: "https://x.com/abaris_aa",
+    youtube: "https://www.youtube.com/@abaris-aa",
     resume:
       "https://7lg03ct7vc.ufs.sh/f/PyyzXFE2HKsLeukmxFfz3uvjGkPSI9OpnRLAoZmrJKwQTiXb",
   },

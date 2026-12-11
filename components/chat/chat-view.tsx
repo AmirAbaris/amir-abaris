@@ -78,9 +78,9 @@ export function ChatView() {
       {isEmpty ? (
         <div className="portfolio-chat-welcome flex min-h-0 flex-1 flex-col overflow-y-auto px-1 pb-7">
           <div className="portfolio-chat-intro mt-auto">
-            <span className="portfolio-chat-eyebrow">A CONVERSATION WITH MY WORK</span>
-            <p className="portfolio-chat-title">Chat with {profile.name.split(" ")[0]}&apos;s AI clone</p>
-            <p>Ask about my full-stack experience, open-source tools, AI/RAG builds, or the roles I&apos;m looking for.</p>
+            <span className="portfolio-chat-eyebrow">INTERACTIVE PORTFOLIO</span>
+            <p className="portfolio-chat-title">Ask {profile.name.split(" ")[0]}&apos;s AI</p>
+            <p>Ask about my products, architecture choices, AI/RAG builds, or the roles I&apos;m open to.</p>
           </div>
           <div className="flex flex-wrap gap-2">
             {starterPrompts.map((prompt) => (
@@ -89,7 +89,7 @@ export function ChatView() {
                 type="button"
                 variant="outline"
                 size="sm"
-                className="h-auto min-h-8 rounded-[5px] px-3 py-1.5 text-xs font-normal text-muted-foreground shadow-none hover:text-foreground"
+                className="h-auto min-h-8 rounded-none border-border bg-card px-3 py-1.5 font-mono text-xs font-normal text-muted-foreground shadow-[2px_2px_0px_var(--pixel-shadow)] hover:text-foreground"
                 onClick={() => submit(prompt)}
               >
                 {prompt}
@@ -129,7 +129,7 @@ export function ChatView() {
                               message.role === "user" ? "default" : "outline"
                             }
                           >
-                            <BubbleContent className="rounded-[6px] px-3 py-2.5">
+                            <BubbleContent className="rounded-none px-3 py-2.5">
                               {message.role === "assistant" ? (
                                 <MessageMarkdown text={text} />
                               ) : (
@@ -195,7 +195,7 @@ export function ChatView() {
             submit(input);
           }}
         >
-          <InputGroup className="h-11 rounded-[6px] border-border bg-background shadow-[0_1px_2px_oklch(0_0_0_/_0.04)]">
+          <InputGroup className="h-11 rounded-none">
             <InputGroupInput
               placeholder="Ask me anything about my work…"
               aria-label="Ask about Amir's work"

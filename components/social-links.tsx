@@ -2,9 +2,10 @@
 
 import type { SVGProps } from "react";
 import Link from "next/link";
-import { FileTextIcon, GithubIcon, LinkedinIcon, MailIcon } from "lucide-react";
+import { FileTextIcon, GithubIcon, LinkedinIcon, MailIcon, YoutubeIcon } from "lucide-react";
 
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { profile } from "@/lib/profile-data";
 
 function XLogo(props: SVGProps<SVGSVGElement>) {
@@ -19,6 +20,7 @@ const links = [
   { label: "GitHub", href: profile.links.github, icon: GithubIcon },
   { label: "LinkedIn", href: profile.links.linkedin, icon: LinkedinIcon },
   { label: "X", href: profile.links.x, icon: XLogo },
+  { label: "YouTube", href: profile.links.youtube, icon: YoutubeIcon },
   { label: "Email", href: `mailto:${profile.email}`, icon: MailIcon },
   { label: "Résumé", href: profile.links.resume, icon: FileTextIcon },
 ] as const;
@@ -42,20 +44,21 @@ export function SocialLinks() {
                   {label === "Résumé" ? <span className="portfolio-resume-mobile-label" aria-hidden="true">Resume</span> : null}
                 </Link>
               </TooltipTrigger>
-              <TooltipContent side="bottom" sideOffset={8} className="rounded-[5px] px-2 py-1 text-[11px]">
+              <TooltipContent side="bottom" sideOffset={8} className="px-2 py-1 text-[11px]">
                 {label}
               </TooltipContent>
             </Tooltip>
             {label === "Résumé" ? (
               <span className="portfolio-resume-note" aria-hidden="true">
                 <span>My resume</span>
-                <svg viewBox="0 0 76 40" fill="none">
-                  <path d="M3 19C21 12 44 11 55 18C62 22 63 28 60 35M54 29L60 36L67 29" />
+                <svg viewBox="0 0 54 26" fill="none">
+                  <path d="M4 11 H39 V22 M35 18 L39 22 L43 18" />
                 </svg>
               </span>
             ) : null}
           </div>
         ))}
+        <ThemeToggle />
       </TooltipProvider>
     </nav>
   );

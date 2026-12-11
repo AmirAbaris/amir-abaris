@@ -1,27 +1,28 @@
 import type { Metadata, Viewport } from "next";
-import { Geist_Mono, Instrument_Sans, Inter } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { getSiteUrl, seoConfig } from "@/lib/seo";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
+const geist = Geist({
+  subsets: ["latin"],
+  variable: "--font-sans",
+});
 
 const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
   subsets: ["latin"],
+  variable: "--font-geist-mono",
 });
 
-/**
- * Display face for the name and section headings only, never body copy.
- *
- * Sturdier than a high-contrast serif at heading sizes, while still reading as
- * a deliberate choice rather than the Next.js default.
- */
-const instrumentSans = Instrument_Sans({
-  variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["500", "600"],
+const geistPixel = localFont({
+  src: "./fonts/geist-pixel.woff2",
+  variable: "--font-pixel",
+  weight: "400 700",
+  display: "swap",
 });
+
+const themeInitScript = `(function(){try{if(localStorage.getItem("theme")==="light"){document.documentElement.classList.remove("dark");}}catch(e){}})();`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
@@ -79,7 +80,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#060606" },
+    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
+  ],
 };
 
 export default function RootLayout({
@@ -88,12 +92,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={cn("font-sans", inter.variable)}>
-      <body
-        className={`${geistMono.variable} ${instrumentSans.variable} antialiased`}
-      >
-        {children}
-      </body>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={cn("dark font-sans", geist.variable, geistMono.variable, geistPixel.variable)}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body className="antialiased">{children}</body>
     </html>
   );
 }

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRightIcon, MessageCircleIcon } from "lucide-react";
+import { ArrowRightIcon, ArrowUpRightIcon } from "lucide-react";
 
 import { ContributionGrid } from "@/components/contribution-grid";
 import { BrandMark } from "@/components/brand-mark";
@@ -15,10 +15,10 @@ export function HomeView() {
     <main id="main" className="portfolio-shell">
       <header id="top" className="portfolio-header">
         <div>
-          <h1 className="text-[15px] font-semibold tracking-[-0.015em] text-foreground">
+          <h1 className="font-pixel text-[18px] font-medium tracking-[0.02em] text-foreground">
             {profile.name}
           </h1>
-          <p className="mt-1 text-[15px] text-muted-foreground">{profile.noun}</p>
+          <p className="mt-1 font-mono text-[13px] text-muted-foreground">{profile.noun}</p>
         </div>
 
         <SocialLinks />
@@ -30,13 +30,14 @@ export function HomeView() {
         </p>
       </div>
 
-      <div className="mt-6 flex flex-wrap items-center gap-2">
-        <Link href={`mailto:${profile.email}`} className="portfolio-button portfolio-button-primary">
-          Get in touch
+      <div className="mt-6 flex flex-wrap items-center gap-3">
+        <Link href="/chat" className="portfolio-button portfolio-button-ai">
+          <span className="portfolio-ai-dot" aria-hidden="true" />
+          <span>Ask my AI</span>
+          <ArrowRightIcon aria-hidden="true" className="portfolio-ai-arrow size-3.5" />
         </Link>
-        <Link href="/chat" className="portfolio-button portfolio-button-secondary">
-          <MessageCircleIcon aria-hidden="true" className="size-3.5" />
-          Chat with my AI clone
+        <Link href={`mailto:${profile.email}`} className="portfolio-button portfolio-button-secondary">
+          Get in touch
         </Link>
       </div>
 
@@ -50,7 +51,7 @@ export function HomeView() {
 
       <footer id="contact" className="portfolio-footer">
         <div>
-          <h2 className="text-[15px] font-semibold text-foreground">Let&apos;s talk</h2>
+          <h2 className="font-pixel text-[15px] font-medium text-foreground">Let&apos;s talk</h2>
           <p className="mt-1 text-sm text-muted-foreground">
             {profile.availability.open
               ? profile.availability.label
@@ -63,7 +64,6 @@ export function HomeView() {
         </Link>
       </footer>
       <div className="portfolio-signoff">
-        <p className="portfolio-credit">Design inspired by <a href="https://maxkatz.me/" target="_blank" rel="noopener noreferrer">Max Katz</a>.</p>
         <BrandMark className="portfolio-footer-mark" />
       </div>
     </main>

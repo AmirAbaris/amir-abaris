@@ -33,7 +33,6 @@ export function HomeView() {
 
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <Link href="/chat" className="portfolio-button portfolio-button-ai">
-          <span className="portfolio-ai-dot" aria-hidden="true" />
           <span>Ask my AI</span>
           <ArrowRightIcon aria-hidden="true" className="portfolio-ai-arrow size-3.5" />
         </Link>

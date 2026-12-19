@@ -351,13 +351,6 @@
     box-shadow: 1px 1px 0px var(--ring);
   }
 
-  .portfolio-ai-dot {
-    width: 6px;
-    height: 6px;
-    flex: none;
-    background: var(--ring);
-  }
-
   .portfolio-ai-arrow {
     transition: transform 80ms steps(2);
   }

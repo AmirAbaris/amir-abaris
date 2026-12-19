@@ -5,6 +5,7 @@ import { ContributionGrid } from "@/components/contribution-grid";
 import { BrandMark } from "@/components/brand-mark";
 import { EducationSection } from "@/components/education-section";
 import { ExperienceSection } from "@/components/experience-section";
+import { DesignNotesSection } from "@/components/design-notes-section";
 import { ProjectsSection } from "@/components/projects-section";
 import { SkillsSection } from "@/components/skills-section";
 import { SocialLinks } from "@/components/social-links";
@@ -46,6 +47,7 @@ export function HomeView() {
         <ExperienceSection />
         <SkillsSection />
         <ProjectsSection />
+        <DesignNotesSection />
         <EducationSection />
       </div>
 

@@ -955,6 +955,287 @@
     transition: color 80ms steps(2);
   }
 
+  .portfolio-note-section-lead {
+    margin: -2px 0 18px;
+    max-width: 62ch;
+    color: var(--muted-foreground);
+    font-size: 14px;
+    line-height: 1.55;
+    letter-spacing: -0.01em;
+  }
+
+  .portfolio-note-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .portfolio-note-card {
+    border: 1px solid var(--border);
+    background: var(--card);
+    transition: border-color 120ms steps(2), background-color 120ms steps(2);
+  }
+
+  .portfolio-note-card:hover {
+    border-color: var(--border-strong);
+  }
+
+  .portfolio-note-card-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .portfolio-note-card-link:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  .portfolio-note-cover-wrap {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+    background: var(--muted);
+  }
+
+  .portfolio-note-cover-wrap-hero {
+    border: 1px solid var(--border);
+  }
+
+  .portfolio-note-cover-image {
+    object-position: center;
+  }
+
+  .portfolio-note-card-body {
+    padding: 14px 16px 16px;
+  }
+
+  .portfolio-note-card-meta,
+  .portfolio-note-article-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .portfolio-note-tag {
+    font-family: var(--font-pixel), var(--font-geist-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--foreground);
+  }
+
+  .portfolio-note-dot {
+    width: 3px;
+    height: 3px;
+    border-radius: 0;
+    background: var(--border-strong);
+    flex-shrink: 0;
+  }
+
+  .portfolio-note-card-title {
+    margin-top: 8px;
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: var(--foreground);
+  }
+
+  .portfolio-note-card-summary {
+    margin-top: 6px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted-foreground);
+  }
+
+  .portfolio-note-card-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 12px;
+    font-family: var(--font-geist-mono), monospace;
+    font-size: 12px;
+    color: var(--foreground);
+    transition: color 80ms steps(2);
+  }
+
+  .portfolio-note-card-link:hover .portfolio-note-card-cta {
+    color: var(--muted-foreground);
+  }
+
+  .portfolio-note-detail-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .portfolio-note-article {
+    margin-top: 28px;
+  }
+
+  .portfolio-note-title {
+    margin-top: 14px;
+    font-size: clamp(1.75rem, 4vw, 2.25rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+    color: var(--foreground);
+  }
+
+  .portfolio-note-lead {
+    margin-top: 14px;
+    max-width: 62ch;
+    font-size: 16px;
+    line-height: 1.55;
+    letter-spacing: -0.012em;
+    color: var(--muted-foreground);
+  }
+
+  .portfolio-note-block {
+    margin-top: 36px;
+  }
+
+  .portfolio-note-block-heading-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+  }
+
+  .portfolio-note-block-heading {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    color: var(--foreground);
+  }
+
+  .portfolio-note-prose {
+    margin-top: 12px;
+    max-width: 62ch;
+    font-size: 15px;
+    line-height: 1.62;
+    letter-spacing: -0.01em;
+    color: var(--muted-foreground);
+  }
+
+  .portfolio-note-prose + .portfolio-note-prose {
+    margin-top: 14px;
+  }
+
+  .portfolio-note-prose + .portfolio-note-list,
+  .portfolio-note-list {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-left: 1.1rem;
+    max-width: 62ch;
+    font-size: 15px;
+    line-height: 1.6;
+    letter-spacing: -0.01em;
+    color: var(--muted-foreground);
+    list-style: disc;
+    marker-color: var(--foreground);
+  }
+
+  .portfolio-note-link-list {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .portfolio-note-external-link {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 6px;
+    max-width: 62ch;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--foreground);
+    text-decoration: underline;
+    text-decoration-style: dashed;
+    text-underline-offset: 4px;
+    transition: color 80ms steps(2);
+  }
+
+  .portfolio-note-external-link:hover {
+    color: var(--muted-foreground);
+  }
+
+  .portfolio-note-rules {
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border: 1px solid var(--border);
+  }
+
+  .portfolio-note-rule {
+    display: grid;
+    gap: 4px 20px;
+    padding: 12px 14px;
+    border-top: 1px solid var(--border);
+  }
+
+  .portfolio-note-rule:first-child {
+    border-top: 0;
+  }
+
+  @media (min-width: 540px) {
+    .portfolio-note-rule {
+      grid-template-columns: 9rem 1fr;
+      align-items: baseline;
+    }
+  }
+
+  .portfolio-note-rule dt {
+    font-family: var(--font-pixel), var(--font-geist-mono), monospace;
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    color: var(--foreground);
+  }
+
+  .portfolio-note-rule dd {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--muted-foreground);
+  }
+
+  .portfolio-note-figure {
+    margin-top: 36px;
+  }
+
+  .portfolio-note-figure-frame {
+    border: 1px solid var(--border);
+    background: var(--card);
+    padding: 4px;
+  }
+
+  .portfolio-note-caption {
+    margin-top: 10px;
+    font-family: var(--font-geist-mono), monospace;
+    font-size: 11px;
+    line-height: 1.45;
+    color: var(--muted-foreground);
+  }
+
+  .portfolio-note-sources {
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px dashed var(--border);
+  }
+
+  .portfolio-note-sources-intro {
+    margin-top: 8px;
+    font-size: 13px;
+  }
+
   .portfolio-chat-shell {
     display: flex;
     height: 100dvh;

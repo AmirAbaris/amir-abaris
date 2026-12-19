@@ -1,0 +1,157 @@
+export type DesignNoteCategory =
+  | "typography"
+  | "layout"
+  | "color"
+  | "motion"
+  | "accessibility"
+  | "ux";
+
+export type DesignNoteSource = {
+  label: string;
+  href: string;
+};
+
+export type DesignNoteSection = {
+  title: string;
+  paragraphs?: string[];
+  bullets?: string[];
+};
+
+export type DesignNoteImage = {
+  src: string;
+  alt: string;
+  caption?: string;
+  width?: number;
+  height?: number;
+};
+
+export type DesignNote = {
+  slug: string;
+  title: string;
+  subtitle: string;
+  date: string;
+  category: DesignNoteCategory;
+  coverSrc: string;
+  coverAlt: string;
+  summary: string;
+  sections: DesignNoteSection[];
+  images?: DesignNoteImage[];
+  sources: DesignNoteSource[];
+};
+
+const categoryLabels: Record<DesignNoteCategory, string> = {
+  typography: "Typography",
+  layout: "Layout",
+  color: "Color",
+  motion: "Motion",
+  accessibility: "Accessibility",
+  ux: "UX",
+};
+
+export function getCategoryLabel(category: DesignNoteCategory) {
+  return categoryLabels[category];
+}
+
+export const designNotes: DesignNote[] = [
+  {
+    slug: "type-only-changelog",
+    title: "Type-only changelog",
+    subtitle: "Hierarchy with size, weight, and gray—no color crutches",
+    date: "2026-12-19",
+    category: "typography",
+    coverSrc: "/notes/covers/typography-type-scale.svg",
+    coverAlt: "Minimal typography cover: large Ag glyph on a dark field with baseline and scale annotations",
+    summary:
+      "Butterick’s four levers for readable UI copy, a five-level changelog stack, and the proofing habits that still show on product pages.",
+    sections: [
+      {
+        title: "Four levers (Butterick)",
+        paragraphs: [
+          "Body text quality is mostly size, line spacing, line length, and font—everything else is polish.",
+        ],
+        bullets: [
+          "Web body: ~15–25px; print equivalent 10–12pt.",
+          "Line-height: 120–145% of font size (~1.2 titles, ~1.5–1.6 prose).",
+          "Line length: 45–90 characters (spaces included); ~65ch is a safe UI default.",
+          "Use a professional text font (Geist, Inter, etc.)—not Arial, Times, novelty, or most free/system faces.",
+        ],
+      },
+      {
+        title: "Hierarchy without decoration",
+        bullets: [
+          "Contrast with size, weight, and gray—not color, boxes, or icons.",
+          "Bold or italic: little as possible; don’t combine on the same text.",
+          "No underline except links.",
+          "ALL CAPS: one line max; add ~5–12% letter-spacing.",
+          "Prefer left-aligned rags for long copy; center sparingly.",
+          "Kerning on; tabular figures (tnum) on dates, versions, and stats.",
+        ],
+      },
+      {
+        title: "Spacing & rhythm",
+        bullets: [
+          "Whitespace between title, lead, list, and footer is hierarchy (dense vs airy = same words, different read speed).",
+          "Paragraph break: first-line indent (1–4× size) or vertical gap (4–10pt)—not both.",
+          "On the web: left-align + control measure; skip justified blocks unless you hyphenate.",
+        ],
+      },
+      {
+        title: "Proofing (still visible in UI)",
+        bullets: [
+          "Curly quotes/apostrophes, not straight \"typing\" marks.",
+          "One space after a sentence.",
+          "Hyphen vs en dash vs em dash—don’t fake dashes with multiple hyphens.",
+          "Proper ellipsis (…), not three spaced periods.",
+          "No fake small caps; use real small caps or skip.",
+        ],
+      },
+      {
+        title: "Five levels (changelog / release note)",
+        bullets: [
+          "Meta — 12px-ish, muted, uppercase or small caps, tnum.",
+          "Title — 32–40px semibold, ~−0.02em tracking, ~1.1–1.2 leading.",
+          "Lead — 16–18px muted, ~1.5 leading, short measure.",
+          "Body — 15–16px, ~1.6 leading; bold feature name + regular description.",
+          "Footer / CTA — 13–14px medium; text-only link is enough.",
+        ],
+      },
+      {
+        title: "In practice",
+        paragraphs: [
+          "~640px block, one sans, black/white + two grays only. I compared dense (Linear) and airy (Vercel) variants at 100% zoom and kept the cleaner read.",
+        ],
+      },
+    ],
+    images: [
+      {
+        src: "/notes/type-only-changelog-figma.png",
+        alt: "Type-only changelog: date tag, headline, lead paragraph, three bold-led bullets, metadata, and text CTA in black and gray",
+        caption: "Airy variant — single sans, grayscale only.",
+        width: 900,
+        height: 1024,
+      },
+    ],
+    sources: [
+      {
+        label: "Summary of key rules — Butterick’s Practical Typography",
+        href: "https://practicaltypography.com/summary-of-key-rules.html",
+      },
+      {
+        label: "Practical Typography (full book)",
+        href: "https://practicaltypography.com/",
+      },
+      {
+        label: "Interactive Typography Tutorial — Learn UI Design (Erik Kennedy)",
+        href: "https://www.learnui.design/tools/typography-tutorial.html",
+      },
+    ],
+  },
+];
+
+export function getDesignNote(slug: string) {
+  return designNotes.find((note) => note.slug === slug);
+}
+
+export function getAllDesignNoteSlugs() {
+  return designNotes.map((note) => note.slug);
+}

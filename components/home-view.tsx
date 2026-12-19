@@ -16,7 +16,7 @@ export function HomeView() {
     <main id="main" className="portfolio-shell">
       <header id="top" className="portfolio-header">
         <div>
-          <h1 className="font-pixel text-[18px] font-medium tracking-[0.02em] text-foreground">
+          <h1 className="font-pixel text-balance text-[18px] font-medium tracking-[0.02em] text-foreground">
             {profile.name}
           </h1>
           <p className="mt-1 font-mono text-[13px] text-muted-foreground">{profile.noun}</p>
@@ -25,7 +25,7 @@ export function HomeView() {
         <SocialLinks />
       </header>
 
-      <div className="mt-8 flex flex-col gap-3 text-[16px] leading-[1.48] tracking-[-0.012em] text-foreground sm:mt-9">
+      <div className="mt-8 flex flex-col gap-3 text-pretty text-[16px] leading-[1.48] tracking-[-0.012em] text-foreground sm:mt-9">
         <p>
           Hey, I&apos;m Amir. {profile.summary}
         </p>
@@ -33,7 +33,6 @@ export function HomeView() {
 
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <Link href="/chat" className="portfolio-button portfolio-button-ai">
-          <span className="portfolio-ai-dot" aria-hidden="true" />
           <span>Ask my AI</span>
           <ArrowRightIcon aria-hidden="true" className="portfolio-ai-arrow size-3.5" />
         </Link>
@@ -54,7 +53,7 @@ export function HomeView() {
       <footer id="contact" className="portfolio-footer">
         <div>
           <h2 className="font-pixel text-[15px] font-medium text-foreground">Let&apos;s talk</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <p className="mt-1 text-pretty text-sm text-muted-foreground">
             {profile.availability.open
               ? profile.availability.label
               : "Have a role, project, or interesting problem in mind?"}

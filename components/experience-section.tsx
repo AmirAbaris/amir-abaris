@@ -84,7 +84,7 @@ export function ExperienceSection() {
                   </span>
                   <span>{experience.company}</span>
                 </div>
-                <p className="mt-1.5 font-mono text-[11px] text-muted-foreground">{experience.duration}</p>
+                <p className="mt-1.5 font-mono text-[11px] tabular-nums text-muted-foreground">{experience.duration}</p>
               </li>
             ))}
           </ol>
@@ -106,7 +106,7 @@ export function ExperienceSection() {
                       {experience.title}{" "}
                       <span className="font-sans text-muted-foreground">· {experience.company}</span>
                     </h3>
-                    <p className="mt-1 font-mono text-[11px] text-muted-foreground">
+                    <p className="mt-1 font-mono text-[11px] tabular-nums text-muted-foreground">
                       {experience.duration} · {experience.location}
                     </p>
                   </div>

@@ -73,6 +73,7 @@
   --ring: #0070f3;
   --pixel-shadow: rgba(0, 0, 0, 0.14);
   --pixel-bevel: rgba(255, 255, 255, 0.7);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --chart-1: #cccccc;
   --chart-2: #999999;
   --chart-3: #666666;
@@ -329,6 +330,97 @@
 
   .portfolio-button-secondary:active {
     box-shadow: 1px 1px 0px var(--pixel-shadow);
+  }
+
+  .portfolio-copy-button {
+    transition:
+      background-color 180ms var(--ease-out),
+      border-color 180ms var(--ease-out),
+      color 180ms var(--ease-out),
+      transform 160ms var(--ease-out),
+      box-shadow 160ms var(--ease-out);
+  }
+
+  .portfolio-copy-button:active {
+    transform: translate(1px, 1px) scale(0.97);
+    box-shadow: 1px 1px 0px var(--pixel-shadow);
+  }
+
+  .portfolio-copy-button[data-copied="true"] {
+    border-color: var(--foreground);
+    background: var(--foreground);
+    color: var(--background);
+    box-shadow: 3px 3px 0px var(--pixel-shadow);
+  }
+
+  .portfolio-copy-button[data-copied="true"]:active {
+    box-shadow: 1px 1px 0px var(--pixel-shadow);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .portfolio-copy-button[data-copied="true"]:hover {
+      background: var(--foreground);
+      color: var(--background);
+    }
+  }
+
+  .portfolio-copy-label-stack {
+    display: inline-grid;
+    place-items: center;
+  }
+
+  .portfolio-copy-layer {
+    grid-area: 1 / 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+    transition:
+      opacity 180ms var(--ease-out),
+      transform 180ms var(--ease-out),
+      filter 180ms var(--ease-out);
+  }
+
+  .portfolio-copy-layer-idle {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+
+  .portfolio-copy-layer-copied {
+    opacity: 0;
+    transform: translateY(2px) scale(0.95);
+    filter: blur(2px);
+    pointer-events: none;
+  }
+
+  .portfolio-copy-button[data-copied="true"] .portfolio-copy-layer-idle {
+    opacity: 0;
+    transform: translateY(-2px) scale(0.95);
+    filter: blur(2px);
+    pointer-events: none;
+  }
+
+  .portfolio-copy-button[data-copied="true"] .portfolio-copy-layer-copied {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+    pointer-events: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .portfolio-copy-button:active {
+      transform: none;
+    }
+
+    .portfolio-copy-layer-idle,
+    .portfolio-copy-layer-copied,
+    .portfolio-copy-button[data-copied="true"] .portfolio-copy-layer-idle,
+    .portfolio-copy-button[data-copied="true"] .portfolio-copy-layer-copied {
+      transform: none;
+      filter: none;
+    }
   }
 
   .portfolio-button-ai {

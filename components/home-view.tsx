@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { ArrowRightIcon, ArrowUpRightIcon } from "lucide-react";
 
-import { ContributionGrid } from "@/components/contribution-grid";
 import { BrandMark } from "@/components/brand-mark";
+import { CopyEmailButton } from "@/components/copy-email-button";
+import { ContributionGrid } from "@/components/contribution-grid";
 import { EducationSection } from "@/components/education-section";
 import { ExperienceSection } from "@/components/experience-section";
 import { DesignNotesSection } from "@/components/design-notes-section";
@@ -36,9 +37,7 @@ export function HomeView() {
           <span>Ask my AI</span>
           <ArrowRightIcon aria-hidden="true" className="portfolio-ai-arrow size-3.5" />
         </Link>
-        <Link href={`mailto:${profile.email}`} className="portfolio-button portfolio-button-secondary">
-          Get in touch
-        </Link>
+        <CopyEmailButton email={profile.email} />
       </div>
 
       <div className="mt-12 flex flex-col gap-11 sm:mt-13 sm:gap-12">

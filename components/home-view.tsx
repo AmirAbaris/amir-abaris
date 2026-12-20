@@ -6,7 +6,6 @@ import { BrandMark } from "@/components/brand-mark";
 import { EducationSection } from "@/components/education-section";
 import { ExperienceSection } from "@/components/experience-section";
 import { DesignNotesSection } from "@/components/design-notes-section";
-import { LawsOfUxSection } from "@/components/laws-of-ux-section";
 import { ProjectsSection } from "@/components/projects-section";
 import { SkillsSection } from "@/components/skills-section";
 import { SocialLinks } from "@/components/social-links";
@@ -48,7 +47,6 @@ export function HomeView() {
         <SkillsSection />
         <ProjectsSection />
         <DesignNotesSection />
-        <LawsOfUxSection />
         <EducationSection />
       </div>
 

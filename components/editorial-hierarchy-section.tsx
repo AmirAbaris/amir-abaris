@@ -130,7 +130,7 @@ const spacingPresets: SpacingPreset[] = [
     label: "Asymmetric 28px / 8px",
     above: 28,
     below: 8,
-    diagnosis: "3.5x more space above than below locks the heading to the paragraph it introduces.",
+    diagnosis: "3.5× more space above than below locks the heading to the paragraph it introduces.",
   },
 ];
 
@@ -147,7 +147,7 @@ const measurePresets: MeasurePreset[] = [
     label: "Editorial · 62ch / 1.6",
     measureCh: 62,
     lineHeight: 1.6,
-    diagnosis: "Inside the 45 to 75 character comfort zone with open vertical rhythm.",
+    diagnosis: "Inside the 45–75 character comfort zone with open vertical rhythm.",
   },
   {
     id: "wide",
@@ -165,11 +165,11 @@ const tierSpecs: TierSpec[] = [
   },
   {
     tier: "Headline",
-    spec: "font-size: 1.75rem to 2.25rem (28 to 36px) · line-height: 1.12 · letter-spacing: -0.03em · weight: 600 · text-wrap: balance",
+    spec: "font-size: 2rem–2.25rem (32–36px) · line-height: 1.12 · letter-spacing: −0.03em · weight: 600 · text-wrap: balance",
   },
   {
     tier: "Dek",
-    spec: "font-size: 0.9375rem to 1rem (15 to 16px) · line-height: 1.5 · letter-spacing: -0.01em · weight: 400 · muted value · max-width: 60ch",
+    spec: "font-size: 0.9375rem–1rem (15–16px) · line-height: 1.5 · letter-spacing: −0.01em · weight: 400 · muted value · max-width: 60ch",
   },
   {
     tier: "Byline",
@@ -177,11 +177,11 @@ const tierSpecs: TierSpec[] = [
   },
   {
     tier: "Body",
-    spec: "font-size: 0.9375rem to 1rem (15 to 16px) · line-height: 1.55 to 1.62 · letter-spacing: 0em · weight: 400 · max-width: 62ch to 66ch",
+    spec: "font-size: 0.9375rem–1rem (15–16px) · line-height: 1.55–1.62 · letter-spacing: 0em · weight: 400 · max-width: 62ch–66ch",
   },
   {
     tier: "Pull quote",
-    spec: "font-size: 1rem to 1.125rem (16 to 18px) · line-height: 1.45 · letter-spacing: -0.015em · weight: 500 · 2px left rule · max-width: 48ch",
+    spec: "font-size: 1rem–1.125rem (16–18px) · line-height: 1.45 · letter-spacing: −0.015em · weight: 500 · 2px left rule · max-width: 48ch",
   },
 ];
 
@@ -195,7 +195,7 @@ function getToggleClass(active: boolean) {
 }
 
 export function EditorialHierarchySection() {
-  const [showAnatomy, setShowAnatomy] = useState(true);
+  const [showAnatomy, setShowAnatomy] = useState(false);
   const [scaleId, setScaleId] = useState<ScalePresetId>("1.250");
   const [spacingMode, setSpacingMode] = useState<SpacingMode>("asymmetric");
   const [measureId, setMeasureId] = useState<MeasurePresetId>("editorial");
@@ -248,7 +248,7 @@ export function EditorialHierarchySection() {
               }
             >
               {showAnatomy ? (
-                <div className="mb-1.5 font-mono text-[10px] leading-[1.3] tracking-[0.04em] text-muted-foreground tabular-nums">
+                <div className="mb-1.5 font-mono text-[10px] leading-[1.3] tracking-[0.06em] text-muted-foreground tabular-nums">
                   KICKER · 11px · +0.08em
                 </div>
               ) : null}
@@ -265,11 +265,11 @@ export function EditorialHierarchySection() {
               }
             >
               {showAnatomy ? (
-                <div className="mb-1.5 font-mono text-[10px] leading-[1.3] tracking-[0.04em] text-muted-foreground tabular-nums">
-                  H1 · 28px · 1.12 · -0.03em
+                <div className="mb-1.5 font-mono text-[10px] leading-[1.3] tracking-[0.06em] text-muted-foreground tabular-nums">
+                  H1 · 32px · 1.12 · −0.03em
                 </div>
               ) : null}
-              <h3 className="text-[28px] font-semibold leading-[1.12] tracking-[-0.03em] text-foreground text-balance">
+              <h3 className="text-[32px] font-semibold leading-[1.12] tracking-[-0.03em] text-foreground text-balance">
                 Why quiet grids read faster
               </h3>
             </div>
@@ -282,7 +282,7 @@ export function EditorialHierarchySection() {
               }
             >
               {showAnatomy ? (
-                <div className="mb-1.5 font-mono text-[10px] leading-[1.3] tracking-[0.04em] text-muted-foreground tabular-nums">
+                <div className="mb-1.5 font-mono text-[10px] leading-[1.3] tracking-[0.06em] text-muted-foreground tabular-nums">
                   DEK · 15px · 1.5
                 </div>
               ) : null}
@@ -299,7 +299,7 @@ export function EditorialHierarchySection() {
               }
             >
               {showAnatomy ? (
-                <div className="mb-1.5 font-mono text-[10px] leading-[1.3] tracking-[0.04em] text-muted-foreground tabular-nums">
+                <div className="mb-1.5 font-mono text-[10px] leading-[1.3] tracking-[0.06em] text-muted-foreground tabular-nums">
                   BYLINE · 12px · tnum
                 </div>
               ) : null}
@@ -316,11 +316,11 @@ export function EditorialHierarchySection() {
               }
             >
               {showAnatomy ? (
-                <div className="mb-1.5 font-mono text-[10px] leading-[1.3] tracking-[0.04em] text-muted-foreground tabular-nums">
-                  BODY · 14px · 1.62 · 62ch
+                <div className="mb-1.5 font-mono text-[10px] leading-[1.3] tracking-[0.06em] text-muted-foreground tabular-nums">
+                  BODY · 15px · 1.62 · 62ch
                 </div>
               ) : null}
-              <p className="max-w-[62ch] text-[14px] font-normal leading-[1.62] text-foreground/90 text-pretty">
+              <p className="max-w-[62ch] text-[15px] font-normal leading-[1.62] text-foreground/90 text-pretty">
                 Readers rarely start at sentence one. They scan the kicker for context, weigh the headline, test the dek for scope, and check the byline before committing to body copy.
               </p>
             </div>
@@ -333,7 +333,7 @@ export function EditorialHierarchySection() {
               }
             >
               {showAnatomy ? (
-                <div className="mb-1.5 font-mono text-[10px] leading-[1.3] tracking-[0.04em] text-muted-foreground tabular-nums">
+                <div className="mb-1.5 font-mono text-[10px] leading-[1.3] tracking-[0.06em] text-muted-foreground tabular-nums">
                   PULL QUOTE · 16px · border-l
                 </div>
               ) : null}
@@ -387,7 +387,7 @@ export function EditorialHierarchySection() {
               <h3 className="mt-1.5 text-[22px] font-semibold leading-[1.18] tracking-[-0.025em] text-foreground text-balance">
                 Grid systems in print
               </h3>
-              <p className="mt-2 text-[14px] font-normal leading-[1.52] text-muted-foreground text-pretty">
+              <p className="mt-2 text-[15px] font-normal leading-[1.52] text-muted-foreground text-pretty">
                 Size, weight, and muted value separate three tiers with zero decorative clutter.
               </p>
               <p className="mt-auto pt-3 font-mono text-[11px] leading-[1.4] text-muted-foreground">
@@ -404,7 +404,7 @@ export function EditorialHierarchySection() {
             3. Compose with a modular scale
           </h2>
           <span className="font-mono text-[11px] text-muted-foreground tabular-nums">
-            Base {BASE_FONT_PX}px · {activeScale.ratio.toFixed(3)}x
+            Base {BASE_FONT_PX}px · {activeScale.ratio.toFixed(3)}×
           </span>
         </div>
         <p className="portfolio-note-prose">
@@ -441,7 +441,7 @@ export function EditorialHierarchySection() {
                 <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] leading-[1.3] tabular-nums">
                   <span className="font-pixel text-foreground">{step.role}</span>
                   <span className="text-muted-foreground">
-                    {displayPx.toFixed(1)}px · {remValue.toFixed(2)}rem · {multiplier.toFixed(2)}x
+                    {displayPx.toFixed(1)}px · {remValue.toFixed(2)}rem · {multiplier.toFixed(2)}×
                   </span>
                 </div>
                 <div className="mt-2 h-1 w-full bg-muted">
@@ -487,11 +487,11 @@ export function EditorialHierarchySection() {
           </div>
         </div>
         <p className="portfolio-note-prose">
-          Give subheads 1.5x to 2x more space above than below. Proximity tells the reader which paragraph a heading owns before they read a word.
+          Give subheads 1.5×–2× more space above than below. Proximity tells the reader which paragraph a heading owns before they read a word.
         </p>
 
         <div className="mt-4 border border-border bg-card p-5">
-          <p className="max-w-[60ch] text-[14px] font-normal leading-[1.6] text-muted-foreground text-pretty">
+          <p className="max-w-[60ch] text-[15px] font-normal leading-[1.6] text-muted-foreground text-pretty">
             Body paragraphs establish a steady baseline cadence. When a section ends, the reader needs a clear visual pause before the next topic begins.
           </p>
 
@@ -519,7 +519,7 @@ export function EditorialHierarchySection() {
             </span>
           </div>
 
-          <p className="max-w-[60ch] text-[14px] font-normal leading-[1.6] text-muted-foreground text-pretty">
+          <p className="max-w-[60ch] text-[15px] font-normal leading-[1.6] text-muted-foreground text-pretty">
             Pulling the subhead close to its opening paragraph binds the pair into one scannable unit. The wider gap above cleanly separates it from the previous thought.
           </p>
 
@@ -534,7 +534,7 @@ export function EditorialHierarchySection() {
           5. Measure and leading protect the body
         </h2>
         <p className="portfolio-note-prose">
-          Keep body copy between 45 and 75 characters per line (66ch ideal) with unitless line-height between 1.5 and 1.6. Wide columns and tight leading fatigue the eye even when headings are sharp.
+          Keep body copy between 45–75 characters per line (66ch ideal) with unitless line-height between 1.5–1.6. Wide columns and tight leading fatigue the eye even when headings are sharp.
         </p>
 
         <div className="mt-4 flex flex-wrap gap-1.5" role="group" aria-label="Measure and leading presets">
@@ -561,7 +561,7 @@ export function EditorialHierarchySection() {
 
           <div className="overflow-x-auto p-4 sm:p-5">
             <p
-              className="border-r border-dashed border-muted-foreground/50 pr-3 text-[13.5px] font-normal text-foreground/90 text-pretty"
+              className="border-r border-dashed border-muted-foreground/50 pr-3 text-[15px] font-normal text-foreground/90 text-pretty"
               style={{
                 maxWidth: `${activeMeasure.measureCh}ch`,
                 minWidth: activeMeasure.measureCh > 75 ? "72ch" : undefined,

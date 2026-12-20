@@ -79,7 +79,7 @@ export const designNotes: DesignNote[] = [
         href: "https://webtypography.net/2.1.2",
       },
       {
-        label: "Headings — Butterick's Practical Typography",
+        label: "Headings — Butterick’s Practical Typography",
         href: "https://practicaltypography.com/headings.html",
       },
       {

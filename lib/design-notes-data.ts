@@ -55,6 +55,26 @@ export function getCategoryLabel(category: DesignNoteCategory) {
 
 export const designNotes: DesignNote[] = [
   {
+    slug: "color-in-ui-design",
+    title: "Color in UI design",
+    subtitle: "One base hue, HSB variations, and luminosity shifts",
+    date: "2026-12-20",
+    category: "color",
+    coverSrc: "/notes/covers/color-in-ui-design.svg",
+    coverLightSrc: "/notes/covers/color-in-ui-design-light.svg",
+    coverAlt:
+      "Minimal color framework cover: five-step HSB ramp from one blue hue with lighter and darker variation rules",
+    summary:
+      "Skip abstract color wheels. Build clean interfaces from one base color by moving Saturation and Brightness in opposite directions, plus a simple luminosity rule for Hue.",
+    sections: [],
+    sources: [
+      {
+        label: "Color in UI Design: A (Practical) Framework — Erik D. Kennedy (Learn UI Design)",
+        href: "https://www.learnui.design/blog/color-in-ui-design-a-practical-framework.html",
+      },
+    ],
+  },
+  {
     slug: "editorial-typographic-hierarchy",
     title: "Editorial typographic hierarchy",
     subtitle: "Six-tier anatomy, modular scales, and spacing ratios in code",

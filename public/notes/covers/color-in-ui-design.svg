@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#0a0a0a"/>
+  <line x1="80" y1="64" x2="80" y2="436" stroke="#1f1f1f" stroke-width="1" stroke-dasharray="4 6"/>
+  <line x1="720" y1="64" x2="720" y2="436" stroke="#1f1f1f" stroke-width="1" stroke-dasharray="4 6"/>
+  <text x="96" y="108" fill="#6b6b6b" font-family="ui-monospace, monospace" font-size="10" letter-spacing="0.12em">ONE BASE HUE · HSB VARIATIONS</text>
+  <rect x="96" y="120" width="608" height="1" fill="#262626"/>
+
+  <!-- 5-step HSB ramp from one blue (H:217°) -->
+  <rect x="96" y="144" width="112" height="136" fill="#E6F0FF"/>
+  <rect x="220" y="144" width="112" height="136" fill="#85B6FF"/>
+  <rect x="344" y="144" width="112" height="136" fill="#2E7BF6"/>
+  <rect x="468" y="144" width="112" height="136" fill="#1857C7"/>
+  <rect x="592" y="144" width="112" height="136" fill="#0B3385"/>
+
+  <!-- Base indicator frame -->
+  <rect x="344" y="144" width="112" height="136" stroke="#f2f2f2" stroke-width="2"/>
+
+  <!-- Swatch labels -->
+  <text x="96" y="302" fill="#8f8f8f" font-family="ui-monospace, monospace" font-size="10">LIGHTEST</text>
+  <text x="96" y="318" fill="#5c5c5c" font-family="ui-monospace, monospace" font-size="10">S 10% · B 100%</text>
+
+  <text x="220" y="302" fill="#8f8f8f" font-family="ui-monospace, monospace" font-size="10">LIGHTER</text>
+  <text x="220" y="318" fill="#5c5c5c" font-family="ui-monospace, monospace" font-size="10">S 48% · B 100%</text>
+
+  <text x="344" y="302" fill="#f2f2f2" font-family="ui-monospace, monospace" font-size="10">BASE · H 217°</text>
+  <text x="344" y="318" fill="#a3a3a3" font-family="ui-monospace, monospace" font-size="10">S 81% · B 96%</text>
+
+  <text x="468" y="302" fill="#8f8f8f" font-family="ui-monospace, monospace" font-size="10">DARKER</text>
+  <text x="468" y="318" fill="#5c5c5c" font-family="ui-monospace, monospace" font-size="10">S 88% · B 78%</text>
+
+  <text x="592" y="302" fill="#8f8f8f" font-family="ui-monospace, monospace" font-size="10">DARKEST</text>
+  <text x="592" y="318" fill="#5c5c5c" font-family="ui-monospace, monospace" font-size="10">S 92% · B 52%</text>
+
+  <!-- Opposite arrows strip -->
+  <rect x="96" y="352" width="296" height="52" fill="#111111" stroke="#262626" stroke-width="1"/>
+  <text x="112" y="375" fill="#d4d4d4" font-family="ui-monospace, monospace" font-size="11">LIGHTER VARIATION</text>
+  <text x="112" y="393" fill="#737373" font-family="ui-monospace, monospace" font-size="10">S ↓  B ↑  (toward white / CMY)</text>
+
+  <rect x="408" y="352" width="296" height="52" fill="#111111" stroke="#262626" stroke-width="1"/>
+  <text x="424" y="375" fill="#d4d4d4" font-family="ui-monospace, monospace" font-size="11">DARKER VARIATION</text>
+  <text x="424" y="393" fill="#737373" font-family="ui-monospace, monospace" font-size="10">S ↑  B ↓  (toward shadow / RGB)</text>
+
+  <line x1="80" y1="436" x2="720" y2="436" stroke="#262626" stroke-width="1"/>
+  <text x="80" y="462" fill="#5c5c5c" font-family="ui-monospace, monospace" font-size="12" letter-spacing="0.02em">HSB · S↑ B↓ · LUMINOSITY</text>
+</svg>

@@ -32,6 +32,7 @@ export type DesignNote = {
   date: string;
   category: DesignNoteCategory;
   coverSrc: string;
+  coverLightSrc?: string;
   coverAlt: string;
   summary: string;
   sections: DesignNoteSection[];
@@ -60,8 +61,9 @@ export const designNotes: DesignNote[] = [
     date: "2026-12-20",
     category: "ux",
     coverSrc: "/notes/covers/laws-of-ux.svg",
+    coverLightSrc: "/notes/covers/laws-of-ux-light.svg",
     coverAlt:
-      "Minimal UX cover: geometric diagram of proximity clusters, an accent circle, and target blocks on a dark field",
+      "Minimal UX cover: geometric diagram of proximity clusters, an accent circle, and target blocks",
     summary:
       "Thirty psychology rules that explain how people read, decide, and use interfaces. Kept here as a visual cheat sheet while building, adapted from Jon Yablonski's Laws of UX.",
     sections: [],
@@ -79,7 +81,8 @@ export const designNotes: DesignNote[] = [
     date: "2026-12-19",
     category: "typography",
     coverSrc: "/notes/covers/typography-type-scale.svg",
-    coverAlt: "Minimal typography cover: large Ag glyph on a dark field with baseline and scale annotations",
+    coverLightSrc: "/notes/covers/typography-type-scale-light.svg",
+    coverAlt: "Minimal typography cover: large Ag glyph with baseline and scale annotations",
     summary:
       "Butterick’s four levers for readable UI copy, a five-level changelog stack, and the proofing habits that still show on product pages.",
     sections: [

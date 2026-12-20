@@ -1,10 +1,17 @@
 import type { Metadata } from "next";
+import type { ComponentType } from "react";
 import { notFound } from "next/navigation";
 
 import { DesignNoteDetail } from "@/components/design-note-detail";
+import { EditorialHierarchySection } from "@/components/editorial-hierarchy-section";
 import { LawsOfUxSection } from "@/components/laws-of-ux-section";
 import { getAllDesignNoteSlugs, getDesignNote } from "@/lib/design-notes-data";
 import { getAbsoluteUrl } from "@/lib/seo";
+
+const noteCustomSections: Partial<Record<string, ComponentType>> = {
+  "laws-of-ux": LawsOfUxSection,
+  "editorial-typographic-hierarchy": EditorialHierarchySection,
+};
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -60,11 +67,13 @@ export default async function DesignNotePage({ params }: PageProps) {
     author: { "@type": "Person", name: "Amir Mahdi Zarei Nejad" },
   };
 
+  const CustomSection = noteCustomSections[note.slug];
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <DesignNoteDetail note={note}>
-        {note.slug === "laws-of-ux" ? <LawsOfUxSection /> : null}
+        {CustomSection ? <CustomSection /> : null}
       </DesignNoteDetail>
     </>
   );

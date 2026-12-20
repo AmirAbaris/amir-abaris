@@ -55,6 +55,40 @@ export function getCategoryLabel(category: DesignNoteCategory) {
 
 export const designNotes: DesignNote[] = [
   {
+    slug: "editorial-typographic-hierarchy",
+    title: "Editorial typographic hierarchy",
+    subtitle: "Six-tier anatomy, modular scales, and spacing ratios in code",
+    date: "2026-12-20",
+    category: "typography",
+    coverSrc: "/notes/covers/editorial-typographic-hierarchy.svg",
+    coverLightSrc: "/notes/covers/editorial-typographic-hierarchy-light.svg",
+    coverAlt:
+      "Minimal editorial typography cover: six-tier article grid with H1 display mark, kicker rule, and 65ch measure markers",
+    summary:
+      "How editorial pages guide the eye from kicker to body copy. Six text roles, three contrast levers, modular scale ratios, and asymmetric heading spacing with live coded demos.",
+    sections: [],
+    sources: [
+      {
+        label:
+          "The Elements of Typographic Style Applied to the Web (3.1.1: Scale) — Richard Rutter",
+        href: "https://webtypography.net/3.1.1",
+      },
+      {
+        label:
+          "The Elements of Typographic Style Applied to the Web (2.1.2: Measure) — Richard Rutter",
+        href: "https://webtypography.net/2.1.2",
+      },
+      {
+        label: "Headings — Butterick's Practical Typography",
+        href: "https://practicaltypography.com/headings.html",
+      },
+      {
+        label: "Rhythm in Web Typography — Matej Latin (Better Web Type)",
+        href: "https://betterwebtype.com/articles/2018/10/15/rhythm-in-web-typography/",
+      },
+    ],
+  },
+  {
     slug: "laws-of-ux",
     title: "Laws of UX",
     subtitle: "30 psychology rules with coded UI demos",

@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeftIcon, ArrowUpRightIcon } from "lucide-react";
 
+import { DesignNoteCover } from "@/components/design-note-cover";
 import { type DesignNote, getCategoryLabel } from "@/lib/design-notes-data";
 
 type DesignNoteDetailProps = {
@@ -27,14 +28,7 @@ export function DesignNoteDetail({ note, children }: DesignNoteDetailProps) {
       </header>
 
       <div className="portfolio-note-cover-wrap portfolio-note-cover-wrap-hero mt-8">
-        <Image
-          src={note.coverSrc}
-          alt={note.coverAlt}
-          fill
-          className="portfolio-note-cover-image object-cover"
-          sizes="(max-width: 696px) 100vw, 696px"
-          priority
-        />
+        <DesignNoteCover note={note} priority />
       </div>
 
       <article className="portfolio-note-article">

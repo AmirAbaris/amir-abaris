@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRightIcon } from "lucide-react";
 
+import { DesignNoteCover } from "@/components/design-note-cover";
 import { type DesignNote, getCategoryLabel } from "@/lib/design-notes-data";
 
 type DesignNoteCardProps = {
@@ -19,12 +19,9 @@ export function DesignNoteCard({ note }: DesignNoteCardProps) {
     <article className="portfolio-note-card">
       <Link href={`/notes/${note.slug}`} className="portfolio-note-card-link group">
         <div className="portfolio-note-cover-wrap">
-          <Image
-            src={note.coverSrc}
-            alt={note.coverAlt}
-            fill
-            className="portfolio-note-cover-image object-cover transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02] motion-reduce:transform-none"
-            sizes="(max-width: 696px) 100vw, 696px"
+          <DesignNoteCover
+            note={note}
+            className="transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02] motion-reduce:transform-none"
             priority={note.slug === "type-only-changelog"}
           />
         </div>

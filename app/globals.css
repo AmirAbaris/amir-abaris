@@ -1012,21 +1012,26 @@
   .portfolio-note-grid {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 12px;
   }
 
   .portfolio-note-card {
     border: 1px solid var(--border);
     background: var(--card);
-    transition: border-color 120ms steps(2), background-color 120ms steps(2);
+    transition:
+      border-color 180ms var(--ease-out),
+      background-color 180ms var(--ease-out),
+      transform 160ms var(--ease-out);
   }
 
-  .portfolio-note-card:hover {
-    border-color: var(--border-strong);
+  .portfolio-note-card:active {
+    transform: scale(0.99);
   }
 
   .portfolio-note-card-link {
-    display: block;
+    display: grid;
+    grid-template-columns: 192px minmax(0, 1fr);
+    align-items: stretch;
     color: inherit;
     text-decoration: none;
   }
@@ -1034,6 +1039,18 @@
   .portfolio-note-card-link:focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 2px;
+  }
+
+  .portfolio-note-card-cover {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-right: 1px solid var(--border);
+    background: var(--muted);
+  }
+
+  .portfolio-note-card-cover-image {
+    transition: transform 200ms var(--ease-out);
   }
 
   .portfolio-note-cover-wrap {
@@ -1053,15 +1070,35 @@
   }
 
   .portfolio-note-card-body {
-    padding: 14px 16px 16px;
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: center;
+    padding: 12px 15px;
   }
 
-  .portfolio-note-card-meta,
+  .portfolio-note-card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .portfolio-note-card-meta-group,
   .portfolio-note-article-meta {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
+    gap: 7px;
+    min-width: 0;
+  }
+
+  .portfolio-note-card-arrow {
+    flex: none;
+    color: var(--muted-foreground);
+    transition:
+      transform 180ms var(--ease-out),
+      color 180ms var(--ease-out);
   }
 
   .portfolio-note-tag {
@@ -1081,36 +1118,48 @@
   }
 
   .portfolio-note-card-title {
-    margin-top: 8px;
-    font-size: 17px;
+    margin-top: 6px;
+    font-size: 14px;
     font-weight: 500;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.015em;
     line-height: 1.3;
     text-wrap: balance;
     color: var(--foreground);
   }
 
   .portfolio-note-card-summary {
-    margin-top: 6px;
-    font-size: 13px;
-    line-height: 1.5;
+    margin-top: 4px;
+    font-size: 12.5px;
+    line-height: 1.45;
     text-wrap: pretty;
     color: var(--muted-foreground);
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
   }
 
-  .portfolio-note-card-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    margin-top: 12px;
-    font-family: var(--font-geist-mono), monospace;
-    font-size: 12px;
-    color: var(--foreground);
-    transition: color 80ms steps(2);
+  @media (hover: hover) and (pointer: fine) {
+    .portfolio-note-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .portfolio-note-card-link:hover .portfolio-note-card-cover-image {
+      transform: scale(1.03);
+    }
+
+    .portfolio-note-card-link:hover .portfolio-note-card-arrow {
+      color: var(--foreground);
+      transform: translate(2px, -2px);
+    }
   }
 
-  .portfolio-note-card-link:hover .portfolio-note-card-cta {
-    color: var(--muted-foreground);
+  @media (prefers-reduced-motion: reduce) {
+    .portfolio-note-card:active,
+    .portfolio-note-card-link:hover .portfolio-note-card-cover-image,
+    .portfolio-note-card-link:hover .portfolio-note-card-arrow {
+      transform: none;
+    }
   }
 
   .portfolio-note-detail-header {
@@ -1595,6 +1644,17 @@
   }
   .portfolio-law-grid {
     grid-template-columns: 1fr;
+  }
+  .portfolio-note-card-link {
+    grid-template-columns: 1fr;
+  }
+  .portfolio-note-card-cover {
+    aspect-ratio: 16 / 9;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .portfolio-note-card-body {
+    padding: 12px 14px 13px;
   }
 }
 

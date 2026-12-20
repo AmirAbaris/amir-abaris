@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ComponentType } from "react";
 import { notFound } from "next/navigation";
 
+import { ColorInUiSection } from "@/components/color-in-ui-section";
 import { DesignNoteDetail } from "@/components/design-note-detail";
 import { EditorialHierarchySection } from "@/components/editorial-hierarchy-section";
 import { LawsOfUxSection } from "@/components/laws-of-ux-section";
@@ -9,6 +10,7 @@ import { getAllDesignNoteSlugs, getDesignNote } from "@/lib/design-notes-data";
 import { getAbsoluteUrl } from "@/lib/seo";
 
 const noteCustomSections: Partial<Record<string, ComponentType>> = {
+  "color-in-ui-design": ColorInUiSection,
   "laws-of-ux": LawsOfUxSection,
   "editorial-typographic-hierarchy": EditorialHierarchySection,
 };

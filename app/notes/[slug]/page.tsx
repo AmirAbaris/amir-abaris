@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { DesignNoteDetail } from "@/components/design-note-detail";
+import { LawsOfUxSection } from "@/components/laws-of-ux-section";
 import { getAllDesignNoteSlugs, getDesignNote } from "@/lib/design-notes-data";
 import { getAbsoluteUrl } from "@/lib/seo";
 
@@ -62,7 +63,9 @@ export default async function DesignNotePage({ params }: PageProps) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <DesignNoteDetail note={note} />
+      <DesignNoteDetail note={note}>
+        {note.slug === "laws-of-ux" ? <LawsOfUxSection /> : null}
+      </DesignNoteDetail>
     </>
   );
 }

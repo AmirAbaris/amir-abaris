@@ -9,47 +9,38 @@ import {
 
 export function LawsOfUxSection() {
   return (
-    <section
-      id="laws-of-ux"
-      aria-labelledby="laws-of-ux-heading"
-      className="portfolio-section"
-    >
-      <div className="portfolio-section-heading">
-        <h2 id="laws-of-ux-heading">Laws of UX</h2>
+    <div className="portfolio-note-block">
+      <p className="portfolio-note-prose">
+        Source:{" "}
         <a
           href={UX_LAWS_SOURCE.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="portfolio-quiet-link portfolio-clickable"
+          className="portfolio-law-source-link inline-flex items-center gap-1"
         >
-          lawsofux.com
-          <ArrowUpRightIcon aria-hidden="true" className="size-3" />
+          {UX_LAWS_SOURCE.name} by {UX_LAWS_SOURCE.author}
+          <ArrowUpRightIcon aria-hidden="true" className="size-3.5 shrink-0" />
         </a>
-      </div>
-
-      <p className="portfolio-note-section-lead">
-        Thirty psychology rules that explain how people read, decide, and use
-        interfaces. I keep this visual cheat sheet here while building, adapted
-        from{" "}
-        <a
-          href={UX_LAWS_SOURCE.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="portfolio-law-source-link"
-        >
-          {UX_LAWS_SOURCE.author}&apos;s {UX_LAWS_SOURCE.name}
-        </a>
-        .
+        . Every explanation and coded visual below is original.
       </p>
 
-      <div className="portfolio-law-groups">
+      <div className="portfolio-law-groups mt-8">
         {uxLawGroups.map((group) => {
           const laws = getLawsByGroup(group.id);
 
           return (
-            <div key={group.id} className="portfolio-law-group">
+            <section
+              key={group.id}
+              aria-labelledby={`laws-group-${group.id}`}
+              className="portfolio-law-group"
+            >
               <div className="portfolio-law-group-header">
-                <h3 className="portfolio-law-group-title">{group.title}</h3>
+                <h2
+                  id={`laws-group-${group.id}`}
+                  className="portfolio-law-group-title"
+                >
+                  {group.title}
+                </h2>
                 <span className="portfolio-law-group-count">
                   {String(laws.length).padStart(2, "0")}
                 </span>
@@ -61,7 +52,7 @@ export function LawsOfUxSection() {
                   <article key={law.id} className="portfolio-law-card">
                     <LawVisual id={law.id} />
                     <div className="portfolio-law-body">
-                      <h4 className="portfolio-law-name">{law.name}</h4>
+                      <h3 className="portfolio-law-name">{law.name}</h3>
                       <p className="portfolio-law-explanation">
                         {law.explanation}
                       </p>
@@ -70,10 +61,10 @@ export function LawsOfUxSection() {
                   </article>
                 ))}
               </div>
-            </div>
+            </section>
           );
         })}
       </div>
-    </section>
+    </div>
   );
 }

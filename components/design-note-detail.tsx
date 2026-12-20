@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeftIcon, ArrowUpRightIcon } from "lucide-react";
@@ -6,9 +7,10 @@ import { type DesignNote, getCategoryLabel } from "@/lib/design-notes-data";
 
 type DesignNoteDetailProps = {
   note: DesignNote;
+  children?: ReactNode;
 };
 
-export function DesignNoteDetail({ note }: DesignNoteDetailProps) {
+export function DesignNoteDetail({ note, children }: DesignNoteDetailProps) {
   const formattedDate = new Intl.DateTimeFormat("en-US", {
     month: "long",
     day: "numeric",
@@ -70,6 +72,8 @@ export function DesignNoteDetail({ note }: DesignNoteDetailProps) {
             ) : null}
           </section>
         ))}
+
+        {children}
 
         {note.images?.map((image) => (
           <figure key={image.src} className="portfolio-note-figure">

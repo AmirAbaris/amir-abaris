@@ -54,6 +54,25 @@ export function getCategoryLabel(category: DesignNoteCategory) {
 
 export const designNotes: DesignNote[] = [
   {
+    slug: "laws-of-ux",
+    title: "Laws of UX",
+    subtitle: "30 psychology rules with coded UI demos",
+    date: "2026-12-20",
+    category: "ux",
+    coverSrc: "/notes/covers/laws-of-ux.svg",
+    coverAlt:
+      "Minimal UX cover: geometric diagram of proximity clusters, an accent circle, and target blocks on a dark field",
+    summary:
+      "Thirty psychology rules that explain how people read, decide, and use interfaces. Kept here as a visual cheat sheet while building, adapted from Jon Yablonski's Laws of UX.",
+    sections: [],
+    sources: [
+      {
+        label: "Laws of UX — Jon Yablonski",
+        href: "https://lawsofux.com/",
+      },
+    ],
+  },
+  {
     slug: "type-only-changelog",
     title: "Type-only changelog",
     subtitle: "Hierarchy with size, weight, and gray—no color crutches",

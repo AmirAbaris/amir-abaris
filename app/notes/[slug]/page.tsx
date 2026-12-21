@@ -7,7 +7,8 @@ import { DesignNoteDetail } from "@/components/design-note-detail";
 import { EditorialHierarchySection } from "@/components/editorial-hierarchy-section";
 import { LawsOfUxSection } from "@/components/laws-of-ux-section";
 import { getAllDesignNoteSlugs, getDesignNote } from "@/lib/design-notes-data";
-import { getAbsoluteUrl } from "@/lib/seo";
+import { createPageMetadata } from "@/lib/seo";
+import { buildDesignNoteJsonLd } from "@/lib/seo/json-ld";
 
 const noteCustomSections: Partial<Record<string, ComponentType>> = {
   "color-in-ui-design": ColorInUiSection,
@@ -28,30 +29,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const note = getDesignNote(slug);
   if (!note) return {};
 
-  const title = `${note.title} — Design note`;
-  const description = note.summary;
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: `/notes/${note.slug}`,
-    },
-    openGraph: {
-      title,
-      description,
-      url: `/notes/${note.slug}`,
-      type: "article",
-      publishedTime: note.date,
-      images: [{ url: note.coverSrc, alt: note.coverAlt }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [note.coverSrc],
-    },
-  };
+  return createPageMetadata({
+    title: `${note.title} — Design note`,
+    description: note.summary,
+    path: `/notes/${note.slug}`,
+    type: "article",
+    publishedTime: note.date,
+    hasOwnOgImage: true,
+  });
 }
 
 export default async function DesignNotePage({ params }: PageProps) {
@@ -59,15 +44,7 @@ export default async function DesignNotePage({ params }: PageProps) {
   const note = getDesignNote(slug);
   if (!note) notFound();
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: note.title,
-    description: note.summary,
-    datePublished: note.date,
-    image: getAbsoluteUrl(note.coverSrc),
-    author: { "@type": "Person", name: "Amir Mahdi Zarei Nejad" },
-  };
+  const jsonLd = buildDesignNoteJsonLd(note);
 
   const CustomSection = noteCustomSections[note.slug];
 

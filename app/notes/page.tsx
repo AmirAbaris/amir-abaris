@@ -4,13 +4,14 @@ import { ArrowLeftIcon } from "lucide-react";
 
 import { DesignNoteCard } from "@/components/design-note-card";
 import { designNotes } from "@/lib/design-notes-data";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Design notes",
   description:
     "Design studies on typography, layout, motion, and UX—constraints, references, and artifacts from Amir’s portfolio.",
-  alternates: { canonical: "/notes" },
-};
+  path: "/notes",
+});
 
 export default function DesignNotesIndexPage() {
   return (

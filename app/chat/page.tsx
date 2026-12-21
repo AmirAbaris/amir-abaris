@@ -4,13 +4,13 @@ import { ArrowLeftIcon } from "lucide-react";
 
 import { ChatView } from "@/components/chat/chat-view";
 import { profile } from "@/lib/profile-data";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Ask my AI",
   description: `Ask ${profile.name}'s AI about his experience, projects, and technical skills.`,
-  alternates: { canonical: "/chat" },
-  openGraph: { url: "/chat" },
-};
+  path: "/chat",
+});
 
 export default function ChatPage() {
   return (

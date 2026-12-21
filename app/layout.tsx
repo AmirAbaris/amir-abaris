@@ -45,14 +45,6 @@ export const metadata: Metadata = {
     url: "/",
     siteName: seoConfig.name,
     type: "profile",
-    images: [
-      {
-        url: seoConfig.ogImage,
-        width: 1200,
-        height: 630,
-        alt: `${seoConfig.name} - ${seoConfig.jobTitle}`,
-      },
-    ],
     locale: seoConfig.locale,
   },
   other: {
@@ -64,7 +56,6 @@ export const metadata: Metadata = {
     title: seoConfig.title,
     description: seoConfig.description,
     creator: seoConfig.twitterCreator,
-    images: [seoConfig.ogImage],
   },
   robots: {
     index: true,

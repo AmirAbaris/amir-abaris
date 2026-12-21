@@ -1,5 +1,26 @@
+import type { DesignNote } from "@/lib/design-notes-data";
 import { projects, experiences, education } from "@/lib/site-data";
 import { getAbsoluteUrl, seoConfig } from "@/lib/seo";
+
+export function buildDesignNoteJsonLd(note: DesignNote) {
+  const url = getAbsoluteUrl(`/notes/${note.slug}`);
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: note.title,
+    description: note.summary,
+    datePublished: note.date,
+    url,
+    mainEntityOfPage: url,
+    image: getAbsoluteUrl(`/notes/${note.slug}/opengraph-image`),
+    author: {
+      "@type": "Person",
+      "@id": getAbsoluteUrl("/#person"),
+      name: seoConfig.name,
+    },
+  };
+}
 
 export function buildHomeJsonLd() {
   const personId = getAbsoluteUrl("/#person");

@@ -1666,3 +1666,137 @@
     width: 100%;
   }
 }
+
+@keyframes note-detail-rotate-90 {
+  from {
+    transform: rotate(var(--from-deg, 0deg));
+  }
+  to {
+    transform: rotate(var(--to-deg, 90deg));
+  }
+}
+
+@keyframes note-detail-menu-open {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes note-detail-menu-close {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.96);
+  }
+}
+
+@keyframes note-detail-slide-right {
+  from {
+    transform: translateX(0px);
+  }
+  to {
+    transform: translateX(160px);
+  }
+}
+
+@keyframes note-detail-slide-left {
+  from {
+    transform: translateX(160px);
+  }
+  to {
+    transform: translateX(0px);
+  }
+}
+
+@keyframes note-detail-sidebar-open {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0%);
+  }
+}
+
+@keyframes note-detail-sidebar-close {
+  from {
+    transform: translateX(0%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes note-detail-stagger-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0px);
+  }
+}
+
+.note-detail-stagger-item {
+  --delay: 60ms;
+  animation: note-detail-stagger-in 420ms var(--ease-out) both;
+  animation-delay: calc(var(--delay) * var(--stagger, 0));
+}
+
+.note-detail-shadow-btn {
+  box-shadow:
+    0px 0px 0px 1px rgba(0, 0, 0, 0.08),
+    0px 1px 2px -1px rgba(0, 0, 0, 0.08),
+    0px 2px 4px 0px rgba(0, 0, 0, 0.06);
+  transition: box-shadow 180ms var(--ease-out), transform 120ms var(--ease-out);
+}
+
+.note-detail-shadow-btn:hover {
+  box-shadow:
+    0px 0px 0px 1px rgba(0, 0, 0, 0.14),
+    0px 2px 4px -1px rgba(0, 0, 0, 0.12),
+    0px 4px 10px 0px rgba(0, 0, 0, 0.10);
+}
+
+.dark .note-detail-shadow-btn {
+  box-shadow:
+    0px 0px 0px 1px rgba(255, 255, 255, 0.12),
+    0px 1px 2px -1px rgba(0, 0, 0, 0.45),
+    0px 2px 6px 0px rgba(0, 0, 0, 0.35);
+}
+
+.dark .note-detail-shadow-btn:hover {
+  box-shadow:
+    0px 0px 0px 1px rgba(255, 255, 255, 0.22),
+    0px 2px 6px -1px rgba(0, 0, 0, 0.55),
+    0px 6px 14px 0px rgba(0, 0, 0, 0.45);
+}
+
+.note-detail-inset-outline {
+  outline: 1px solid rgba(0, 0, 0, 0.12);
+  outline-offset: -1px;
+}
+
+.dark .note-detail-inset-outline {
+  outline: 1px solid rgba(255, 255, 255, 0.12);
+  outline-offset: -1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .note-detail-stagger-item {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}

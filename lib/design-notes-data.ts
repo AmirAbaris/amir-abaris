@@ -55,6 +55,26 @@ export function getCategoryLabel(category: DesignNoteCategory) {
 
 export const designNotes: DesignNote[] = [
   {
+    slug: "interface-details",
+    title: "Interface details that feel better",
+    subtitle: "Eleven small craft rules for type, geometry, motion, and depth",
+    date: "2026-12-23",
+    category: "ux",
+    coverSrc: "/notes/covers/interface-details.svg",
+    coverLightSrc: "/notes/covers/interface-details-light.svg",
+    coverAlt:
+      "Minimal interface craft cover: concentric nested radii diagram (R_out = R_in + pad), optical play-icon alignment, and staggered motion timing bars",
+    summary:
+      "Great interfaces rarely come from one big move. They come from small craft decisions in wrapping, concentric radii, interruptible motion, optical alignment, and subtle depth—explored here with live interactive demos.",
+    sections: [],
+    sources: [
+      {
+        label: "Details that make interfaces feel better — Jakub Krehel",
+        href: "https://jakub.kr/writing/details-that-make-interfaces-feel-better",
+      },
+    ],
+  },
+  {
     slug: "invisible-details-of-interaction-design",
     title: "Invisible details of interaction design",
     subtitle: "Metaphors, momentum, thresholds, and when to skip motion",

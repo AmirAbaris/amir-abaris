@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#f5f5f5"/>
+  <line x1="80" y1="64" x2="80" y2="436" stroke="#dcdcdc" stroke-width="1" stroke-dasharray="4 6"/>
+  <line x1="720" y1="64" x2="720" y2="436" stroke="#dcdcdc" stroke-width="1" stroke-dasharray="4 6"/>
+  <text x="96" y="108" fill="#737373" font-family="ui-monospace, monospace" font-size="10" letter-spacing="0.12em">INTERFACE CRAFT · 11 DETAILS</text>
+  <rect x="96" y="120" width="608" height="1" fill="#d4d4d4"/>
+
+  <!-- Left panel: Concentric nested radii (R_out = R_in + pad) -->
+  <rect x="96" y="144" width="292" height="254" rx="28" fill="#ffffff" stroke="#c4c4c4" stroke-width="1.5"/>
+  <rect x="112" y="160" width="260" height="222" rx="12" fill="#f5f5f5" stroke="#111111" stroke-width="1.5"/>
+
+  <!-- Shared arc center crosshair at (124, 172) -->
+  <line x1="124" y1="144" x2="124" y2="190" stroke="#c4c4c4" stroke-width="1" stroke-dasharray="2 3"/>
+  <line x1="96" y1="172" x2="142" y2="172" stroke="#c4c4c4" stroke-width="1" stroke-dasharray="2 3"/>
+  <line x1="124" y1="172" x2="104.2" y2="152.2" stroke="#0070f3" stroke-width="1.25"/>
+  <circle cx="124" cy="172" r="2.5" fill="#0070f3"/>
+
+  <text x="132" y="218" fill="#737373" font-family="ui-monospace, monospace" font-size="10" letter-spacing="0.1em">CONCENTRIC RADII</text>
+  <text x="132" y="246" fill="#111111" font-family="ui-monospace, monospace" font-size="15" font-weight="600">R_out = R_in + pad</text>
+  <text x="132" y="268" fill="#525252" font-family="ui-monospace, monospace" font-size="11">28px  = 12px + 16px</text>
+
+  <!-- Dimension spec bar inside inner card -->
+  <line x1="132" y1="296" x2="352" y2="296" stroke="#d4d4d4" stroke-width="1"/>
+  <rect x="132" y="316" width="104" height="44" rx="6" fill="#ffffff" stroke="#d4d4d4" stroke-width="1"/>
+  <text x="144" y="335" fill="#737373" font-family="ui-monospace, monospace" font-size="9" letter-spacing="0.08em">INNER R</text>
+  <text x="144" y="351" fill="#111111" font-family="ui-monospace, monospace" font-size="11">12px</text>
+
+  <rect x="248" y="316" width="104" height="44" rx="6" fill="#ffffff" stroke="#d4d4d4" stroke-width="1"/>
+  <text x="260" y="335" fill="#737373" font-family="ui-monospace, monospace" font-size="9" letter-spacing="0.08em">PADDING</text>
+  <text x="260" y="351" fill="#0070f3" font-family="ui-monospace, monospace" font-size="11">+16px</text>
+
+  <!-- Top-right panel: Optical alignment -->
+  <rect x="412" y="144" width="292" height="118" fill="#ffffff" stroke="#d4d4d4" stroke-width="1"/>
+  <text x="428" y="168" fill="#737373" font-family="ui-monospace, monospace" font-size="10" letter-spacing="0.1em">OPTICAL ALIGNMENT</text>
+
+  <!-- Geometric center circle -->
+  <line x1="488" y1="184" x2="488" y2="240" stroke="#e0e0e0" stroke-width="1" stroke-dasharray="2 3"/>
+  <circle cx="488" cy="212" r="22" fill="#f5f5f5" stroke="#a3a3a3" stroke-width="1.25"/>
+  <polygon points="481,203 481,221 495,212" fill="#737373"/>
+  <text x="488" y="252" text-anchor="middle" fill="#737373" font-family="ui-monospace, monospace" font-size="9">0px</text>
+
+  <!-- Arrow -->
+  <line x1="534" y1="212" x2="564" y2="212" stroke="#a3a3a3" stroke-width="1.25"/>
+  <polyline points="559,208 565,212 559,216" stroke="#a3a3a3" stroke-width="1.25" fill="none"/>
+
+  <!-- Optical center circle (+2px nudge) -->
+  <line x1="614" y1="184" x2="614" y2="240" stroke="#e0e0e0" stroke-width="1" stroke-dasharray="2 3"/>
+  <circle cx="614" cy="212" r="22" fill="#f5f5f5" stroke="#111111" stroke-width="1.5"/>
+  <polygon points="609.5,203 609.5,221 623.5,212" fill="#111111"/>
+  <text x="614" y="252" text-anchor="middle" fill="#0070f3" font-family="ui-monospace, monospace" font-size="9">+2px</text>
+
+  <!-- Bottom-right panel: Staggered motion & tabular numerals -->
+  <rect x="412" y="280" width="292" height="118" fill="#ffffff" stroke="#d4d4d4" stroke-width="1"/>
+  <text x="428" y="304" fill="#737373" font-family="ui-monospace, monospace" font-size="10" letter-spacing="0.1em">MOTION · TABULAR NUMS</text>
+
+  <rect x="428" y="322" width="152" height="8" rx="2" fill="#111111"/>
+  <text x="688" y="330" text-anchor="end" fill="#111111" font-family="ui-monospace, monospace" font-size="10">000ms</text>
+
+  <rect x="444" y="344" width="136" height="8" rx="2" fill="#737373"/>
+  <text x="688" y="352" text-anchor="end" fill="#525252" font-family="ui-monospace, monospace" font-size="10">040ms</text>
+
+  <rect x="460" y="366" width="120" height="8" rx="2" fill="#c4c4c4"/>
+  <rect x="460" y="366" width="14" height="8" rx="2" fill="#0070f3"/>
+  <text x="688" y="374" text-anchor="end" fill="#737373" font-family="ui-monospace, monospace" font-size="10">080ms</text>
+
+  <line x1="80" y1="436" x2="720" y2="436" stroke="#d4d4d4" stroke-width="1"/>
+  <text x="80" y="462" fill="#737373" font-family="ui-monospace, monospace" font-size="12" letter-spacing="0.02em">TYPE · RADII · MOTION · DEPTH</text>
+</svg>

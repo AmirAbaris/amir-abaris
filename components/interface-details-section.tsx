@@ -1,20 +1,30 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { ArrowRight, Check, Copy, Pause, Play, RotateCcw, RotateCw, Send } from "lucide-react";
+import {
+  ArrowRight,
+  Check,
+  Copy,
+  Pause,
+  Pencil,
+  Play,
+  RotateCcw,
+  RotateCw,
+  Save,
+  Star,
+} from "lucide-react";
 
 type MotionVars = CSSProperties & Record<`--${string}`, string | number>;
 
 type WrapMode = "balance" | "pretty" | "balance-pretty";
 type RadiusField = "outer" | "inner" | "padding";
-type IconMorphMode = "none" | "opacity" | "blur-scale";
-type IconSnippetLang = "css" | "motion";
+type IconMorphMode = "none" | "opacity" | "all";
+type IconSnippetLang = "motion" | "css";
 type SurfaceTone = "light" | "dark";
 type CounterStatus = "running" | "paused";
-type PanelSpeed = "normal" | "slow";
+type MenuSpeed = "fast" | "slow";
 type StaggerMode = "block" | "sections" | "individual";
-type EdgeStyle = "solid" | "shadow";
-type ShadowSurfaceId = "neutral" | "tinted" | "gradient";
+type MediaIconState = "play" | "pause";
 
 type WrapModePreset = {
   id: WrapMode;
@@ -22,7 +32,6 @@ type WrapModePreset = {
   titleWrap: "balance" | "pretty";
   descWrap: "balance" | "pretty";
   defaultWidth: number;
-  guideCaption: string;
 };
 
 type RadiusState = {
@@ -37,20 +46,8 @@ type RotationState = {
   run: number;
 };
 
-type PanelMotionState = {
-  open: boolean;
-  hasInteracted: boolean;
-  run: number;
-};
-
-type SheetMotionState = {
-  expanded: boolean;
-  hasInteracted: boolean;
-  run: number;
-};
-
-type SwitchMotionState = {
-  checked: boolean;
+type InterruptibleToggleState = {
+  active: boolean;
   hasInteracted: boolean;
   run: number;
 };
@@ -58,26 +55,10 @@ type SwitchMotionState = {
 type IconMorphPreset = {
   id: IconMorphMode;
   label: string;
-  spec: string;
-  note: string;
   transition: string;
   hiddenTransform: string;
   hiddenFilter: string;
   snippets: Record<IconSnippetLang, string>;
-};
-
-type StaggerPreset = {
-  id: StaggerMode;
-  label: string;
-  note: string;
-};
-
-type ShadowSurfacePreset = {
-  id: ShadowSurfaceId;
-  label: string;
-  stageClass: string;
-  stageStyle?: CSSProperties;
-  note: string;
 };
 
 type CraftRule = {
@@ -85,14 +66,13 @@ type CraftRule = {
   spec: string;
 };
 
-const wrapModePresets: WrapModePreset[] = [
+const WRAP_MODE_PRESETS: WrapModePreset[] = [
   {
     id: "balance",
     label: "Balance",
     titleWrap: "balance",
     descWrap: "balance",
     defaultWidth: 220,
-    guideCaption: "even line lengths",
   },
   {
     id: "pretty",
@@ -100,7 +80,6 @@ const wrapModePresets: WrapModePreset[] = [
     titleWrap: "pretty",
     descWrap: "pretty",
     defaultWidth: 215,
-    guideCaption: "no orphan word",
   },
   {
     id: "balance-pretty",
@@ -108,152 +87,119 @@ const wrapModePresets: WrapModePreset[] = [
     titleWrap: "balance",
     descWrap: "pretty",
     defaultWidth: 260,
-    guideCaption: "balanced title · pretty body",
   },
 ];
 
-const iconMorphPresets: IconMorphPreset[] = [
+const ICON_MORPH_PRESETS: IconMorphPreset[] = [
   {
     id: "none",
-    label: "None",
-    spec: "0ms instant swap",
-    note: "Abrupt cut between glyphs feels mechanical and harsh.",
+    label: "No Animation",
     transition: "none",
     hiddenTransform: "scale(1)",
     hiddenFilter: "blur(0px)",
     snippets: {
+      motion: `{copied ? <Check size={16} /> : <Copy size={16} />}`,
       css: `.icon { transition: none; }\n.icon[data-hidden="true"] { opacity: 0; }`,
-      motion: `<AnimatePresence mode="wait">\n  <motion.span key={copied ? "check" : "copy"}>{icon}</motion.span>\n</AnimatePresence>`,
     },
   },
   {
     id: "opacity",
     label: "Opacity",
-    spec: "opacity 200ms ease",
-    note: "Softer than a hard cut, but the two icons still feel unrelated.",
     transition: "opacity 200ms ease",
     hiddenTransform: "scale(1)",
     hiddenFilter: "blur(0px)",
     snippets: {
-      css: `.icon { transition: opacity 200ms ease; }\n.icon[data-hidden="true"] { opacity: 0; }`,
-      motion: `<motion.span\n  initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}\n  transition={{ duration: 0.2 }}\n/>`,
+      motion: `<AnimatePresence mode="popLayout" initial={false}>\n  <motion.span\n    key={copied ? "check" : "copy"}\n    initial={{ opacity: 0 }}\n    animate={{ opacity: 1 }}\n    exit={{ opacity: 0 }}\n    transition={{ duration: 0.2 }}\n  >\n    {copied ? <Check size={16} /> : <Copy size={16} />}\n  </motion.span>\n</AnimatePresence>`,
+      css: `.icon {\n  transition: opacity 200ms ease;\n}\n.icon[data-hidden="true"] {\n  opacity: 0;\n}`,
     },
   },
   {
-    id: "blur-scale",
-    label: "Opacity + Scale + Blur",
-    spec: "opacity + scale(0.65) + blur(4px) · 240ms",
-    note: "Softening edges and shrinking the outgoing icon blends both into one continuous morph.",
+    id: "all",
+    label: "All",
     transition:
       "opacity 240ms var(--ease-out), transform 240ms var(--ease-out), filter 240ms var(--ease-out)",
     hiddenTransform: "scale(0.65)",
     hiddenFilter: "blur(4px)",
     snippets: {
-      css: `.icon { transition: opacity 240ms var(--ease-out), transform 240ms var(--ease-out), filter 240ms var(--ease-out); }\n.icon[data-hidden="true"] { opacity: 0; transform: scale(0.65); filter: blur(4px); }`,
-      motion: `<motion.span\n  initial={{ opacity: 0, scale: 0.65, filter: "blur(4px)" }}\n  animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}\n  exit={{ opacity: 0, scale: 0.65, filter: "blur(4px)" }}\n  transition={{ duration: 0.24, ease: [0.23, 1, 0.32, 1] }}\n/>`,
+      motion: `<AnimatePresence mode="popLayout" initial={false}>\n  <motion.span\n    key={copied ? "check" : "copy"}\n    initial={{ opacity: 0, scale: 0.65, filter: "blur(4px)" }}\n    animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}\n    exit={{ opacity: 0, scale: 0.65, filter: "blur(4px)" }}\n    transition={{ duration: 0.24, ease: [0.23, 1, 0.32, 1] }}\n  >\n    {copied ? <Check size={16} /> : <Copy size={16} />}\n  </motion.span>\n</AnimatePresence>`,
+      css: `.icon {\n  transition: opacity 240ms var(--ease-out),\n    transform 240ms var(--ease-out),\n    filter 240ms var(--ease-out);\n}\n.icon[data-hidden="true"] {\n  opacity: 0;\n  transform: scale(0.65);\n  filter: blur(4px);\n}`,
     },
   },
 ];
 
-const panelSpeedConfig: Record<PanelSpeed, { label: string; durationMs: number }> = {
-  normal: { label: "Fast 1×", durationMs: 280 },
-  slow: { label: "Slow 0.35×", durationMs: 800 },
+const MENU_SPEED_CONFIG: Record<MenuSpeed, { label: string; durationMs: number }> = {
+  fast: { label: "Fast", durationMs: 260 },
+  slow: { label: "Slow", durationMs: 750 },
 };
 
-const staggerHeadingWords = ["Faster", "builds", "with", "zero", "config", "drift"];
+const MENU_ITEMS = [
+  { label: "Edit", icon: Pencil },
+  { label: "Copy", icon: Copy },
+  { label: "Save", icon: Save },
+] as const;
 
-const staggerPresets: StaggerPreset[] = [
-  {
-    id: "block",
-    label: "Block",
-    note: "Everything arrives as one heavy slab at delay 0ms.",
-  },
-  {
-    id: "sections",
-    label: "Sections",
-    note: "Heading group enters first, then body and actions follow 120ms later.",
-  },
-  {
-    id: "individual",
-    label: "Individual",
-    note: "Each heading word, body block, and button cascades 60ms apart with translateY(10px) + blur(4px).",
-  },
-];
+const STAGGER_HEADING_WORDS = ["Build", "interfaces", "that", "feel", "effortless"];
 
-const shadowSurfacePresets: ShadowSurfacePreset[] = [
-  {
-    id: "neutral",
-    label: "Neutral",
-    stageClass: "bg-muted",
-    note: "On neutral surfaces, a translucent ring stays crisp without adding visual weight.",
-  },
-  {
-    id: "tinted",
-    label: "Tinted",
-    stageClass: "bg-[#e8eef6] dark:bg-[#141c27]",
-    note: "Opaque gray borders clash with tinted surfaces; translucent shadows inherit the tint.",
-  },
-  {
-    id: "gradient",
-    label: "Gradient",
-    stageClass: "",
-    stageStyle: {
-      background:
-        "linear-gradient(135deg, color-mix(in srgb, var(--foreground) 8%, var(--background)) 0%, color-mix(in srgb, var(--ring) 16%, var(--background)) 55%, color-mix(in srgb, var(--foreground) 12%, var(--background)) 100%)",
-    },
-    note: "Across a gradient, a fixed border looks uneven while a layered shadow adapts at every edge.",
-  },
-];
+const SPECTRUM_STEPS = [
+  "#0c4a6e",
+  "#075985",
+  "#0369a1",
+  "#0284c7",
+  "#0ea5e9",
+  "#38bdf8",
+  "#7dd3fc",
+  "#e0f2fe",
+] as const;
 
-const craftRules: CraftRule[] = [
+const CRAFT_RULES: CraftRule[] = [
   {
     term: "Text wrapping",
-    spec: "text-wrap: balance on headings · text-wrap: pretty on body copy to prevent orphan words.",
+    spec: "text-wrap: balance on headings · text-wrap: pretty on body copy to eliminate orphans.",
   },
   {
     term: "Concentric radii",
-    spec: "outerRadius = innerRadius + padding so nested corners share the same center point.",
+    spec: "outer radius = inner radius + padding so nested corners share the exact same center.",
   },
   {
     term: "Icon morph",
-    spec: "Crossfade icons with opacity + scale(0.65) + blur(4px) over 220–260ms ease-out.",
+    spec: "Crossfade icons with opacity + scale(0.65) + blur(4px) over 240ms ease-out.",
   },
   {
     term: "Text rendering",
-    spec: "Apply antialiased (-webkit-font-smoothing: antialiased) on <body> for even stroke weight.",
+    spec: "Apply antialiased (-webkit-font-smoothing: antialiased) on <body> for crisp strokes.",
   },
   {
     term: "Tabular numbers",
-    spec: "Use font-variant-numeric: tabular-nums on timers, counters, prices, and table columns.",
+    spec: "Use font-variant-numeric: tabular-nums on live counters, timers, and numeric columns.",
   },
   {
     term: "Interruptibility",
-    spec: "Prefer CSS transitions over keyframes for user-driven state changes so motion redirects mid-flight.",
+    spec: "Prefer CSS transitions over keyframes so user-driven motion redirects mid-flight.",
   },
   {
     term: "Staggered enter",
-    spec: "Split hero/card reveals into tiers with 50–80ms --stagger offsets, translateY, and light blur.",
+    spec: "Split reveals with --stagger offsets, translateY(8px), and blur(6px) into sharp focus.",
   },
   {
     term: "Subtle exits",
-    spec: "Exit overlays ~60–65% of travel while fading opacity + slight blur instead of sliding 100% away.",
+    spec: "Slide overlays out ~65% while fading opacity to 0 and blur(4px) instead of 100% travel.",
   },
   {
     term: "Optical balance",
-    spec: "Trim padding beside trailing icons (e.g. 24px / 20px) and nudge play triangles +2px right.",
+    spec: "Trim button right padding (24px / 20px), nudge Play +4px right, and lift stars 2px up.",
   },
   {
     term: "Layered shadows",
-    spec: "Replace opaque 1px borders with a 3-layer translucent shadow ring that adapts to any surface.",
+    spec: "Use 3-layer translucent box-shadows instead of opaque 1px borders so edges adapt to any surface.",
   },
   {
     term: "Inset outline",
-    spec: "Add outline: 1px solid rgba(...) with outline-offset: -1px on photos so bright edges never bleed.",
+    spec: "Add outline: 1px solid rgba(...) with outline-offset: -1px on images so edges stay anchored.",
   },
 ];
 
 const toggleButtonBase =
-  "border px-2.5 py-1.5 font-mono text-[11px] leading-[1.2] tabular-nums transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+  "border px-2.5 py-1 font-mono text-[11px] leading-[1.2] tabular-nums transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
 function getToggleClass(active: boolean) {
   return active
@@ -289,12 +235,55 @@ function updateConcentricRadius(
   return { outer, inner: candidateInner, padding: prev.padding };
 }
 
-function formatCounter(ticks: number): string {
-  const totalSeconds = Math.floor(ticks / 100);
-  const minutes = Math.floor(totalSeconds / 60) % 60;
-  const seconds = totalSeconds % 60;
-  const hundredths = ticks % 100;
-  return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}.${String(hundredths).padStart(2, "0")}`;
+function ComparisonFooter({
+  leftLabel,
+  rightLabel,
+}: {
+  leftLabel: string;
+  rightLabel: string;
+}) {
+  return (
+    <div className="grid grid-cols-2 divide-x divide-border border-t border-border bg-background font-mono text-[11px]">
+      <div className="flex items-center justify-center gap-1.5 px-3 py-2 text-muted-foreground">
+        <span aria-hidden="true">×</span>
+        <span>{leftLabel}</span>
+      </div>
+      <div className="flex items-center justify-center gap-1.5 px-3 py-2 text-foreground">
+        <span aria-hidden="true">✓</span>
+        <span>{rightLabel}</span>
+      </div>
+    </div>
+  );
+}
+
+function CheckboxControl({
+  checked,
+  onChange,
+  label,
+}: {
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+  label: string;
+}) {
+  return (
+    <label className="inline-flex cursor-pointer select-none items-center gap-2 font-mono text-[11px] text-muted-foreground hover:text-foreground">
+      <input
+        type="checkbox"
+        checked={checked}
+        onChange={(e) => onChange(e.target.checked)}
+        className="h-3.5 w-3.5 accent-foreground"
+      />
+      <span>{label}</span>
+    </label>
+  );
+}
+
+function CodeBlock({ code }: { code: string }) {
+  return (
+    <pre className="mt-3 overflow-x-auto border border-border bg-background px-3.5 py-3 font-mono text-[11px] leading-[1.6] text-foreground">
+      <code>{code}</code>
+    </pre>
+  );
 }
 
 export function InterfaceDetailsSection() {
@@ -304,16 +293,16 @@ export function InterfaceDetailsSection() {
   const [showWrapGuides, setShowWrapGuides] = useState(true);
 
   // 2. Concentric border radius
+  const [showRadiusValues, setShowRadiusValues] = useState(true);
   const [radiusState, setRadiusState] = useState<RadiusState>({
     outer: 24,
     inner: 12,
     padding: 12,
   });
-  const [showRadiusValues, setShowRadiusValues] = useState(true);
 
   // 3. Contextual icon morph
-  const [iconMorphMode, setIconMorphMode] = useState<IconMorphMode>("blur-scale");
-  const [iconSnippetLang, setIconSnippetLang] = useState<IconSnippetLang>("css");
+  const [iconMorphMode, setIconMorphMode] = useState<IconMorphMode>("all");
+  const [iconSnippetLang, setIconSnippetLang] = useState<IconSnippetLang>("motion");
   const [isCopied, setIsCopied] = useState(false);
   const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -322,23 +311,23 @@ export function InterfaceDetailsSection() {
 
   // 5. Tabular numbers
   const [counterStatus, setCounterStatus] = useState<CounterStatus>("running");
-  const [counterTicks, setCounterTicks] = useState(11108);
+  const [counterValue, setCounterValue] = useState(1000);
 
   // 6. Interruptible animations
   const [rotation, setRotation] = useState<RotationState>({ fromDeg: 0, toDeg: 0, run: 0 });
-  const [panelMotion, setPanelMotion] = useState<PanelMotionState>({
-    open: true,
+  const [menuSpeed, setMenuSpeed] = useState<MenuSpeed>("slow");
+  const [menuMotion, setMenuMotion] = useState<InterruptibleToggleState>({
+    active: false,
     hasInteracted: false,
     run: 0,
   });
-  const [panelSpeed, setPanelSpeed] = useState<PanelSpeed>("slow");
-  const [sheetMotion, setSheetMotion] = useState<SheetMotionState>({
-    expanded: false,
+  const [slideMotion, setSlideMotion] = useState<InterruptibleToggleState>({
+    active: false,
     hasInteracted: false,
     run: 0,
   });
-  const [switchMotion, setSwitchMotion] = useState<SwitchMotionState>({
-    checked: false,
+  const [sidebarMotion, setSidebarMotion] = useState<InterruptibleToggleState>({
+    active: true,
     hasInteracted: false,
     run: 0,
   });
@@ -348,23 +337,20 @@ export function InterfaceDetailsSection() {
   const [staggerReplayKey, setStaggerReplayKey] = useState(0);
 
   // 8. Subtle exit animations
-  const [exitPanelVisible, setExitPanelVisible] = useState(true);
+  const [exitOpen, setExitOpen] = useState(true);
 
   // 9. Optical vs geometric alignment
-  const [showPaddingGuides, setShowPaddingGuides] = useState(true);
-  const [isMediaPlaying, setIsMediaPlaying] = useState(false);
+  const [showButtonPadding, setShowButtonPadding] = useState(true);
+  const [mediaIcon, setMediaIcon] = useState<MediaIconState>("play");
   const [showPlayMargin, setShowPlayMargin] = useState(true);
-  const [showSquareMargin, setShowSquareMargin] = useState(true);
+  const [showStarMargin, setShowStarMargin] = useState(true);
 
   // 10. Shadows instead of borders
-  const [edgeStyle, setEdgeStyle] = useState<EdgeStyle>("shadow");
-  const [shadowSurfaceId, setShadowSurfaceId] = useState<ShadowSurfaceId>("tinted");
-  const [cardHovered, setCardHovered] = useState(false);
+  const [showTintedBg, setShowTintedBg] = useState(false);
 
   // 11. Inset outline on images
-  const [insetOutlineEnabled, setInsetOutlineEnabled] = useState(true);
-  const [imageBackdrop, setImageBackdrop] = useState<SurfaceTone>("light");
-  const [designSystemOutlineEnabled, setDesignSystemOutlineEnabled] = useState(true);
+  const [showArtworkOutline, setShowArtworkOutline] = useState(true);
+  const [showSpectrumOutline, setShowSpectrumOutline] = useState(true);
 
   useEffect(() => {
     return () => {
@@ -377,21 +363,16 @@ export function InterfaceDetailsSection() {
   useEffect(() => {
     if (counterStatus !== "running") return;
     const id = setInterval(() => {
-      setCounterTicks((prev) => (prev + 17) % 359999);
-    }, 75);
+      setCounterValue((prev) => (prev >= 1999 ? 1000 : prev + 1));
+    }, 45);
     return () => clearInterval(id);
   }, [counterStatus]);
 
   const activeWrapPreset =
-    wrapModePresets.find((preset) => preset.id === wrapMode) ?? wrapModePresets[2];
+    WRAP_MODE_PRESETS.find((preset) => preset.id === wrapMode) ?? WRAP_MODE_PRESETS[2];
   const activeMorph =
-    iconMorphPresets.find((preset) => preset.id === iconMorphMode) ?? iconMorphPresets[2];
-  const activeStagger =
-    staggerPresets.find((preset) => preset.id === staggerMode) ?? staggerPresets[2];
-  const activeSurface =
-    shadowSurfacePresets.find((preset) => preset.id === shadowSurfaceId) ??
-    shadowSurfacePresets[1];
-  const activePanelSpeed = panelSpeedConfig[panelSpeed];
+    ICON_MORPH_PRESETS.find((preset) => preset.id === iconMorphMode) ?? ICON_MORPH_PRESETS[2];
+  const activeMenuSpeed = MENU_SPEED_CONFIG[menuSpeed];
 
   const handleSelectWrapMode = (preset: WrapModePreset) => {
     setWrapMode(preset.id);
@@ -419,7 +400,7 @@ export function InterfaceDetailsSection() {
     });
   };
 
-  const handleRotate90 = () => {
+  const handleRotate = () => {
     setRotation((prev) => ({
       fromDeg: prev.toDeg,
       toDeg: prev.toDeg + 90,
@@ -427,25 +408,25 @@ export function InterfaceDetailsSection() {
     }));
   };
 
-  const handleTogglePanel = () => {
-    setPanelMotion((prev) => ({
-      open: !prev.open,
+  const handleToggleMenu = () => {
+    setMenuMotion((prev) => ({
+      active: !prev.active,
       hasInteracted: true,
       run: prev.run + 1,
     }));
   };
 
-  const handleToggleSheet = () => {
-    setSheetMotion((prev) => ({
-      expanded: !prev.expanded,
+  const handleToggleSlide = () => {
+    setSlideMotion((prev) => ({
+      active: !prev.active,
       hasInteracted: true,
       run: prev.run + 1,
     }));
   };
 
-  const handleToggleSwitch = () => {
-    setSwitchMotion((prev) => ({
-      checked: !prev.checked,
+  const handleToggleSidebar = () => {
+    setSidebarMotion((prev) => ({
+      active: !prev.active,
       hasInteracted: true,
       run: prev.run + 1,
     }));
@@ -456,15 +437,9 @@ export function InterfaceDetailsSection() {
     setStaggerReplayKey((k) => k + 1);
   };
 
-  const counterReadout = formatCounter(counterTicks);
-  const metricReadout = `${((counterTicks % 9000) + 1000).toLocaleString("en-US")} ms`;
-
-  const shadowCardBoxShadow =
-    edgeStyle === "shadow"
-      ? cardHovered
-        ? "0 0 0 1px color-mix(in srgb, var(--foreground) 16%, transparent), 0 4px 10px -2px rgba(0, 0, 0, 0.14), 0 12px 24px -6px rgba(0, 0, 0, 0.12)"
-        : "0 0 0 1px color-mix(in srgb, var(--foreground) 11%, transparent), 0 1px 2px -1px rgba(0, 0, 0, 0.10), 0 3px 8px 0 rgba(0, 0, 0, 0.08)"
-      : "none";
+  const toggleMediaIcon = () => {
+    setMediaIcon((prev) => (prev === "play" ? "pause" : "play"));
+  };
 
   return (
     <div>
@@ -472,19 +447,10 @@ export function InterfaceDetailsSection() {
       <section className="portfolio-note-block" aria-labelledby="detail-text-wrap">
         <div className="portfolio-note-block-heading-row">
           <h2 id="detail-text-wrap" className="portfolio-note-block-heading text-balance">
-            1. Text wrapping: balance and pretty
+            1. Text wrapping
           </h2>
-          <span className="font-mono text-[11px] text-muted-foreground tabular-nums">
-            width: {wrapWidth}px
-          </span>
-        </div>
-        <p className="portfolio-note-prose">
-          Default wrapping fills the first line greedily and leaves awkward one-word orphans at the end. Pair <code>text-wrap: balance</code> on headings with <code>text-wrap: pretty</code> on short descriptions so every block sits with even visual weight.
-        </p>
-
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap gap-1.5" role="group" aria-label="Text wrap comparison preset">
-            {wrapModePresets.map((preset) => (
+          <div className="flex flex-wrap gap-1" role="group" aria-label="Text wrap preset">
+            {WRAP_MODE_PRESETS.map((preset) => (
               <button
                 key={preset.id}
                 type="button"
@@ -496,20 +462,82 @@ export function InterfaceDetailsSection() {
               </button>
             ))}
           </div>
-          <button
-            type="button"
-            aria-pressed={showWrapGuides}
-            onClick={() => setShowWrapGuides((v) => !v)}
-            className={getToggleClass(showWrapGuides)}
-          >
-            {showWrapGuides ? "Hide guides" : "Show guides"}
-          </button>
+        </div>
+        <p className="portfolio-note-prose">
+          Default wrapping fills the first line greedily and leaves awkward single-word orphans. Pair{" "}
+          <code>text-wrap: balance</code> on headings with <code>text-wrap: pretty</code> on body copy for even rhythm.
+        </p>
+
+        <div className="mt-4 border border-border bg-card">
+          <div className="grid grid-cols-1 divide-y divide-border sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+            {/* Left: Default */}
+            <div className="flex flex-col">
+              <div className="border-b border-dashed border-border px-3.5 py-2 text-center font-mono text-[10px] text-muted-foreground">
+                title wrap | description wrap
+              </div>
+              <div className="flex min-h-[176px] flex-1 items-stretch justify-center overflow-x-auto px-4">
+                <div
+                  className={
+                    showWrapGuides
+                      ? "flex flex-col justify-center border-x border-dashed border-foreground/30 py-6"
+                      : "flex flex-col justify-center py-6"
+                  }
+                  style={{ width: `${wrapWidth}px`, maxWidth: "100%" }}
+                >
+                  <h3
+                    className="text-[16px] font-semibold leading-[1.28] tracking-[-0.02em] text-foreground"
+                    style={{ textWrap: "wrap" }}
+                  >
+                    Ship calmer releases with smaller diffs
+                  </h3>
+                  <p
+                    className="mt-2 text-[13px] leading-[1.55] text-muted-foreground"
+                    style={{ textWrap: "wrap" }}
+                  >
+                    Every layout reads faster when headings break evenly and final lines never leave a lonely word.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Right: Selected preset */}
+            <div className="flex flex-col">
+              <div className="border-b border-dashed border-border px-3.5 py-2 text-center font-mono text-[10px] text-foreground">
+                title {activeWrapPreset.titleWrap} | description {activeWrapPreset.descWrap}
+              </div>
+              <div className="flex min-h-[176px] flex-1 items-stretch justify-center overflow-x-auto px-4">
+                <div
+                  className={
+                    showWrapGuides
+                      ? "flex flex-col justify-center border-x border-dashed border-foreground/30 py-6"
+                      : "flex flex-col justify-center py-6"
+                  }
+                  style={{ width: `${wrapWidth}px`, maxWidth: "100%" }}
+                >
+                  <h3
+                    className="text-[16px] font-semibold leading-[1.28] tracking-[-0.02em] text-foreground"
+                    style={{ textWrap: activeWrapPreset.titleWrap }}
+                  >
+                    Ship calmer releases with smaller diffs
+                  </h3>
+                  <p
+                    className="mt-2 text-[13px] leading-[1.55] text-muted-foreground"
+                    style={{ textWrap: activeWrapPreset.descWrap }}
+                  >
+                    Every layout reads faster when headings break evenly and final lines never leave a lonely word.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <ComparisonFooter leftLabel="Default" rightLabel={activeWrapPreset.label} />
         </div>
 
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border border-border bg-card px-3.5 py-2.5">
+        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-3 border border-border bg-card px-3.5 py-2">
           <label
             htmlFor="wrap-width-slider"
-            className="flex flex-1 min-w-[200px] items-center gap-3 font-mono text-[11px] text-foreground tabular-nums"
+            className="flex min-w-[200px] flex-1 items-center gap-3 font-mono text-[11px] text-foreground tabular-nums"
           >
             <span className="shrink-0 text-muted-foreground">Width</span>
             <input
@@ -521,94 +549,16 @@ export function InterfaceDetailsSection() {
               onChange={(e) => setWrapWidth(Number(e.target.value))}
               className="w-full accent-foreground"
             />
-            <span className="w-11 shrink-0 text-right">{wrapWidth}px</span>
+            <span className="w-10 shrink-0 text-right">{wrapWidth}px</span>
           </label>
-        </div>
-
-        <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div className="flex flex-col border border-border bg-card">
-            <div className="flex flex-wrap items-center justify-between gap-1.5 border-b border-dashed border-border bg-background px-3.5 py-2 font-mono text-[10px]">
-              <span className="text-[11px] text-foreground">Default</span>
-              <div className="flex flex-wrap gap-1">
-                <span className="border border-border bg-card px-1.5 py-0.5 text-muted-foreground">
-                  title: wrap
-                </span>
-                <span className="border border-border bg-card px-1.5 py-0.5 text-muted-foreground">
-                  desc: wrap
-                </span>
-              </div>
-            </div>
-            <div className="flex flex-1 items-center justify-center overflow-x-auto p-4">
-              <div
-                className={
-                  showWrapGuides
-                    ? "relative border-x border-dashed border-foreground/45 bg-muted/40 px-2.5 py-2"
-                    : "px-1 py-1"
-                }
-                style={{ width: `${wrapWidth}px`, maxWidth: "100%" }}
-              >
-                {showWrapGuides ? (
-                  <div className="mb-1.5 font-mono text-[9px] uppercase tracking-[0.06em] text-muted-foreground tabular-nums">
-                    {wrapWidth}px · greedy breaks
-                  </div>
-                ) : null}
-                <h3
-                  className="text-[17px] font-semibold leading-[1.25] tracking-[-0.02em] text-foreground"
-                  style={{ textWrap: "wrap" }}
-                >
-                  Ship calmer releases with smaller diffs
-                </h3>
-                <p
-                  className="mt-2 text-[13px] leading-[1.55] text-muted-foreground"
-                  style={{ textWrap: "wrap" }}
-                >
-                  Every layout reads faster when headings break evenly and final lines never leave a lonely word behind.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div className="flex flex-col border border-[var(--border-strong)] bg-card">
-            <div className="flex flex-wrap items-center justify-between gap-1.5 border-b border-dashed border-border bg-background px-3.5 py-2 font-mono text-[10px]">
-              <span className="text-[11px] text-foreground">{activeWrapPreset.label}</span>
-              <div className="flex flex-wrap gap-1">
-                <span className="border border-[var(--border-strong)] bg-card px-1.5 py-0.5 text-foreground">
-                  title: {activeWrapPreset.titleWrap}
-                </span>
-                <span className="border border-[var(--border-strong)] bg-card px-1.5 py-0.5 text-foreground">
-                  desc: {activeWrapPreset.descWrap}
-                </span>
-              </div>
-            </div>
-            <div className="flex flex-1 items-center justify-center overflow-x-auto p-4">
-              <div
-                className={
-                  showWrapGuides
-                    ? "relative border-x border-dashed border-foreground/45 bg-muted/40 px-2.5 py-2"
-                    : "px-1 py-1"
-                }
-                style={{ width: `${wrapWidth}px`, maxWidth: "100%" }}
-              >
-                {showWrapGuides ? (
-                  <div className="mb-1.5 font-mono text-[9px] uppercase tracking-[0.06em] text-muted-foreground tabular-nums">
-                    {wrapWidth}px · {activeWrapPreset.guideCaption}
-                  </div>
-                ) : null}
-                <h3
-                  className="text-[17px] font-semibold leading-[1.25] tracking-[-0.02em] text-foreground"
-                  style={{ textWrap: activeWrapPreset.titleWrap }}
-                >
-                  Ship calmer releases with smaller diffs
-                </h3>
-                <p
-                  className="mt-2 text-[13px] leading-[1.55] text-muted-foreground"
-                  style={{ textWrap: activeWrapPreset.descWrap }}
-                >
-                  Every layout reads faster when headings break evenly and final lines never leave a lonely word behind.
-                </p>
-              </div>
-            </div>
-          </div>
+          <button
+            type="button"
+            aria-pressed={showWrapGuides}
+            onClick={() => setShowWrapGuides((v) => !v)}
+            className={getToggleClass(showWrapGuides)}
+          >
+            {showWrapGuides ? "Hide guides" : "Show guides"}
+          </button>
         </div>
       </section>
 
@@ -618,161 +568,223 @@ export function InterfaceDetailsSection() {
           <h2 id="detail-concentric-radius" className="portfolio-note-block-heading text-balance">
             2. Concentric border radius
           </h2>
-          <button
-            type="button"
-            aria-pressed={showRadiusValues}
-            onClick={() => setShowRadiusValues((v) => !v)}
-            className={getToggleClass(showRadiusValues)}
-          >
-            {showRadiusValues ? "Hide values" : "Show values"}
-          </button>
+          <CheckboxControl
+            checked={showRadiusValues}
+            onChange={setShowRadiusValues}
+            label="Show values"
+          />
         </div>
         <p className="portfolio-note-prose">
-          Nested rounded elements look pinched when they share the same radius. Lock the outer radius to <code>inner + padding</code> so both arcs sweep around the exact same center point.
+          Nested rounded corners look pinched when they share the same radius. Set the outer radius to{" "}
+          <code>inner radius + padding</code> so both arcs share the same center point.
         </p>
 
-        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {/* Mismatched */}
-          <div className="flex flex-col border border-border bg-card">
-            <div className="flex items-center justify-between border-b border-dashed border-border bg-background px-3.5 py-2 font-mono text-[11px] tabular-nums">
-              <span className="text-foreground">Mismatched</span>
-              <span className="text-muted-foreground">
-                outer {radiusState.outer}px · inner {radiusState.outer}px
-              </span>
-            </div>
-            <div className="flex flex-1 items-center justify-center bg-background p-5">
-              <div
-                className="relative w-full max-w-[232px] border border-border bg-card transition-[border-radius,padding] duration-150"
-                style={{
-                  borderRadius: `${radiusState.outer}px`,
-                  padding: `${radiusState.padding}px`,
-                }}
-              >
+        {/* Demo A: Mismatched vs Concentric */}
+        <div className="mt-4 border border-border bg-card">
+          <div className="grid grid-cols-2 divide-x divide-border">
+            {/* Left: Mismatched (12px / 12px) */}
+            <div className="flex min-h-[196px] items-center justify-center p-6">
+              <div className="relative">
                 {showRadiusValues ? (
-                  <span className="pointer-events-none absolute -top-2.5 left-3 border border-border bg-background px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground tabular-nums">
-                    outer: {radiusState.outer}px
+                  <span className="pointer-events-none absolute -top-6 -left-1 border border-border bg-background px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground tabular-nums">
+                    12px
                   </span>
                 ) : null}
                 <div
-                  className="flex min-h-[104px] flex-col justify-between border border-border bg-muted p-3.5 transition-[border-radius] duration-150"
-                  style={{ borderRadius: `${radiusState.outer}px` }}
+                  className="relative flex h-[112px] w-[112px] items-center justify-center border border-[var(--border-strong)] bg-background"
+                  style={{ borderRadius: "12px", padding: "8px" }}
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-muted-foreground">
-                      Same radius
-                    </span>
+                  {showRadiusValues ? (
+                    <svg
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -top-[1px] -left-[1px]"
+                      width="28"
+                      height="28"
+                      viewBox="0 0 28 28"
+                      fill="none"
+                    >
+                      <path
+                        d="M 1 13 A 12 12 0 0 1 13 1"
+                        stroke="var(--ring)"
+                        strokeWidth="1.5"
+                        strokeDasharray="2.5 2"
+                      />
+                    </svg>
+                  ) : null}
+                  <div
+                    className="relative flex h-[96px] w-[96px] items-center justify-center border border-border bg-muted"
+                    style={{ borderRadius: "12px" }}
+                  >
                     {showRadiusValues ? (
-                      <span className="border border-border bg-card px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground tabular-nums">
-                        inner: {radiusState.outer}px
-                      </span>
+                      <>
+                        <svg
+                          aria-hidden="true"
+                          className="pointer-events-none absolute -top-[1px] -left-[1px]"
+                          width="24"
+                          height="24"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                        >
+                          <path
+                            d="M 1 13 A 12 12 0 0 1 13 1"
+                            stroke="var(--ring)"
+                            strokeWidth="1.5"
+                            strokeDasharray="2.5 2"
+                          />
+                        </svg>
+                        <span className="pointer-events-none border border-border bg-card px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground tabular-nums">
+                          12px
+                        </span>
+                      </>
                     ) : null}
                   </div>
-                  <div className="mt-3 font-mono text-[10px] text-muted-foreground tabular-nums">
-                    Pinched diagonal gap
+                </div>
+              </div>
+            </div>
+
+            {/* Right: Concentric (20px / 12px) */}
+            <div className="flex min-h-[196px] items-center justify-center p-6">
+              <div className="relative">
+                {showRadiusValues ? (
+                  <span className="pointer-events-none absolute -top-6 -left-1 border border-[var(--border-strong)] bg-background px-1.5 py-0.5 font-mono text-[10px] text-foreground tabular-nums">
+                    20px
+                  </span>
+                ) : null}
+                <div
+                  className="relative flex h-[112px] w-[112px] items-center justify-center border border-[var(--border-strong)] bg-background"
+                  style={{ borderRadius: "20px", padding: "8px" }}
+                >
+                  {showRadiusValues ? (
+                    <svg
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -top-[1px] -left-[1px]"
+                      width="28"
+                      height="28"
+                      viewBox="0 0 28 28"
+                      fill="none"
+                    >
+                      <path
+                        d="M 1 21 A 20 20 0 0 1 21 1"
+                        stroke="var(--ring)"
+                        strokeWidth="1.5"
+                        strokeDasharray="2.5 2"
+                      />
+                    </svg>
+                  ) : null}
+                  <div
+                    className="relative flex h-[96px] w-[96px] items-center justify-center border border-border bg-muted"
+                    style={{ borderRadius: "12px" }}
+                  >
+                    {showRadiusValues ? (
+                      <>
+                        <svg
+                          aria-hidden="true"
+                          className="pointer-events-none absolute -top-[1px] -left-[1px]"
+                          width="24"
+                          height="24"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                        >
+                          <path
+                            d="M 1 13 A 12 12 0 0 1 13 1"
+                            stroke="var(--ring)"
+                            strokeWidth="1.5"
+                            strokeDasharray="2.5 2"
+                          />
+                        </svg>
+                        <span className="pointer-events-none border border-border bg-card px-1.5 py-0.5 font-mono text-[10px] text-foreground tabular-nums">
+                          12px
+                        </span>
+                      </>
+                    ) : null}
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Concentric */}
-          <div className="flex flex-col border border-[var(--border-strong)] bg-card">
-            <div className="flex items-center justify-between border-b border-dashed border-border bg-background px-3.5 py-2 font-mono text-[11px] tabular-nums">
-              <span className="text-foreground">Concentric</span>
-              <span className="text-muted-foreground">
-                {radiusState.inner} + {radiusState.padding} = {radiusState.outer}px
-              </span>
-            </div>
-            <div className="flex flex-1 items-center justify-center bg-background p-5">
-              <div
-                className="relative w-full max-w-[232px] border border-[var(--border-strong)] bg-card transition-[border-radius,padding] duration-150"
-                style={{
-                  borderRadius: `${radiusState.outer}px`,
-                  padding: `${radiusState.padding}px`,
-                }}
-              >
-                {showRadiusValues ? (
-                  <span className="pointer-events-none absolute -top-2.5 left-3 border border-[var(--border-strong)] bg-background px-1.5 py-0.5 font-mono text-[10px] text-foreground tabular-nums">
-                    outer: {radiusState.outer}px
-                  </span>
-                ) : null}
-                <div
-                  className="flex min-h-[104px] flex-col justify-between border border-border bg-muted p-3.5 transition-[border-radius] duration-150"
-                  style={{ borderRadius: `${radiusState.inner}px` }}
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-muted-foreground">
-                      Shared center
-                    </span>
-                    {showRadiusValues ? (
-                      <span className="border border-border bg-card px-1.5 py-0.5 font-mono text-[10px] text-foreground tabular-nums">
-                        inner: {radiusState.inner}px
-                      </span>
-                    ) : null}
-                  </div>
-                  <div className="mt-3 font-mono text-[10px] text-foreground tabular-nums">
-                    Uniform {radiusState.padding}px gap around every arc
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          <ComparisonFooter leftLabel="Mismatched" rightLabel="Concentric" />
         </div>
 
-        {/* 3 coupled sliders */}
-        <div className="mt-3 grid grid-cols-1 gap-4 border border-border bg-card p-4 sm:grid-cols-3">
-          <div>
-            <div className="mb-1 flex items-center justify-between font-mono text-[11px] tabular-nums">
-              <label htmlFor="outer-radius-slider" className="text-foreground">
-                Outer radius
-              </label>
-              <span className="text-muted-foreground">{radiusState.outer}px</span>
+        {/* Formula bar */}
+        <div className="mt-3 flex items-center justify-center border border-dashed border-border bg-background px-4 py-2.5 font-mono text-[12px] text-foreground">
+          outer radius = inner radius + padding
+        </div>
+
+        {/* Demo B: Interactive 3-slider calculator */}
+        <div className="mt-3 border border-border bg-card">
+          <div className="flex min-h-[192px] flex-col items-center justify-center gap-4 p-6">
+            <div
+              className="flex h-[128px] w-[128px] items-center justify-center border border-[var(--border-strong)] bg-background transition-[border-radius,padding] duration-100"
+              style={{
+                borderRadius: `${radiusState.outer}px`,
+                padding: `${radiusState.padding}px`,
+              }}
+            >
+              <div
+                className="h-full w-full border border-border bg-muted transition-[border-radius] duration-100"
+                style={{ borderRadius: `${radiusState.inner}px` }}
+              />
             </div>
-            <input
-              id="outer-radius-slider"
-              type="range"
-              min={4}
-              max={64}
-              value={radiusState.outer}
-              onChange={(e) => handleRadiusChange("outer", Number(e.target.value))}
-              className="w-full accent-foreground"
-            />
+            <div className="font-mono text-[11px] text-muted-foreground tabular-nums">
+              {radiusState.outer}px = {radiusState.inner}px + {radiusState.padding}px
+            </div>
           </div>
 
-          <div>
-            <div className="mb-1 flex items-center justify-between font-mono text-[11px] tabular-nums">
-              <label htmlFor="inner-radius-slider" className="text-foreground">
-                Inner radius
-              </label>
-              <span className="text-muted-foreground">{radiusState.inner}px</span>
+          <div className="grid grid-cols-1 gap-4 border-t border-border bg-background p-4 sm:grid-cols-3">
+            <div>
+              <div className="mb-1.5 flex items-center justify-between font-mono text-[11px] tabular-nums">
+                <label htmlFor="outer-radius-slider" className="text-foreground">
+                  Outer radius
+                </label>
+                <span className="text-muted-foreground">{radiusState.outer}px</span>
+              </div>
+              <input
+                id="outer-radius-slider"
+                type="range"
+                min={4}
+                max={64}
+                value={radiusState.outer}
+                onChange={(e) => handleRadiusChange("outer", Number(e.target.value))}
+                className="w-full accent-foreground"
+              />
             </div>
-            <input
-              id="inner-radius-slider"
-              type="range"
-              min={2}
-              max={40}
-              value={radiusState.inner}
-              onChange={(e) => handleRadiusChange("inner", Number(e.target.value))}
-              className="w-full accent-foreground"
-            />
-          </div>
 
-          <div>
-            <div className="mb-1 flex items-center justify-between font-mono text-[11px] tabular-nums">
-              <label htmlFor="radius-padding-slider" className="text-foreground">
-                Padding
-              </label>
-              <span className="text-muted-foreground">{radiusState.padding}px</span>
+            <div>
+              <div className="mb-1.5 flex items-center justify-between font-mono text-[11px] tabular-nums">
+                <label htmlFor="inner-radius-slider" className="text-foreground">
+                  Inner radius
+                </label>
+                <span className="text-muted-foreground">{radiusState.inner}px</span>
+              </div>
+              <input
+                id="inner-radius-slider"
+                type="range"
+                min={2}
+                max={40}
+                value={radiusState.inner}
+                onChange={(e) => handleRadiusChange("inner", Number(e.target.value))}
+                className="w-full accent-foreground"
+              />
             </div>
-            <input
-              id="radius-padding-slider"
-              type="range"
-              min={2}
-              max={24}
-              value={radiusState.padding}
-              onChange={(e) => handleRadiusChange("padding", Number(e.target.value))}
-              className="w-full accent-foreground"
-            />
+
+            <div>
+              <div className="mb-1.5 flex items-center justify-between font-mono text-[11px] tabular-nums">
+                <label htmlFor="radius-padding-slider" className="text-foreground">
+                  Padding
+                </label>
+                <span className="text-muted-foreground">{radiusState.padding}px</span>
+              </div>
+              <input
+                id="radius-padding-slider"
+                type="range"
+                min={2}
+                max={24}
+                value={radiusState.padding}
+                onChange={(e) => handleRadiusChange("padding", Number(e.target.value))}
+                className="w-full accent-foreground"
+              />
+            </div>
           </div>
         </div>
       </section>
@@ -783,126 +795,96 @@ export function InterfaceDetailsSection() {
           <h2 id="detail-icon-morph" className="portfolio-note-block-heading text-balance">
             3. Contextual icon morph
           </h2>
-          <span className="font-mono text-[11px] text-muted-foreground">
-            {activeMorph.spec}
-          </span>
+          <span className="font-mono text-[11px] text-muted-foreground">Click either icon</span>
         </div>
         <p className="portfolio-note-prose">
-          When a button swaps icons on click—like Copy to Check—an instant cut feels abrupt. Layering <code>opacity</code>, <code>scale</code>, and a brief <code>blur</code> tricks the eye into seeing one icon reshape into the next.
+          Swapping icons instantly feels abrupt. Layering <code>opacity</code>, <code>scale</code>, and a subtle{" "}
+          <code>blur</code> turns a hard cut into one continuous morph.
         </p>
 
-        <div className="mt-4 flex flex-wrap gap-1.5" role="group" aria-label="Icon transition mode">
-          {iconMorphPresets.map((preset) => (
-            <button
-              key={preset.id}
-              type="button"
-              aria-pressed={preset.id === iconMorphMode}
-              onClick={() => setIconMorphMode(preset.id)}
-              className={getToggleClass(preset.id === iconMorphMode)}
-            >
-              {preset.label}
-            </button>
-          ))}
-        </div>
-
-        <div className="mt-3 border border-border bg-card p-5">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-4">
+        <div className="mt-4 border border-border bg-card">
+          <div className="grid grid-cols-2 divide-x divide-border">
+            {/* Left: No animation */}
+            <div className="flex min-h-[144px] items-center justify-center p-6">
               <button
                 type="button"
                 onClick={handleCopyToggle}
-                className="inline-flex h-10 items-center gap-2.5 border border-[var(--border-strong)] bg-background px-4 font-mono text-[12px] text-foreground transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:translate-y-px"
+                aria-label={isCopied ? "Copied (no animation)" : "Copy (no animation)"}
+                className="relative inline-flex h-11 w-11 items-center justify-center rounded-[10px] border border-border bg-background text-foreground transition-colors hover:border-[var(--border-strong)]"
               >
-                <span className="relative inline-flex size-4 items-center justify-center" aria-hidden="true">
-                  <Copy
-                    className="absolute size-3.5"
-                    style={{
-                      transition: activeMorph.transition,
-                      opacity: isCopied ? 0 : 1,
-                      transform: isCopied ? activeMorph.hiddenTransform : "scale(1)",
-                      filter: isCopied ? activeMorph.hiddenFilter : "blur(0px)",
-                    }}
-                  />
-                  <Check
-                    className="absolute size-3.5"
-                    style={{
-                      transition: activeMorph.transition,
-                      opacity: isCopied ? 1 : 0,
-                      transform: isCopied ? "scale(1)" : activeMorph.hiddenTransform,
-                      filter: isCopied ? "blur(0px)" : activeMorph.hiddenFilter,
-                    }}
-                  />
-                </span>
-                <span>{isCopied ? "Copied token" : "Copy token"}</span>
+                {isCopied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
               </button>
-
-              {/* 2x magnified glyph stage so the blur + scale morph is unmistakable */}
-              <div
-                className="flex size-12 items-center justify-center border border-dashed border-border bg-background text-foreground"
-                aria-hidden="true"
-                title="2× glyph preview"
-              >
-                <span className="relative inline-flex size-6 items-center justify-center">
-                  <Copy
-                    className="absolute size-5"
-                    style={{
-                      transition: activeMorph.transition,
-                      opacity: isCopied ? 0 : 1,
-                      transform: isCopied ? activeMorph.hiddenTransform : "scale(1)",
-                      filter: isCopied ? activeMorph.hiddenFilter : "blur(0px)",
-                    }}
-                  />
-                  <Check
-                    className="absolute size-5"
-                    style={{
-                      transition: activeMorph.transition,
-                      opacity: isCopied ? 1 : 0,
-                      transform: isCopied ? "scale(1)" : activeMorph.hiddenTransform,
-                      filter: isCopied ? "blur(0px)" : activeMorph.hiddenFilter,
-                    }}
-                  />
-                </span>
-              </div>
             </div>
 
-            <span className="font-mono text-[11px] text-muted-foreground">
-              Click repeatedly to compare
-            </span>
+            {/* Right: Animated */}
+            <div className="flex min-h-[144px] items-center justify-center p-6">
+              <button
+                type="button"
+                onClick={handleCopyToggle}
+                aria-label={isCopied ? "Copied (animated)" : "Copy (animated)"}
+                className="relative inline-flex h-11 w-11 items-center justify-center rounded-[10px] border border-[var(--border-strong)] bg-background text-foreground transition-colors hover:bg-muted"
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute inline-flex items-center justify-center"
+                  style={{
+                    transition: activeMorph.transition,
+                    opacity: isCopied ? 0 : 1,
+                    transform: isCopied ? activeMorph.hiddenTransform : "scale(1)",
+                    filter: isCopied ? activeMorph.hiddenFilter : "blur(0px)",
+                  }}
+                >
+                  <Copy className="h-4 w-4" />
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="absolute inline-flex items-center justify-center"
+                  style={{
+                    transition: activeMorph.transition,
+                    opacity: isCopied ? 1 : 0,
+                    transform: isCopied ? "scale(1)" : activeMorph.hiddenTransform,
+                    filter: isCopied ? "blur(0px)" : activeMorph.hiddenFilter,
+                  }}
+                >
+                  <Check className="h-4 w-4" />
+                </span>
+              </button>
+            </div>
           </div>
 
-          <p className="mt-4 border-t border-dashed border-border pt-3 font-mono text-[11px] leading-[1.45] text-muted-foreground">
-            {activeMorph.note}
-          </p>
+          <ComparisonFooter leftLabel="No animation" rightLabel={`Animated · ${activeMorph.label}`} />
+        </div>
 
-          {/* Compact CSS / Motion snippet toggle */}
-          <div className="mt-3 border border-border bg-background">
-            <div className="flex items-center justify-between border-b border-dashed border-border px-3 py-1.5">
-              <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-muted-foreground">
-                Snippet · {activeMorph.label}
-              </span>
-              <div className="inline-flex gap-1" role="group" aria-label="Icon morph snippet language">
-                {(["css", "motion"] as const).map((lang) => (
-                  <button
-                    key={lang}
-                    type="button"
-                    aria-pressed={iconSnippetLang === lang}
-                    onClick={() => setIconSnippetLang(lang)}
-                    className={`border px-2 py-0.5 font-mono text-[10px] leading-[1.2] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
-                      iconSnippetLang === lang
-                        ? "border-[var(--border-strong)] bg-foreground text-background"
-                        : "border-border bg-card text-muted-foreground hover:text-foreground"
-                    }`}
-                  >
-                    {lang === "css" ? "CSS" : "Motion"}
-                  </button>
-                ))}
-              </div>
-            </div>
-            <pre className="overflow-x-auto px-3 py-2.5 font-mono text-[11px] leading-[1.5] text-foreground">
-              <code>{activeMorph.snippets[iconSnippetLang]}</code>
-            </pre>
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap gap-1" role="group" aria-label="Icon morph mode">
+            {ICON_MORPH_PRESETS.map((preset) => (
+              <button
+                key={preset.id}
+                type="button"
+                aria-pressed={preset.id === iconMorphMode}
+                onClick={() => setIconMorphMode(preset.id)}
+                className={getToggleClass(preset.id === iconMorphMode)}
+              >
+                {preset.label}
+              </button>
+            ))}
+          </div>
+          <div className="flex gap-1" role="group" aria-label="Snippet language">
+            {(["motion", "css"] as const).map((lang) => (
+              <button
+                key={lang}
+                type="button"
+                aria-pressed={iconSnippetLang === lang}
+                onClick={() => setIconSnippetLang(lang)}
+                className={getToggleClass(iconSnippetLang === lang)}
+              >
+                {lang === "motion" ? "Motion" : "CSS"}
+              </button>
+            ))}
           </div>
         </div>
+
+        <CodeBlock code={activeMorph.snippets[iconSnippetLang]} />
       </section>
 
       {/* 4. Crisp text rendering */}
@@ -911,89 +893,64 @@ export function InterfaceDetailsSection() {
           <h2 id="detail-font-smoothing" className="portfolio-note-block-heading text-balance">
             4. Crisp text rendering
           </h2>
-          <div className="inline-flex gap-1.5" role="group" aria-label="Preview surface">
-            <button
-              type="button"
-              aria-pressed={renderSurface === "light"}
-              onClick={() => setRenderSurface("light")}
-              className={getToggleClass(renderSurface === "light")}
-            >
-              Light surface
-            </button>
-            <button
-              type="button"
-              aria-pressed={renderSurface === "dark"}
-              onClick={() => setRenderSurface("dark")}
-              className={getToggleClass(renderSurface === "dark")}
-            >
-              Dark surface
-            </button>
+          <div className="flex gap-1" role="group" aria-label="Preview surface">
+            {(["light", "dark"] as const).map((tone) => (
+              <button
+                key={tone}
+                type="button"
+                aria-pressed={renderSurface === tone}
+                onClick={() => setRenderSurface(tone)}
+                className={getToggleClass(renderSurface === tone)}
+              >
+                {tone === "light" ? "Light" : "Dark"}
+              </button>
+            ))}
           </div>
         </div>
         <p className="portfolio-note-prose">
-          Browser subpixel rendering can make light-on-dark type look bloated and uneven on macOS displays. Enabling grayscale antialiasing on the root body keeps letterforms closer to the designer&rsquo;s intended stroke weight.
+          Subpixel rendering can make light-on-dark and high-DPI sans-serif strokes look heavier than intended. Enabling{" "}
+          <code>antialiased</code> on <code>&lt;body&gt;</code> keeps stroke weight even and crisp.
         </p>
 
-        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {[
-            {
-              title: "Subpixel (default)",
-              cssClass: "subpixel-antialiased",
-              prop: "-webkit-font-smoothing: auto",
-              emphasis: false,
-            },
-            {
-              title: "Antialiased",
-              cssClass: "antialiased",
-              prop: "-webkit-font-smoothing: antialiased",
-              emphasis: true,
-            },
-          ].map((specimen) => (
+        <div className="mt-4 border border-border bg-card">
+          <div
+            className={
+              renderSurface === "dark"
+                ? "grid grid-cols-1 divide-y divide-[#242424] bg-[#0a0a0a] text-[#f2f2f2] sm:grid-cols-2 sm:divide-x sm:divide-y-0"
+                : "grid grid-cols-1 divide-y divide-[#e4e4e4] bg-[#ffffff] text-[#111111] sm:grid-cols-2 sm:divide-x sm:divide-y-0"
+            }
+          >
             <div
-              key={specimen.title}
-              className={`flex flex-col border ${
-                specimen.emphasis ? "border-[var(--border-strong)]" : "border-border"
-              } bg-card`}
+              className="flex min-h-[152px] flex-col justify-center px-6 py-7 subpixel-antialiased"
+              style={{ WebkitFontSmoothing: "auto" }}
             >
-              <div className="flex items-center justify-between border-b border-dashed border-border bg-background px-3.5 py-2 font-mono text-[11px]">
-                <span className="text-foreground">{specimen.title}</span>
-                <span className="text-muted-foreground">{specimen.cssClass}</span>
-              </div>
-              <div
-                className={`flex-1 p-5 ${specimen.cssClass}`}
-                style={{
-                  backgroundColor: renderSurface === "dark" ? "#0b0b0b" : "#ffffff",
-                  color: renderSurface === "dark" ? "#f2f2f2" : "#111111",
-                }}
-              >
-                <div className="text-[22px] font-semibold leading-[1.2] tracking-[-0.025em]">
-                  Quiet precision in type
-                </div>
-                <p
-                  className="mt-2 text-[14px] leading-[1.55]"
-                  style={{
-                    color: renderSurface === "dark" ? "#b3b3b3" : "#525252",
-                  }}
-                >
-                  Notice stem thickness on curved glyphs like a, e, g, and s—especially light text on dark backgrounds.
-                </p>
-                <div
-                  className="mt-3 font-mono text-[11px]"
-                  style={{
-                    color: renderSurface === "dark" ? "#888888" : "#666666",
-                  }}
-                >
-                  {specimen.prop}
-                </div>
-              </div>
+              <p className="text-[20px] font-medium leading-[1.3] tracking-[-0.02em]">
+                Details make the design.
+              </p>
+              <p className="mt-2 text-[13px] leading-[1.55] opacity-70">
+                Subpixel antialiasing thickens stems on modern high-density displays.
+              </p>
             </div>
-          ))}
+
+            <div
+              className="flex min-h-[152px] flex-col justify-center px-6 py-7 antialiased"
+              style={{ WebkitFontSmoothing: "antialiased" }}
+            >
+              <p className="text-[20px] font-medium leading-[1.3] tracking-[-0.02em]">
+                Details make the design.
+              </p>
+              <p className="mt-2 text-[13px] leading-[1.55] opacity-70">
+                Grayscale antialiasing keeps counters clean and stroke weights balanced.
+              </p>
+            </div>
+          </div>
+
+          <ComparisonFooter leftLabel="Subpixel rendering" rightLabel="Antialiased rendering" />
         </div>
 
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border border-border bg-card px-3.5 py-2.5 font-mono text-[11px]">
-          <span className="text-muted-foreground">Root layout</span>
-          <code className="text-foreground">&lt;body className=&quot;antialiased&quot;&gt;</code>
-        </div>
+        <CodeBlock
+          code={`// app/layout.tsx\nexport default function RootLayout({ children }: { children: React.ReactNode }) {\n  return (\n    <html lang="en">\n      <body className="antialiased">{children}</body>\n    </html>\n  );\n}`}
+        />
       </section>
 
       {/* 5. Tabular numbers */}
@@ -1002,477 +959,360 @@ export function InterfaceDetailsSection() {
           <h2 id="detail-tabular-nums" className="portfolio-note-block-heading text-balance">
             5. Tabular numbers
           </h2>
-          <div className="inline-flex gap-1.5">
+          <div className="flex items-center gap-1.5">
             <button
               type="button"
-              aria-pressed={counterStatus === "running"}
               onClick={() =>
-                setCounterStatus((s) => (s === "running" ? "paused" : "running"))
+                setCounterStatus((prev) => (prev === "running" ? "paused" : "running"))
               }
               className={getToggleClass(counterStatus === "running")}
             >
               <span className="inline-flex items-center gap-1.5">
                 {counterStatus === "running" ? (
                   <>
-                    <Pause className="size-3" aria-hidden="true" />
-                    Pause
+                    <Pause className="h-3 w-3" /> Pause
                   </>
                 ) : (
                   <>
-                    <Play className="size-3" aria-hidden="true" />
-                    Play
+                    <Play className="h-3 w-3" /> Play
                   </>
                 )}
               </span>
             </button>
             <button
               type="button"
-              onClick={() => setCounterTicks(11108)}
+              onClick={() => setCounterValue(1000)}
               className={getToggleClass(false)}
+              aria-label="Reset counter"
             >
-              <span className="inline-flex items-center gap-1.5">
-                <RotateCcw className="size-3" aria-hidden="true" />
-                Reset
-              </span>
+              <RotateCcw className="h-3 w-3" />
             </button>
           </div>
         </div>
         <p className="portfolio-note-prose">
-          Proportional digits vary in width—a narrow <code>1</code> takes far less horizontal room than an <code>8</code>. In live counters, timers, or price tables, that causes distracting horizontal jitter. <code>tabular-nums</code> locks every digit into an equal-width cell.
+          Proportional digits vary in width, causing live counters and prices to jitter horizontally.{" "}
+          <code>tabular-nums</code> gives every digit the exact same advance width.
         </p>
 
-        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {[
-            {
-              title: "Proportional figures",
-              badge: "proportional-nums",
-              numericClass: "proportional-nums",
-              note: "Watch the right edge and colons shift horizontally as narrow 1s and wide 8s cycle past.",
-              emphasis: false,
-            },
-            {
-              title: "Tabular figures",
-              badge: "tabular-nums",
-              numericClass: "tabular-nums",
-              note: "Every digit occupies the same advance width, keeping the right guide completely still.",
-              emphasis: true,
-            },
-          ].map((panel) => (
-            <div
-              key={panel.title}
-              className={`flex flex-col border ${
-                panel.emphasis ? "border-[var(--border-strong)]" : "border-border"
-              } bg-card`}
-            >
-              <div className="flex items-center justify-between border-b border-dashed border-border bg-background px-3.5 py-2 font-mono text-[11px]">
-                <span className="text-foreground">{panel.title}</span>
-                <span className="text-muted-foreground">{panel.badge}</span>
-              </div>
-              <div className="flex flex-1 flex-col justify-between p-4">
-                <div className="relative overflow-hidden border border-dashed border-border bg-background px-4 py-4">
-                  {/* Vertical dashed alignment guides */}
-                  <div
-                    className="pointer-events-none absolute inset-y-0 left-4 border-l border-dashed border-foreground/30"
-                    aria-hidden="true"
-                  />
-                  <div
-                    className="pointer-events-none absolute inset-y-0 left-[146px] border-l border-dashed border-foreground/30"
-                    aria-hidden="true"
-                  />
-                  <div className="font-mono text-[10px] uppercase tracking-[0.06em] text-muted-foreground">
-                    Elapsed · sans-serif
-                  </div>
-                  <div
-                    className={`mt-1 inline-block border-r border-dashed border-foreground/50 pr-2 font-sans text-[30px] font-semibold leading-[1.15] tracking-[-0.02em] text-foreground ${panel.numericClass}`}
-                  >
-                    {counterReadout}
-                  </div>
-                  <div className="mt-2 flex items-center justify-between border-t border-dashed border-border pt-2 font-sans text-[13px] text-muted-foreground">
-                    <span>Latency</span>
-                    <span className={`font-medium text-foreground ${panel.numericClass}`}>
-                      {metricReadout}
-                    </span>
-                  </div>
-                </div>
-                <p className="mt-3 font-mono text-[11px] leading-[1.45] text-muted-foreground">
-                  {panel.note}
-                </p>
+        <div className="mt-4 border border-border bg-card">
+          <div className="grid grid-cols-2 divide-x divide-border">
+            <div className="flex min-h-[144px] items-center justify-center p-6">
+              <div
+                className="inline-flex items-center justify-center rounded-[8px] border border-border bg-background px-4 py-2 font-sans text-[26px] font-medium leading-none tracking-[-0.02em] text-foreground"
+                style={{ fontVariantNumeric: "proportional-nums" }}
+              >
+                {counterValue}
               </div>
             </div>
-          ))}
+
+            <div className="flex min-h-[144px] items-center justify-center p-6">
+              <div className="inline-flex items-center justify-center rounded-[8px] border border-[var(--border-strong)] bg-background px-4 py-2 font-sans text-[26px] font-medium leading-none tracking-[-0.02em] text-foreground tabular-nums">
+                {counterValue}
+              </div>
+            </div>
+          </div>
+
+          <ComparisonFooter leftLabel="proportional-nums" rightLabel="tabular-nums" />
         </div>
       </section>
 
       {/* 6. Interruptible animations */}
       <section className="portfolio-note-block" aria-labelledby="detail-interruptible">
-        <h2 id="detail-interruptible" className="portfolio-note-block-heading text-balance">
-          6. Interruptible animations: transitions over keyframes
-        </h2>
+        <div className="portfolio-note-block-heading-row">
+          <h2 id="detail-interruptible" className="portfolio-note-block-heading text-balance">
+            6. Interruptible animations
+          </h2>
+          <span className="font-mono text-[11px] text-muted-foreground">
+            Click rapidly mid-flight
+          </span>
+        </div>
         <p className="portfolio-note-prose">
-          Real users click faster than animations finish. CSS keyframes run on a fixed timeline—retriggering one mid-flight snaps it back to frame zero. CSS transitions interpolate from wherever the element currently sits.
+          Keyframe timelines play from fixed start and end states, so triggering them mid-flight causes harsh snaps. CSS
+          transitions always interpolate from the element&apos;s current computed position.
         </p>
 
-        {/* Demo A: Rotate 90° */}
+        {/* Demo A: Rotate */}
         <div className="mt-4 border border-border bg-card">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-dashed border-border bg-background px-3.5 py-2">
-            <span className="font-mono text-[11px] text-foreground">
-              Demo A · Rapid-click rotation
-            </span>
-            <button
-              type="button"
-              onClick={handleRotate90}
-              className={getToggleClass(true)}
-            >
+          <div className="flex items-center justify-between border-b border-dashed border-border bg-background px-3.5 py-2">
+            <span className="font-mono text-[11px] text-muted-foreground">A · Rotate</span>
+            <button type="button" onClick={handleRotate} className={getToggleClass(false)}>
               <span className="inline-flex items-center gap-1.5">
-                <RotateCw className="size-3" aria-hidden="true" />
-                Rotate 90° ({rotation.toDeg}°)
+                <RotateCw className="h-3 w-3" /> Rotate
               </span>
             </button>
           </div>
-
-          <div className="grid grid-cols-1 divide-y divide-border sm:grid-cols-2 sm:divide-x sm:divide-y-0">
-            <div className="flex flex-col items-center p-5">
-              <div className="mb-4 flex w-full items-center justify-between font-mono text-[11px]">
-                <span className="text-foreground">CSS Keyframe</span>
-                <span className="text-muted-foreground">Restarts mid-flight</span>
-              </div>
-              <div className="flex h-28 w-full items-center justify-center border border-dashed border-border bg-background">
-                <div
-                  key={rotation.run}
-                  className="flex size-14 items-center justify-center border-2 border-[var(--border-strong)] bg-card font-pixel text-[11px] text-foreground"
-                  style={
-                    rotation.run > 0
-                      ? ({
-                          "--from-deg": `${rotation.fromDeg}deg`,
-                          "--to-deg": `${rotation.toDeg}deg`,
-                          animation: "note-detail-rotate-90 650ms var(--ease-out) forwards",
-                        } as MotionVars)
-                      : undefined
-                  }
-                >
-                  ▲
-                </div>
-              </div>
-              <p className="mt-3 w-full font-mono text-[11px] leading-[1.45] text-muted-foreground">
-                Click rapidly: each click snaps to the previous target angle and restarts.
-              </p>
-            </div>
-
-            <div className="flex flex-col items-center p-5">
-              <div className="mb-4 flex w-full items-center justify-between font-mono text-[11px]">
-                <span className="text-foreground">CSS Transition</span>
-                <span className="text-muted-foreground">Redirects smoothly</span>
-              </div>
-              <div className="flex h-28 w-full items-center justify-center border border-dashed border-border bg-background">
-                <div
-                  className="flex size-14 items-center justify-center border-2 border-[var(--border-strong)] bg-foreground font-pixel text-[11px] text-background"
-                  style={{
-                    transform: `rotate(${rotation.toDeg}deg)`,
-                    transition: "transform 650ms var(--ease-out)",
-                  }}
-                >
-                  ▲
-                </div>
-              </div>
-              <p className="mt-3 w-full font-mono text-[11px] leading-[1.45] text-muted-foreground">
-                Click rapidly: smoothly retargets from the exact in-flight rotation.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Demo B: Collapsible menu dropdown */}
-        <div className="mt-4 border border-border bg-card">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-dashed border-border bg-background px-3.5 py-2">
-            <span className="font-mono text-[11px] text-foreground">
-              Demo B · Menu dropdown
-            </span>
-            <div className="flex flex-wrap items-center gap-1.5">
-              <div className="inline-flex gap-1" role="group" aria-label="Menu animation speed">
-                {(["normal", "slow"] as const).map((speed) => (
-                  <button
-                    key={speed}
-                    type="button"
-                    aria-pressed={panelSpeed === speed}
-                    onClick={() => setPanelSpeed(speed)}
-                    className={getToggleClass(panelSpeed === speed)}
-                  >
-                    {panelSpeedConfig[speed].label}
-                  </button>
-                ))}
-              </div>
-              <button
-                type="button"
-                onClick={handleTogglePanel}
-                className={getToggleClass(panelMotion.open)}
+          <div className="grid grid-cols-2 divide-x divide-border">
+            <div className="flex min-h-[144px] items-center justify-center p-6">
+              <div
+                key={`kf-rot-${rotation.run}`}
+                className="relative h-16 w-16 rounded-[12px] border border-border bg-muted"
+                style={
+                  rotation.run > 0
+                    ? ({
+                        "--from-deg": `${rotation.fromDeg}deg`,
+                        "--to-deg": `${rotation.toDeg}deg`,
+                        animation: "note-detail-rotate-90 650ms var(--ease-out) forwards",
+                      } as MotionVars)
+                    : undefined
+                }
               >
-                {panelMotion.open ? "Close menu" : "Menu"}
-              </button>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 divide-y divide-border sm:grid-cols-2 sm:divide-x sm:divide-y-0">
-            <div className="p-4">
-              <div className="mb-3 flex items-center justify-between font-mono text-[11px]">
-                <span className="text-foreground">Keyframe menu</span>
-                <span className="text-muted-foreground">Snaps on reverse</span>
-              </div>
-              <div className="relative h-32 overflow-hidden border border-dashed border-border bg-background p-3">
-                <div
-                  key={panelMotion.run}
-                  className="border border-border bg-card p-3"
-                  style={
-                    panelMotion.hasInteracted
-                      ? {
-                          animation: `${
-                            panelMotion.open
-                              ? "note-detail-panel-open"
-                              : "note-detail-panel-close"
-                          } ${activePanelSpeed.durationMs}ms var(--ease-out) forwards`,
-                          pointerEvents: panelMotion.open ? "auto" : "none",
-                        }
-                      : {
-                          opacity: panelMotion.open ? 1 : 0,
-                          transform: panelMotion.open
-                            ? "translateY(0) scale(1)"
-                            : "translateY(-12px) scale(0.97)",
-                        }
-                  }
-                >
-                  <div className="font-mono text-[10px] uppercase tracking-[0.06em] text-muted-foreground">
-                    Quick actions
-                  </div>
-                  <div className="mt-2 flex flex-col gap-1 font-mono text-[11px] text-foreground">
-                    <span>→ Inspect layout</span>
-                    <span>→ Export tokens</span>
-                  </div>
-                </div>
+                <span className="absolute top-2 right-2 h-2 w-2 rounded-full bg-muted-foreground" />
               </div>
             </div>
-
-            <div className="p-4">
-              <div className="mb-3 flex items-center justify-between font-mono text-[11px]">
-                <span className="text-foreground">Transition menu</span>
-                <span className="text-muted-foreground">Reverses mid-flight</span>
-              </div>
-              <div className="relative h-32 overflow-hidden border border-dashed border-border bg-background p-3">
-                <div
-                  className="border border-[var(--border-strong)] bg-card p-3"
-                  style={{
-                    opacity: panelMotion.open ? 1 : 0,
-                    transform: panelMotion.open
-                      ? "translateY(0) scale(1)"
-                      : "translateY(-12px) scale(0.97)",
-                    transition: `opacity ${activePanelSpeed.durationMs}ms var(--ease-out), transform ${activePanelSpeed.durationMs}ms var(--ease-out)`,
-                    pointerEvents: panelMotion.open ? "auto" : "none",
-                  }}
-                >
-                  <div className="font-mono text-[10px] uppercase tracking-[0.06em] text-muted-foreground">
-                    Quick actions
-                  </div>
-                  <div className="mt-2 flex flex-col gap-1 font-mono text-[11px] text-foreground">
-                    <span>→ Inspect layout</span>
-                    <span>→ Export tokens</span>
-                  </div>
-                </div>
+            <div className="flex min-h-[144px] items-center justify-center p-6">
+              <div
+                className="relative h-16 w-16 rounded-[12px] border border-[var(--border-strong)] bg-foreground"
+                style={{
+                  transform: `rotate(${rotation.toDeg}deg)`,
+                  transition: "transform 650ms var(--ease-out)",
+                }}
+              >
+                <span className="absolute top-2 right-2 h-2 w-2 rounded-full bg-background" />
               </div>
             </div>
           </div>
+          <ComparisonFooter leftLabel="Keyframe" rightLabel="Transition" />
         </div>
 
-        {/* Demo C: Interruptible expanding sheet */}
+        {/* Demo B: Dropdown Menu */}
         <div className="mt-4 border border-border bg-card">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-dashed border-border bg-background px-3.5 py-2">
-            <span className="font-mono text-[11px] text-foreground">
-              Demo C · Expanding sheet (600ms)
-            </span>
-            <button
-              type="button"
-              onClick={handleToggleSheet}
-              className={getToggleClass(sheetMotion.expanded)}
-            >
-              {sheetMotion.expanded ? "Collapse" : "Animate"}
-            </button>
-          </div>
-
-          <div className="grid grid-cols-1 divide-y divide-border sm:grid-cols-2 sm:divide-x sm:divide-y-0">
-            <div className="p-4">
-              <div className="mb-3 flex items-center justify-between font-mono text-[11px]">
-                <span className="text-foreground">Keyframe sheet</span>
-                <span className="text-muted-foreground">Jumps on interrupt</span>
-              </div>
-              <div className="flex h-36 items-end justify-center border border-dashed border-border bg-background p-3">
-                <div
-                  key={sheetMotion.run}
-                  className="flex flex-col justify-between overflow-hidden border border-border bg-card px-3.5 py-2.5"
-                  style={
-                    sheetMotion.hasInteracted
-                      ? {
-                          animation: `${
-                            sheetMotion.expanded
-                              ? "note-detail-sheet-expand"
-                              : "note-detail-sheet-collapse"
-                          } 600ms var(--ease-out) forwards`,
-                        }
-                      : {
-                          width: sheetMotion.expanded ? "100%" : "132px",
-                          height: sheetMotion.expanded ? "112px" : "44px",
-                          borderRadius: sheetMotion.expanded ? "10px" : "22px",
-                        }
-                  }
+          <div className="flex items-center justify-between border-b border-dashed border-border bg-background px-3.5 py-2">
+            <span className="font-mono text-[11px] text-muted-foreground">B · Dropdown Menu</span>
+            <div className="flex gap-1" role="group" aria-label="Dropdown speed">
+              {(["fast", "slow"] as const).map((speed) => (
+                <button
+                  key={speed}
+                  type="button"
+                  aria-pressed={menuSpeed === speed}
+                  onClick={() => setMenuSpeed(speed)}
+                  className={getToggleClass(menuSpeed === speed)}
                 >
-                  <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-foreground">
-                    <span className="truncate">Now playing</span>
-                    <span className="text-[10px] text-muted-foreground">
-                      {sheetMotion.expanded ? "Open" : "Pill"}
-                    </span>
-                  </div>
-                  <div
-                    className="font-mono text-[10px] leading-[1.45] text-muted-foreground"
-                    style={{ opacity: sheetMotion.expanded ? 1 : 0 }}
-                  >
-                    Interrupting mid-flight snaps the pill back to its start frame.
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="p-4">
-              <div className="mb-3 flex items-center justify-between font-mono text-[11px]">
-                <span className="text-foreground">Transition sheet</span>
-                <span className="text-muted-foreground">Fluid reversal</span>
-              </div>
-              <div className="flex h-36 items-end justify-center border border-dashed border-border bg-background p-3">
-                <div
-                  className="flex flex-col justify-between overflow-hidden border border-[var(--border-strong)] bg-card px-3.5 py-2.5"
-                  style={{
-                    width: sheetMotion.expanded ? "100%" : "132px",
-                    height: sheetMotion.expanded ? "112px" : "44px",
-                    borderRadius: sheetMotion.expanded ? "10px" : "22px",
-                    transition:
-                      "width 600ms var(--ease-out), height 600ms var(--ease-out), border-radius 600ms var(--ease-out)",
-                  }}
-                >
-                  <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-foreground">
-                    <span className="truncate">Now playing</span>
-                    <span className="text-[10px] text-muted-foreground">
-                      {sheetMotion.expanded ? "Open" : "Pill"}
-                    </span>
-                  </div>
-                  <div
-                    className="font-mono text-[10px] leading-[1.45] text-muted-foreground transition-opacity duration-200"
-                    style={{ opacity: sheetMotion.expanded ? 1 : 0 }}
-                  >
-                    Reverses cleanly from its exact current height and width.
-                  </div>
-                </div>
-              </div>
+                  {MENU_SPEED_CONFIG[speed].label}
+                </button>
+              ))}
             </div>
           </div>
-        </div>
-
-        {/* Demo D: Interactive toggle switch */}
-        <div className="mt-4 border border-border bg-card">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-dashed border-border bg-background px-3.5 py-2">
-            <span className="font-mono text-[11px] text-foreground">
-              Demo D · Interactive toggle switch
-            </span>
-            <button
-              type="button"
-              aria-pressed={switchMotion.checked}
-              onClick={handleToggleSwitch}
-              className={getToggleClass(switchMotion.checked)}
-            >
-              Toggle ({switchMotion.checked ? "ON" : "OFF"})
-            </button>
-          </div>
-
-          <div className="grid grid-cols-1 divide-y divide-border sm:grid-cols-2 sm:divide-x sm:divide-y-0">
-            <div className="flex flex-col items-center p-5">
-              <div className="mb-4 flex w-full items-center justify-between font-mono text-[11px]">
-                <span className="text-foreground">Keyframe switch</span>
-                <span className="text-muted-foreground">Fixed timeline</span>
-              </div>
-              <div className="flex h-20 w-full items-center justify-center border border-dashed border-border bg-background">
+          <div className="grid grid-cols-2 divide-x divide-border">
+            {/* Keyframe menu */}
+            <div className="flex min-h-[212px] flex-col items-center pt-6 pb-4">
+              <div className="relative flex flex-col items-center">
                 <button
                   type="button"
-                  role="switch"
-                  aria-checked={switchMotion.checked}
-                  aria-label="Keyframe toggle switch"
-                  onClick={handleToggleSwitch}
-                  className={`relative h-8 w-[60px] border p-1 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
-                    switchMotion.checked
-                      ? "border-[var(--border-strong)] bg-foreground"
-                      : "border-border bg-muted"
-                  }`}
-                  style={{ borderRadius: "9999px" }}
+                  onClick={handleToggleMenu}
+                  className="rounded-[8px] border border-border bg-background px-3.5 py-1.5 font-mono text-[12px] text-foreground hover:border-[var(--border-strong)]"
                 >
-                  <span
-                    key={switchMotion.run}
-                    className={`block size-5 ${
-                      switchMotion.checked ? "bg-background" : "bg-foreground"
-                    }`}
+                  Menu
+                </button>
+                <div
+                  key={`kf-menu-${menuMotion.run}`}
+                  className="mt-2 w-[124px] rounded-[8px] border border-border bg-background p-1 shadow-sm"
+                  style={
+                    menuMotion.hasInteracted
+                      ? {
+                          animation: `${
+                            menuMotion.active ? "note-detail-menu-open" : "note-detail-menu-close"
+                          } ${activeMenuSpeed.durationMs}ms var(--ease-out) forwards`,
+                          pointerEvents: menuMotion.active ? "auto" : "none",
+                        }
+                      : {
+                          opacity: 0,
+                          transform: "translateY(-6px) scale(0.96)",
+                          pointerEvents: "none",
+                        }
+                  }
+                >
+                  {MENU_ITEMS.map(({ label, icon: Icon }) => (
+                    <div
+                      key={label}
+                      className="flex items-center gap-2 rounded-[4px] px-2.5 py-1.5 font-sans text-[12px] text-foreground"
+                    >
+                      <Icon className="h-3.5 w-3.5 text-muted-foreground" />
+                      <span>{label}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Transition menu */}
+            <div className="flex min-h-[212px] flex-col items-center pt-6 pb-4">
+              <div className="relative flex flex-col items-center">
+                <button
+                  type="button"
+                  onClick={handleToggleMenu}
+                  className="rounded-[8px] border border-[var(--border-strong)] bg-background px-3.5 py-1.5 font-mono text-[12px] text-foreground hover:bg-muted"
+                >
+                  Menu
+                </button>
+                <div
+                  className="mt-2 w-[124px] rounded-[8px] border border-[var(--border-strong)] bg-background p-1 shadow-sm"
+                  style={{
+                    opacity: menuMotion.active ? 1 : 0,
+                    transform: menuMotion.active
+                      ? "translateY(0) scale(1)"
+                      : "translateY(-6px) scale(0.96)",
+                    pointerEvents: menuMotion.active ? "auto" : "none",
+                    transition: `opacity ${activeMenuSpeed.durationMs}ms var(--ease-out), transform ${activeMenuSpeed.durationMs}ms var(--ease-out)`,
+                  }}
+                >
+                  {MENU_ITEMS.map(({ label, icon: Icon }) => (
+                    <div
+                      key={label}
+                      className="flex items-center gap-2 rounded-[4px] px-2.5 py-1.5 font-sans text-[12px] text-foreground"
+                    >
+                      <Icon className="h-3.5 w-3.5 text-muted-foreground" />
+                      <span>{label}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+          <ComparisonFooter leftLabel="Keyframe" rightLabel="Transition" />
+        </div>
+
+        {/* Demo C: Horizontal sliding squares */}
+        <div className="mt-4 border border-border bg-card">
+          <div className="flex items-center justify-between border-b border-dashed border-border bg-background px-3.5 py-2">
+            <span className="font-mono text-[11px] text-muted-foreground">
+              C · Mid-flight reversal
+            </span>
+            <span className="font-mono text-[10px] text-muted-foreground">900ms travel</span>
+          </div>
+
+          <div className="flex min-h-[168px] flex-col items-center justify-center gap-5 px-6 py-7">
+            <div className="flex flex-col gap-3">
+              {/* Top track: Keyframe */}
+              <div className="flex items-center gap-3">
+                <span className="w-[74px] text-right font-mono text-[10px] text-muted-foreground">
+                  × Keyframe
+                </span>
+                <div className="relative h-[52px] w-[212px] rounded-[10px] border border-dashed border-border bg-background/60">
+                  <div
+                    key={`kf-slide-${slideMotion.run}`}
+                    className="h-[52px] w-[52px] rounded-[10px] border border-border bg-muted"
                     style={
-                      switchMotion.hasInteracted
+                      slideMotion.hasInteracted
                         ? {
-                            borderRadius: "9999px",
                             animation: `${
-                              switchMotion.checked
-                                ? "note-detail-switch-on"
-                                : "note-detail-switch-off"
-                            } 500ms var(--ease-out) forwards`,
+                              slideMotion.active
+                                ? "note-detail-slide-right"
+                                : "note-detail-slide-left"
+                            } 900ms var(--ease-out) forwards`,
                           }
-                        : {
-                            borderRadius: "9999px",
-                            transform: switchMotion.checked
-                              ? "translateX(28px)"
-                              : "translateX(0px)",
-                          }
+                        : { transform: "translateX(0px)" }
                     }
                   />
-                </button>
+                </div>
               </div>
-            </div>
 
-            <div className="flex flex-col items-center p-5">
-              <div className="mb-4 flex w-full items-center justify-between font-mono text-[11px]">
-                <span className="text-foreground">Transition switch</span>
-                <span className="text-muted-foreground">Interruptible</span>
-              </div>
-              <div className="flex h-20 w-full items-center justify-center border border-dashed border-border bg-background">
-                <button
-                  type="button"
-                  role="switch"
-                  aria-checked={switchMotion.checked}
-                  aria-label="Transition toggle switch"
-                  onClick={handleToggleSwitch}
-                  className={`relative h-8 w-[60px] border p-1 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
-                    switchMotion.checked
-                      ? "border-[var(--border-strong)] bg-foreground"
-                      : "border-border bg-muted"
-                  }`}
-                  style={{ borderRadius: "9999px" }}
-                >
-                  <span
-                    className={`block size-5 ${
-                      switchMotion.checked ? "bg-background" : "bg-foreground"
-                    }`}
+              {/* Bottom track: Transition */}
+              <div className="flex items-center gap-3">
+                <span className="w-[74px] text-right font-mono text-[10px] text-foreground">
+                  ✓ Transition
+                </span>
+                <div className="relative h-[52px] w-[212px] rounded-[10px] border border-dashed border-border bg-background/60">
+                  <div
+                    className="h-[52px] w-[52px] rounded-[10px] border border-[var(--border-strong)] bg-foreground"
                     style={{
-                      borderRadius: "9999px",
-                      transform: switchMotion.checked
-                        ? "translateX(28px)"
-                        : "translateX(0px)",
-                      transition: "transform 500ms var(--ease-out)",
+                      transform: `translateX(${slideMotion.active ? 160 : 0}px)`,
+                      transition: "transform 900ms var(--ease-out)",
                     }}
                   />
-                </button>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" onClick={handleToggleSlide} className={getToggleClass(false)}>
+              Animate
+            </button>
+          </div>
+        </div>
+
+        {/* Demo D: Wireframe app windows with sliding sidebar */}
+        <div className="mt-4 border border-border bg-card">
+          <div className="flex items-center justify-between border-b border-dashed border-border bg-background px-3.5 py-2">
+            <span className="font-mono text-[11px] text-muted-foreground">
+              D · Inspector drawer
+            </span>
+            <button type="button" onClick={handleToggleSidebar} className={getToggleClass(false)}>
+              Toggle
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 divide-y divide-border sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+            {/* Left: Keyframe wireframe */}
+            <div className="flex min-h-[168px] items-center justify-center p-6">
+              <div className="relative h-[124px] w-[168px] overflow-hidden rounded-[8px] border border-border bg-background">
+                <div className="flex h-6 items-center gap-1.5 border-b border-border px-2.5">
+                  <span className="h-1.5 w-1.5 rounded-full bg-border" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-border" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-border" />
+                </div>
+                <div className="space-y-2 p-3">
+                  <div className="h-2 w-16 rounded-[2px] bg-muted" />
+                  <div className="h-2 w-24 rounded-[2px] bg-muted" />
+                  <div className="h-2 w-20 rounded-[2px] bg-muted" />
+                  <div className="h-2 w-14 rounded-[2px] bg-muted" />
+                </div>
+                <div
+                  key={`kf-sidebar-${sidebarMotion.run}`}
+                  className="absolute top-6 right-0 bottom-0 w-[62px] border-l border-border bg-card p-2"
+                  style={
+                    sidebarMotion.hasInteracted
+                      ? {
+                          animation: `${
+                            sidebarMotion.active
+                              ? "note-detail-sidebar-open"
+                              : "note-detail-sidebar-close"
+                          } 700ms var(--ease-out) forwards`,
+                        }
+                      : {
+                          transform: sidebarMotion.active ? "translateX(0%)" : "translateX(100%)",
+                        }
+                  }
+                >
+                  <div className="space-y-1.5">
+                    <div className="h-1.5 w-8 rounded-[2px] bg-muted-foreground/40" />
+                    <div className="h-1.5 w-10 rounded-[2px] bg-muted" />
+                    <div className="h-1.5 w-7 rounded-[2px] bg-muted" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Right: Transition wireframe */}
+            <div className="flex min-h-[168px] items-center justify-center p-6">
+              <div className="relative h-[124px] w-[168px] overflow-hidden rounded-[8px] border border-[var(--border-strong)] bg-background">
+                <div className="flex h-6 items-center gap-1.5 border-b border-border px-2.5">
+                  <span className="h-1.5 w-1.5 rounded-full bg-foreground/40" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-foreground/25" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-foreground/15" />
+                </div>
+                <div className="space-y-2 p-3">
+                  <div className="h-2 w-16 rounded-[2px] bg-muted" />
+                  <div className="h-2 w-24 rounded-[2px] bg-muted" />
+                  <div className="h-2 w-20 rounded-[2px] bg-muted" />
+                  <div className="h-2 w-14 rounded-[2px] bg-muted" />
+                </div>
+                <div
+                  className="absolute top-6 right-0 bottom-0 w-[62px] border-l border-[var(--border-strong)] bg-card p-2"
+                  style={{
+                    transform: sidebarMotion.active ? "translateX(0%)" : "translateX(100%)",
+                    transition: "transform 700ms var(--ease-out)",
+                  }}
+                >
+                  <div className="space-y-1.5">
+                    <div className="h-1.5 w-8 rounded-[2px] bg-foreground/50" />
+                    <div className="h-1.5 w-10 rounded-[2px] bg-muted" />
+                    <div className="h-1.5 w-7 rounded-[2px] bg-muted" />
+                  </div>
+                </div>
               </div>
             </div>
           </div>
 
-          <div className="border-t border-dashed border-border bg-background px-3.5 py-2 font-mono text-[11px] text-muted-foreground">
-            Rule of thumb: use <strong className="text-foreground">transitions</strong> for interactive state; save <strong className="text-foreground">keyframes</strong> for staged, non-interactive sequences.
-          </div>
+          <ComparisonFooter leftLabel="Keyframe" rightLabel="Transition" />
         </div>
       </section>
 
@@ -1482,513 +1322,457 @@ export function InterfaceDetailsSection() {
           <h2 id="detail-stagger" className="portfolio-note-block-heading text-balance">
             7. Split and stagger entering elements
           </h2>
-          <button
-            type="button"
-            onClick={() => setStaggerReplayKey((k) => k + 1)}
-            className={getToggleClass(true)}
-          >
-            <span className="inline-flex items-center gap-1.5">
-              <RotateCcw className="size-3" aria-hidden="true" />
-              Replay
-            </span>
-          </button>
         </div>
         <p className="portfolio-note-prose">
-          Animating an entire view as a single block feels stiff. Splitting it into small tiers with a <code>--stagger</code> delay, short upward travel, and light blur creates an effortless sense of cadence.
+          Revealing an entire card at once feels heavy. Breaking the entrance into tiers—or individual words and
+          controls—with small <code>--stagger</code> offsets creates clarity and momentum.
         </p>
 
-        <div className="mt-4 flex flex-wrap gap-1.5" role="group" aria-label="Stagger granularity">
-          {staggerPresets.map((preset) => (
-            <button
-              key={preset.id}
-              type="button"
-              aria-pressed={preset.id === staggerMode}
-              onClick={() => handleSelectStagger(preset.id)}
-              className={getToggleClass(preset.id === staggerMode)}
-            >
-              {preset.label}
-            </button>
-          ))}
-        </div>
-
-        <div className="mt-3 border border-border bg-card p-5">
+        <div className="mt-4 border border-border bg-card">
           <div
-            key={`${staggerMode}-${staggerReplayKey}`}
-            className="border border-dashed border-border bg-background p-5"
+            key={`stagger-${staggerMode}-${staggerReplayKey}`}
+            className="flex min-h-[224px] flex-col items-start justify-center px-7 py-8 sm:px-10"
           >
             {staggerMode === "block" ? (
-              <div className="note-detail-stagger-item" style={{ "--stagger": 0 } as MotionVars}>
-                <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-muted-foreground">
-                  Release 2.4 · Changelog
-                </span>
-                <h3 className="mt-1.5 text-[20px] font-semibold leading-[1.2] tracking-[-0.025em] text-foreground text-balance">
-                  Faster builds with zero config drift
+              <div className="note-detail-stagger-item max-w-[380px]" style={{ "--stagger": 0 } as MotionVars}>
+                <h3 className="text-[24px] font-semibold leading-[1.2] tracking-[-0.025em] text-foreground text-balance">
+                  Build interfaces that feel effortless
                 </h3>
-                <p className="mt-2 max-w-[46ch] text-[13.5px] leading-[1.55] text-muted-foreground text-pretty">
-                  Incremental caching now warms cold workspaces in under two seconds without manual flags.
+                <p className="mt-2.5 text-[14px] leading-[1.55] text-muted-foreground text-pretty">
+                  Careful timing, optical balance, and subtle exits turn ordinary screens into memorable software.
                 </p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  <span className="border border-[var(--border-strong)] bg-foreground px-3 py-1.5 font-mono text-[11px] text-background">
-                    Read notes
+                <div className="mt-5 flex items-center gap-2.5">
+                  <span className="inline-flex items-center rounded-[6px] bg-foreground px-3.5 py-1.5 font-mono text-[11px] text-background">
+                    Primary
                   </span>
-                  <span className="border border-border bg-card px-3 py-1.5 font-mono text-[11px] text-foreground">
-                    View diff
+                  <span className="inline-flex items-center rounded-[6px] border border-border bg-background px-3.5 py-1.5 font-mono text-[11px] text-foreground">
+                    Secondary
                   </span>
                 </div>
               </div>
             ) : staggerMode === "sections" ? (
-              <div>
-                <div
-                  className="note-detail-stagger-item"
+              <div className="max-w-[380px]">
+                <h3
+                  className="note-detail-stagger-item text-[24px] font-semibold leading-[1.2] tracking-[-0.025em] text-foreground text-balance"
                   style={{ "--stagger": 0 } as MotionVars}
                 >
-                  <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-muted-foreground">
-                    Release 2.4 · Changelog
-                  </span>
-                  <h3 className="mt-1.5 text-[20px] font-semibold leading-[1.2] tracking-[-0.025em] text-foreground text-balance">
-                    Faster builds with zero config drift
-                  </h3>
-                </div>
-                <div
-                  className="note-detail-stagger-item"
+                  Build interfaces that feel effortless
+                </h3>
+                <p
+                  className="note-detail-stagger-item mt-2.5 text-[14px] leading-[1.55] text-muted-foreground text-pretty"
                   style={{ "--stagger": 2 } as MotionVars}
                 >
-                  <p className="mt-2 max-w-[46ch] text-[13.5px] leading-[1.55] text-muted-foreground text-pretty">
-                    Incremental caching now warms cold workspaces in under two seconds without manual flags.
-                  </p>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    <span className="border border-[var(--border-strong)] bg-foreground px-3 py-1.5 font-mono text-[11px] text-background">
-                      Read notes
-                    </span>
-                    <span className="border border-border bg-card px-3 py-1.5 font-mono text-[11px] text-foreground">
-                      View diff
-                    </span>
-                  </div>
+                  Careful timing, optical balance, and subtle exits turn ordinary screens into memorable software.
+                </p>
+                <div
+                  className="note-detail-stagger-item mt-5 flex items-center gap-2.5"
+                  style={{ "--stagger": 4 } as MotionVars}
+                >
+                  <span className="inline-flex items-center rounded-[6px] bg-foreground px-3.5 py-1.5 font-mono text-[11px] text-background">
+                    Primary
+                  </span>
+                  <span className="inline-flex items-center rounded-[6px] border border-border bg-background px-3.5 py-1.5 font-mono text-[11px] text-foreground">
+                    Secondary
+                  </span>
                 </div>
               </div>
             ) : (
-              <div>
-                <span
-                  className="note-detail-stagger-item block font-mono text-[10px] uppercase tracking-[0.08em] text-muted-foreground"
-                  style={{ "--stagger": 0 } as MotionVars}
-                >
-                  Release 2.4 · Changelog
-                </span>
-                <h3 className="mt-1.5 flex flex-wrap gap-x-[0.28em] text-[20px] font-semibold leading-[1.2] tracking-[-0.025em] text-foreground">
-                  {staggerHeadingWords.map((word, index) => (
+              <div className="max-w-[380px]">
+                <h3 className="flex flex-wrap gap-x-1.5 text-[24px] font-semibold leading-[1.2] tracking-[-0.025em] text-foreground">
+                  {STAGGER_HEADING_WORDS.map((word, idx) => (
                     <span
                       key={word}
                       className="note-detail-stagger-item inline-block"
-                      style={{ "--stagger": index + 1 } as MotionVars}
+                      style={{ "--stagger": idx } as MotionVars}
                     >
                       {word}
                     </span>
                   ))}
                 </h3>
                 <p
-                  className="note-detail-stagger-item mt-2 max-w-[46ch] text-[13.5px] leading-[1.55] text-muted-foreground text-pretty"
-                  style={{ "--stagger": staggerHeadingWords.length + 1 } as MotionVars}
+                  className="note-detail-stagger-item mt-2.5 text-[14px] leading-[1.55] text-muted-foreground text-pretty"
+                  style={{ "--stagger": 5 } as MotionVars}
                 >
-                  Incremental caching now warms cold workspaces in under two seconds without manual flags.
+                  Careful timing, optical balance, and subtle exits turn ordinary screens into memorable software.
                 </p>
-                <div className="mt-4 flex flex-wrap gap-2">
+                <div className="mt-5 flex items-center gap-2.5">
                   <span
-                    className="note-detail-stagger-item inline-block border border-[var(--border-strong)] bg-foreground px-3 py-1.5 font-mono text-[11px] text-background"
-                    style={{ "--stagger": staggerHeadingWords.length + 2 } as MotionVars}
+                    className="note-detail-stagger-item inline-flex items-center rounded-[6px] bg-foreground px-3.5 py-1.5 font-mono text-[11px] text-background"
+                    style={{ "--stagger": 6 } as MotionVars}
                   >
-                    Read notes
+                    Primary
                   </span>
                   <span
-                    className="note-detail-stagger-item inline-block border border-border bg-card px-3 py-1.5 font-mono text-[11px] text-foreground"
-                    style={{ "--stagger": staggerHeadingWords.length + 3 } as MotionVars}
+                    className="note-detail-stagger-item inline-flex items-center rounded-[6px] border border-border bg-background px-3.5 py-1.5 font-mono text-[11px] text-foreground"
+                    style={{ "--stagger": 7 } as MotionVars}
                   >
-                    View diff
+                    Secondary
                   </span>
                 </div>
               </div>
             )}
           </div>
-          <p className="mt-3 font-mono text-[11px] leading-[1.45] text-muted-foreground">
-            {activeStagger.note}
-          </p>
-          <pre className="mt-3 overflow-x-auto border border-border bg-background px-3 py-2.5 font-mono text-[11px] leading-[1.5] text-foreground">
-            <code>{`.stagger-item {\n  --delay: 60ms;\n  animation: enter 420ms var(--ease-out) both;\n  animation-delay: calc(var(--delay) * var(--stagger));\n}`}</code>
-          </pre>
+
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border bg-background px-3.5 py-2.5">
+            <div className="flex flex-wrap gap-1" role="group" aria-label="Stagger mode">
+              <button
+                type="button"
+                aria-pressed={staggerMode === "block"}
+                onClick={() => handleSelectStagger("block")}
+                className={getToggleClass(staggerMode === "block")}
+              >
+                × Block
+              </button>
+              <button
+                type="button"
+                aria-pressed={staggerMode === "sections"}
+                onClick={() => handleSelectStagger("sections")}
+                className={getToggleClass(staggerMode === "sections")}
+              >
+                ✓ Sections
+              </button>
+              <button
+                type="button"
+                aria-pressed={staggerMode === "individual"}
+                onClick={() => handleSelectStagger("individual")}
+                className={getToggleClass(staggerMode === "individual")}
+              >
+                ✓ Individual
+              </button>
+            </div>
+            <button
+              type="button"
+              onClick={() => setStaggerReplayKey((k) => k + 1)}
+              className={getToggleClass(false)}
+              aria-label="Replay stagger animation"
+            >
+              <span className="inline-flex items-center gap-1.5">
+                <RotateCcw className="h-3 w-3" /> Replay
+              </span>
+            </button>
+          </div>
         </div>
+
+        <CodeBlock
+          code={`.stagger-item {\n  --delay: 60ms;\n  animation: enter 420ms var(--ease-out) both;\n  animation-delay: calc(var(--delay) * var(--stagger, 0));\n}\n@keyframes enter {\n  from { opacity: 0; transform: translateY(8px); filter: blur(6px); }\n}`}
+        />
       </section>
 
-      {/* 8. Subtle exit animations */}
+      {/* 8. Make exit animations subtle */}
       <section className="portfolio-note-block" aria-labelledby="detail-subtle-exit">
         <div className="portfolio-note-block-heading-row">
           <h2 id="detail-subtle-exit" className="portfolio-note-block-heading text-balance">
-            8. Subtle exit animations
+            8. Make exit animations subtle
           </h2>
           <button
             type="button"
-            onClick={() => setExitPanelVisible((v) => !v)}
-            className={getToggleClass(exitPanelVisible)}
+            onClick={() => setExitOpen((v) => !v)}
+            className={getToggleClass(false)}
           >
-            {exitPanelVisible ? "Dismiss panels" : "Show panels"}
+            Animate
           </button>
         </div>
         <p className="portfolio-note-prose">
-          An exiting drawer or toast does not need to travel 100% off-screen. Shortening the exit distance to ~65% while fading opacity and adding a touch of blur feels faster and keeps attention on the work underneath.
+          Sliding a panel 100% off-screen makes exits feel slow and theatrical. Stop around <code>-65%</code> while
+          fading opacity and adding a touch of blur so dismissed surfaces vanish effortlessly.
         </p>
 
-        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div className="flex flex-col border border-border bg-card">
-            <div className="flex items-center justify-between border-b border-dashed border-border bg-background px-3.5 py-2 font-mono text-[11px]">
-              <span className="text-foreground">Full exit</span>
-              <span className="text-muted-foreground">translateX(-100%)</span>
-            </div>
-            <div className="relative h-36 overflow-hidden bg-muted/50 p-4">
-              <div className="text-right font-mono text-[10px] uppercase tracking-[0.06em] text-muted-foreground">
-                Workspace canvas
-              </div>
+        <div className="mt-4 border border-border bg-card">
+          <div className="grid grid-cols-1 divide-y divide-border sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+            {/* Left: Full exit */}
+            <div className="relative h-44 overflow-hidden bg-background p-3">
               <div
-                className="absolute inset-y-3 left-3 w-[72%] border border-border bg-card p-3.5"
+                className="flex h-full w-[136px] flex-col justify-between rounded-[8px] border border-border bg-card p-3"
                 style={{
-                  transform: exitPanelVisible ? "translateX(0%)" : "translateX(-115%)",
-                  transition: "transform 340ms var(--ease-out)",
+                  transform: exitOpen ? "translateX(0)" : "translateX(calc(-100% - 12px))",
+                  opacity: 1,
+                  transition: "transform 420ms var(--ease-out)",
                 }}
               >
-                <div className="font-mono text-[10px] uppercase tracking-[0.06em] text-muted-foreground">
-                  Inspector
+                <div className="space-y-2">
+                  <div className="h-2 w-12 rounded-[2px] bg-foreground/20" />
+                  <div className="h-1.5 w-20 rounded-[2px] bg-muted" />
+                  <div className="h-1.5 w-16 rounded-[2px] bg-muted" />
+                  <div className="h-1.5 w-24 rounded-[2px] bg-muted" />
                 </div>
-                <div className="mt-1.5 text-[13px] font-medium text-foreground">
-                  Full-distance slide
-                </div>
-                <div className="mt-1 font-mono text-[10px] text-muted-foreground">
-                  Travels all the way past the viewport edge.
-                </div>
+                <div className="h-2 w-14 rounded-[2px] bg-muted" />
               </div>
             </div>
-            <div className="border-t border-dashed border-border bg-background px-3.5 py-2 font-mono text-[10px] text-muted-foreground">
-              translateX(-100%)
+
+            {/* Right: Subtle exit */}
+            <div className="relative h-44 overflow-hidden bg-background p-3">
+              <div
+                className="flex h-full w-[136px] flex-col justify-between rounded-[8px] border border-[var(--border-strong)] bg-card p-3"
+                style={{
+                  transform: exitOpen ? "translateX(0)" : "translateX(-65%)",
+                  opacity: exitOpen ? 1 : 0,
+                  filter: exitOpen ? "blur(0px)" : "blur(4px)",
+                  transition:
+                    "transform 340ms var(--ease-out), opacity 240ms var(--ease-out), filter 240ms var(--ease-out)",
+                }}
+              >
+                <div className="space-y-2">
+                  <div className="h-2 w-12 rounded-[2px] bg-foreground/40" />
+                  <div className="h-1.5 w-20 rounded-[2px] bg-muted" />
+                  <div className="h-1.5 w-16 rounded-[2px] bg-muted" />
+                  <div className="h-1.5 w-24 rounded-[2px] bg-muted" />
+                </div>
+                <div className="h-2 w-14 rounded-[2px] bg-muted" />
+              </div>
             </div>
           </div>
 
-          <div className="flex flex-col border border-[var(--border-strong)] bg-card">
-            <div className="flex items-center justify-between border-b border-dashed border-border bg-background px-3.5 py-2 font-mono text-[11px]">
-              <span className="text-foreground">Subtle exit</span>
-              <span className="text-muted-foreground">65% + opacity + blur</span>
-            </div>
-            <div className="relative h-36 overflow-hidden bg-muted/50 p-4">
-              <div className="text-right font-mono text-[10px] uppercase tracking-[0.06em] text-muted-foreground">
-                Workspace canvas
-              </div>
-              <div
-                className="absolute inset-y-3 left-3 w-[72%] border border-[var(--border-strong)] bg-card p-3.5"
-                style={{
-                  transform: exitPanelVisible ? "translateX(0%)" : "translateX(-65%)",
-                  opacity: exitPanelVisible ? 1 : 0,
-                  filter: exitPanelVisible ? "blur(0px)" : "blur(4px)",
-                  transition:
-                    "transform 260ms var(--ease-out), opacity 220ms var(--ease-out), filter 220ms var(--ease-out)",
-                }}
-              >
-                <div className="font-mono text-[10px] uppercase tracking-[0.06em] text-muted-foreground">
-                  Inspector
-                </div>
-                <div className="mt-1.5 text-[13px] font-medium text-foreground">
-                  Short, quiet fade-out
-                </div>
-                <div className="mt-1 font-mono text-[10px] text-muted-foreground">
-                  Dissolves early so the dismissal feels crisp.
-                </div>
-              </div>
-            </div>
-            <div className="border-t border-dashed border-border bg-background px-3.5 py-2 font-mono text-[10px] text-foreground">
-              translateX(-65%) · opacity: 0 · blur(4px)
-            </div>
+          <ComparisonFooter leftLabel="Full exit" rightLabel="Subtle exit" />
+        </div>
+
+        <div className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <div className="border border-border bg-background px-3 py-2 font-mono text-[10px] text-muted-foreground">
+            translateX(-100% - 12px) · opacity: 1
+          </div>
+          <div className="border border-border bg-background px-3 py-2 font-mono text-[10px] text-foreground">
+            translateX(-65%) · opacity: 0 · blur(4px)
           </div>
         </div>
       </section>
 
-      {/* 9. Optical vs geometric alignment */}
+      {/* 9. Align optically, not geometrically */}
       <section className="portfolio-note-block" aria-labelledby="detail-optical-alignment">
-        <h2 id="detail-optical-alignment" className="portfolio-note-block-heading text-balance">
-          9. Optical vs geometric alignment
-        </h2>
+        <div className="portfolio-note-block-heading-row">
+          <h2 id="detail-optical-alignment" className="portfolio-note-block-heading text-balance">
+            9. Align optically, not geometrically
+          </h2>
+        </div>
         <p className="portfolio-note-prose">
-          Math says two shapes are centered, but human eyes weigh mass rather than bounding boxes. Icons carry built-in whitespace and triangles lean heavy on one side—small optical nudges restore visual balance.
+          Asymmetric shapes like arrows, play triangles, and five-pointed stars carry uneven visual weight. Small
+          optical nudges make them feel truly centered to the human eye.
         </p>
 
         {/* Demo A: Button padding */}
         <div className="mt-4 border border-border bg-card">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-dashed border-border bg-background px-3.5 py-2">
-            <span className="font-mono text-[11px] text-foreground">
-              Demo A · Label + trailing icon padding
-            </span>
-            <button
-              type="button"
-              aria-pressed={showPaddingGuides}
-              onClick={() => setShowPaddingGuides((v) => !v)}
-              className={getToggleClass(showPaddingGuides)}
-            >
-              {showPaddingGuides ? "Hide padding" : "Show padding"}
-            </button>
+          <div className="flex items-center justify-between border-b border-dashed border-border bg-background px-3.5 py-2">
+            <span className="font-mono text-[11px] text-muted-foreground">A · Button padding</span>
+            <CheckboxControl
+              checked={showButtonPadding}
+              onChange={setShowButtonPadding}
+              label="Show Padding"
+            />
           </div>
-
           <div className="grid grid-cols-1 divide-y divide-border sm:grid-cols-2 sm:divide-x sm:divide-y-0">
-            {[
-              {
-                title: "Geometric",
-                spec: "24px left / 24px right",
-                padLeft: 24,
-                padRight: 24,
-                note: "Equal padding makes the right side look wider because the arrow has open space around it.",
-              },
-              {
-                title: "Optical",
-                spec: "24px left / 20px right",
-                padLeft: 24,
-                padRight: 20,
-                note: "Trimming 4px on the icon side balances the visual weight of both edges.",
-              },
-            ].map((item) => (
-              <div key={item.title} className="flex flex-col items-center p-5">
-                <div className="mb-4 flex w-full items-center justify-between font-mono text-[11px]">
-                  <span className="text-foreground">{item.title}</span>
-                  <span className="text-muted-foreground tabular-nums">{item.spec}</span>
-                </div>
-                <div className="flex h-24 w-full items-center justify-center border border-dashed border-border bg-background">
-                  <div
-                    className="relative inline-flex h-10 items-center gap-2 border border-[var(--border-strong)] bg-foreground text-[13px] font-medium text-background"
-                    style={{
-                      paddingLeft: `${item.padLeft}px`,
-                      paddingRight: `${item.padRight}px`,
-                    }}
-                  >
-                    {showPaddingGuides ? (
-                      <>
-                        <span
-                          className="pointer-events-none absolute inset-y-0 left-0 flex items-center justify-center bg-[#0070f3]/30 font-mono text-[9px] text-background tabular-nums"
-                          style={{ width: `${item.padLeft}px` }}
-                          aria-hidden="true"
-                        >
-                          {item.padLeft}
-                        </span>
-                        <span
-                          className="pointer-events-none absolute inset-y-0 right-0 flex items-center justify-center bg-[#0070f3]/30 font-mono text-[9px] text-background tabular-nums"
-                          style={{ width: `${item.padRight}px` }}
-                          aria-hidden="true"
-                        >
-                          {item.padRight}
-                        </span>
-                      </>
-                    ) : null}
-                    <span>Continue</span>
-                    <ArrowRight className="size-3.5" aria-hidden="true" />
-                  </div>
-                </div>
-                <p className="mt-3 w-full font-mono text-[11px] leading-[1.45] text-muted-foreground">
-                  {item.note}
-                </p>
+            {/* Geometric 24 / 24 */}
+            <div className="flex min-h-[136px] items-center justify-center gap-2 p-6">
+              {showButtonPadding ? (
+                <span className="border border-border bg-background px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground tabular-nums">
+                  24px
+                </span>
+              ) : null}
+              <div
+                className="relative inline-flex h-10 items-center gap-1.5 overflow-hidden rounded-full border border-border bg-background font-sans text-[13px] font-medium text-foreground"
+                style={{ paddingLeft: "24px", paddingRight: "24px" }}
+              >
+                {showButtonPadding ? (
+                  <>
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-y-0 left-0 bg-ring/25"
+                      style={{ width: "24px" }}
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-y-0 right-0 bg-ring/25"
+                      style={{ width: "24px" }}
+                    />
+                  </>
+                ) : null}
+                <span>Button</span>
+                <ArrowRight className="h-3.5 w-3.5" />
               </div>
-            ))}
-          </div>
-        </div>
+              {showButtonPadding ? (
+                <span className="border border-border bg-background px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground tabular-nums">
+                  24px
+                </span>
+              ) : null}
+            </div>
 
-        {/* Demo B: Interactive Play / Pause button */}
-        <div className="mt-4 border border-border bg-card">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-dashed border-border bg-background px-3.5 py-2">
-            <span className="font-mono text-[11px] text-foreground">
-              Demo B · Play ↔ Pause center of mass
-            </span>
-            <div className="flex flex-wrap items-center gap-1.5">
-              <button
-                type="button"
-                aria-pressed={isMediaPlaying}
-                onClick={() => setIsMediaPlaying((v) => !v)}
-                className={getToggleClass(isMediaPlaying)}
+            {/* Optical 24 / 20 */}
+            <div className="flex min-h-[136px] items-center justify-center gap-2 p-6">
+              {showButtonPadding ? (
+                <span className="border border-border bg-background px-1.5 py-0.5 font-mono text-[10px] text-foreground tabular-nums">
+                  24px
+                </span>
+              ) : null}
+              <div
+                className="relative inline-flex h-10 items-center gap-1.5 overflow-hidden rounded-full border border-[var(--border-strong)] bg-background font-sans text-[13px] font-medium text-foreground"
+                style={{ paddingLeft: "24px", paddingRight: "20px" }}
               >
-                {isMediaPlaying ? "State: Pause" : "State: Play"}
-              </button>
-              <button
-                type="button"
-                aria-pressed={showPlayMargin}
-                onClick={() => setShowPlayMargin((v) => !v)}
-                className={getToggleClass(showPlayMargin)}
-              >
-                {showPlayMargin ? "Hide margin" : "Show margin"}
-              </button>
+                {showButtonPadding ? (
+                  <>
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-y-0 left-0 bg-ring/25"
+                      style={{ width: "24px" }}
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-y-0 right-0 bg-ring/25"
+                      style={{ width: "20px" }}
+                    />
+                  </>
+                ) : null}
+                <span>Button</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </div>
+              {showButtonPadding ? (
+                <span className="border border-[var(--border-strong)] bg-background px-1.5 py-0.5 font-mono text-[10px] text-foreground tabular-nums">
+                  20px
+                </span>
+              ) : null}
             </div>
           </div>
-
-          <div className="grid grid-cols-1 divide-y divide-border sm:grid-cols-2 sm:divide-x sm:divide-y-0">
-            {[
-              {
-                title: "Geometric center",
-                applyOpticalMargin: false,
-                spec: "margin-left: 0px",
-                note: "Bounding box is centered, so the Play triangle pulls visibly to the left.",
-              },
-              {
-                title: "Optical center",
-                applyOpticalMargin: true,
-                spec: isMediaPlaying ? "Pause: 0px" : "Play: +2px",
-                note: "Only the asymmetric Play triangle receives +2px margin; symmetrical Pause stays at 0px.",
-              },
-            ].map((item) => {
-              const offsetPx = item.applyOpticalMargin && !isMediaPlaying ? 2 : 0;
-              return (
-                <div key={item.title} className="flex flex-col items-center p-5">
-                  <div className="mb-4 flex w-full items-center justify-between font-mono text-[11px]">
-                    <span className="text-foreground">{item.title}</span>
-                    <span className="text-muted-foreground tabular-nums">{item.spec}</span>
-                  </div>
-                  <div className="flex h-28 w-full items-center justify-center border border-dashed border-border bg-background">
-                    <button
-                      type="button"
-                      onClick={() => setIsMediaPlaying((v) => !v)}
-                      aria-label={isMediaPlaying ? "Pause preview" : "Play preview"}
-                      className="relative flex size-16 items-center justify-center border-2 border-[var(--border-strong)] bg-card text-foreground transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-                      style={{ borderRadius: "9999px" }}
-                    >
-                      {showPlayMargin ? (
-                        <>
-                          <span
-                            className="pointer-events-none absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-[#0070f3]/45"
-                            aria-hidden="true"
-                          />
-                          <span
-                            className="pointer-events-none absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-[#0070f3]/45"
-                            aria-hidden="true"
-                          />
-                        </>
-                      ) : null}
-                      <span className="relative inline-flex items-center justify-center">
-                        {showPlayMargin && offsetPx > 0 ? (
-                          <span
-                            className="pointer-events-none inline-block h-5 bg-[#0070f3]/55"
-                            style={{ width: `${offsetPx}px` }}
-                            aria-hidden="true"
-                          />
-                        ) : null}
-                        <span
-                          className={`inline-flex items-center justify-center ${
-                            showPlayMargin
-                              ? "outline outline-1 outline-dashed outline-[#0070f3]"
-                              : ""
-                          }`}
-                          style={{
-                            marginLeft: showPlayMargin && offsetPx > 0 ? "0px" : `${offsetPx}px`,
-                          }}
-                        >
-                          {isMediaPlaying ? (
-                            <svg
-                              width="20"
-                              height="20"
-                              viewBox="0 0 20 20"
-                              fill="currentColor"
-                              aria-hidden="true"
-                            >
-                              <rect x="4" y="3" width="4" height="14" />
-                              <rect x="12" y="3" width="4" height="14" />
-                            </svg>
-                          ) : (
-                            <svg
-                              width="20"
-                              height="20"
-                              viewBox="0 0 20 20"
-                              fill="currentColor"
-                              aria-hidden="true"
-                            >
-                              <polygon points="4,2 18,10 4,18" />
-                            </svg>
-                          )}
-                        </span>
-                      </span>
-                    </button>
-                  </div>
-                  <p className="mt-3 w-full font-mono text-[11px] leading-[1.45] text-muted-foreground">
-                    {item.note}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
+          <ComparisonFooter leftLabel="Geometric" rightLabel="Optical" />
         </div>
 
-        {/* Demo C: Asymmetric icon in square icon button */}
+        {/* Demo B: Interactive Play <-> Pause circle */}
         <div className="mt-4 border border-border bg-card">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-dashed border-border bg-background px-3.5 py-2">
-            <span className="font-mono text-[11px] text-foreground">
-              Demo C · Asymmetric glyph in square button
+          <div className="flex items-center justify-between border-b border-dashed border-border bg-background px-3.5 py-2">
+            <span className="font-mono text-[11px] text-muted-foreground">
+              B · Play / Pause (click to toggle)
             </span>
-            <button
-              type="button"
-              aria-pressed={showSquareMargin}
-              onClick={() => setShowSquareMargin((v) => !v)}
-              className={getToggleClass(showSquareMargin)}
-            >
-              {showSquareMargin ? "Hide margin" : "Show margin"}
-            </button>
+            <CheckboxControl
+              checked={showPlayMargin}
+              onChange={setShowPlayMargin}
+              label="Show Margin"
+            />
           </div>
+          <div className="grid grid-cols-2 divide-x divide-border">
+            {/* Geometric */}
+            <div className="flex min-h-[144px] items-center justify-center gap-2.5 p-6">
+              {showPlayMargin ? (
+                <span className="border border-border bg-background px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground tabular-nums">
+                  0px
+                </span>
+              ) : null}
+              <button
+                type="button"
+                onClick={toggleMediaIcon}
+                aria-label={`Toggle ${mediaIcon === "play" ? "pause" : "play"} (geometric)`}
+                className="relative inline-flex h-16 w-16 items-center justify-center rounded-full border border-border bg-background text-foreground hover:border-[var(--border-strong)]"
+              >
+                {mediaIcon === "play" ? (
+                  <Play className="h-6 w-6 fill-current" />
+                ) : (
+                  <Pause className="h-6 w-6 fill-current" />
+                )}
+              </button>
+              {showPlayMargin ? (
+                <span className="border border-border bg-background px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground tabular-nums">
+                  0px
+                </span>
+              ) : null}
+            </div>
 
-          <div className="grid grid-cols-1 divide-y divide-border sm:grid-cols-2 sm:divide-x sm:divide-y-0">
-            {[
-              {
-                title: "Geometric",
-                spec: "0px, 0px",
-                optical: false,
-                note: "The paper-plane tip leans toward the top-right corner inside the square frame.",
-              },
-              {
-                title: "Optical",
-                spec: "margin: +1.5px top, +1.5px right",
-                optical: true,
-                note: "A subtle down-left nudge anchors the glyph’s visual mass dead-center.",
-              },
-            ].map((item) => (
-              <div key={item.title} className="flex flex-col items-center p-5">
-                <div className="mb-4 flex w-full items-center justify-between font-mono text-[11px]">
-                  <span className="text-foreground">{item.title}</span>
-                  <span className="text-muted-foreground tabular-nums">{item.spec}</span>
-                </div>
-                <div className="flex h-24 w-full items-center justify-center border border-dashed border-border bg-background">
-                  <div className="relative flex size-14 items-center justify-center border-2 border-[var(--border-strong)] bg-card text-foreground">
-                    {showSquareMargin ? (
-                      <>
-                        <span
-                          className="pointer-events-none absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-[#0070f3]/45"
-                          aria-hidden="true"
-                        />
-                        <span
-                          className="pointer-events-none absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-[#0070f3]/45"
-                          aria-hidden="true"
-                        />
-                      </>
-                    ) : null}
+            {/* Optical */}
+            <div className="flex min-h-[144px] items-center justify-center gap-2.5 p-6">
+              {showPlayMargin ? (
+                <span
+                  className={
+                    mediaIcon === "play"
+                      ? "border border-[var(--border-strong)] bg-background px-1.5 py-0.5 font-mono text-[10px] text-foreground tabular-nums"
+                      : "border border-border bg-background px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground tabular-nums"
+                  }
+                >
+                  {mediaIcon === "play" ? "4px" : "0px"}
+                </span>
+              ) : null}
+              <button
+                type="button"
+                onClick={toggleMediaIcon}
+                aria-label={`Toggle ${mediaIcon === "play" ? "pause" : "play"} (optical)`}
+                className="relative inline-flex h-16 w-16 items-center justify-center rounded-full border border-[var(--border-strong)] bg-background text-foreground hover:bg-muted"
+              >
+                <span className="relative inline-flex items-center justify-center">
+                  {showPlayMargin && mediaIcon === "play" ? (
                     <span
-                      className={`relative inline-flex items-center justify-center ${
-                        showSquareMargin
-                          ? "outline outline-1 outline-dashed outline-[#0070f3]"
-                          : ""
-                      }`}
-                      style={
-                        item.optical
-                          ? { transform: "translate(-1.5px, 1.5px)" }
-                          : undefined
-                      }
-                    >
-                      {showSquareMargin && item.optical ? (
-                        <span
-                          className="pointer-events-none absolute -top-[2px] -right-[2px] size-1.5 bg-[#0070f3]/70"
-                          aria-hidden="true"
-                        />
-                      ) : null}
-                      <Send className="size-5" aria-hidden="true" />
-                    </span>
-                  </div>
-                </div>
-                <p className="mt-3 w-full font-mono text-[11px] leading-[1.45] text-muted-foreground">
-                  {item.note}
-                </p>
-              </div>
-            ))}
+                      aria-hidden="true"
+                      className="pointer-events-none inline-block h-6 bg-ring/40"
+                      style={{ width: "4px" }}
+                    />
+                  ) : null}
+                  {mediaIcon === "play" ? (
+                    <Play
+                      className="h-6 w-6 fill-current"
+                      style={{ marginLeft: showPlayMargin ? "0px" : "4px" }}
+                    />
+                  ) : (
+                    <Pause className="h-6 w-6 fill-current" />
+                  )}
+                </span>
+              </button>
+              {showPlayMargin ? (
+                <span className="border border-border bg-background px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground tabular-nums">
+                  0px
+                </span>
+              ) : null}
+            </div>
           </div>
+          <ComparisonFooter leftLabel="Geometric" rightLabel="Optical" />
+        </div>
+
+        {/* Demo C: 5-pointed Star in rounded square */}
+        <div className="mt-4 border border-border bg-card">
+          <div className="flex items-center justify-between border-b border-dashed border-border bg-background px-3.5 py-2">
+            <span className="font-mono text-[11px] text-muted-foreground">C · Star tile</span>
+            <CheckboxControl
+              checked={showStarMargin}
+              onChange={setShowStarMargin}
+              label="Show Margin"
+            />
+          </div>
+          <div className="grid grid-cols-2 divide-x divide-border">
+            {/* Geometric */}
+            <div className="flex min-h-[168px] flex-col items-center justify-center gap-2 p-6">
+              {showStarMargin ? (
+                <span className="border border-border bg-background px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground tabular-nums">
+                  0px
+                </span>
+              ) : null}
+              <div className="inline-flex h-16 w-16 items-center justify-center rounded-[12px] border border-border bg-background text-foreground">
+                <Star className="h-7 w-7 fill-current" />
+              </div>
+              {showStarMargin ? (
+                <span className="border border-border bg-background px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground tabular-nums">
+                  0px
+                </span>
+              ) : null}
+            </div>
+
+            {/* Optical */}
+            <div className="flex min-h-[168px] flex-col items-center justify-center gap-2 p-6">
+              {showStarMargin ? (
+                <span className="border border-border bg-background px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground tabular-nums">
+                  0px
+                </span>
+              ) : null}
+              <div className="inline-flex h-16 w-16 flex-col items-center justify-center rounded-[12px] border border-[var(--border-strong)] bg-background text-foreground">
+                <Star
+                  className="h-7 w-7 fill-current"
+                  style={{ marginBottom: showStarMargin ? "0px" : "2px" }}
+                />
+                {showStarMargin ? (
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none block w-7 bg-ring/45"
+                    style={{ height: "2px" }}
+                  />
+                ) : null}
+              </div>
+              {showStarMargin ? (
+                <span className="border border-[var(--border-strong)] bg-background px-1.5 py-0.5 font-mono text-[10px] text-foreground tabular-nums">
+                  2px
+                </span>
+              ) : null}
+            </div>
+          </div>
+          <ComparisonFooter leftLabel="Geometric" rightLabel="Optical" />
         </div>
       </section>
 
@@ -1998,298 +1782,204 @@ export function InterfaceDetailsSection() {
           <h2 id="detail-shadows-borders" className="portfolio-note-block-heading text-balance">
             10. Shadows instead of borders
           </h2>
-          <span className="font-mono text-[11px] text-muted-foreground">
-            {edgeStyle === "shadow" ? "3-layer shadow" : "1px solid border"}
-          </span>
         </div>
         <p className="portfolio-note-prose">
-          A solid hex border looks fine on white, but turns muddy or harsh on tinted and gradient backgrounds. Replacing it with a subtle 1px translucent shadow ring plus two soft ambient layers lets edges adapt cleanly to any surface underneath.
+          Opaque 1px borders look flat and clash on tinted or colorful surfaces. A multi-layered translucent{" "}
+          <code>box-shadow</code> blends naturally with whatever sits behind it.
         </p>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap gap-1.5" role="group" aria-label="Edge treatment">
-            <button
-              type="button"
-              aria-pressed={edgeStyle === "solid"}
-              onClick={() => setEdgeStyle("solid")}
-              className={getToggleClass(edgeStyle === "solid")}
-            >
-              Border
-            </button>
-            <button
-              type="button"
-              aria-pressed={edgeStyle === "shadow"}
-              onClick={() => setEdgeStyle("shadow")}
-              className={getToggleClass(edgeStyle === "shadow")}
-            >
-              Shadow
-            </button>
-          </div>
-          <div className="flex flex-wrap gap-1.5" role="group" aria-label="Surface backdrop">
-            {shadowSurfacePresets.map((preset) => (
-              <button
-                key={preset.id}
-                type="button"
-                aria-pressed={preset.id === shadowSurfaceId}
-                onClick={() => setShadowSurfaceId(preset.id)}
-                className={getToggleClass(preset.id === shadowSurfaceId)}
-              >
-                {preset.label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="mt-3 border border-border bg-card p-4">
+        {/* Demo A: Interactive buttons */}
+        <div className="mt-4 border border-border bg-card">
           <div
-            className={`flex min-h-[168px] items-center justify-center p-6 transition-colors ${activeSurface.stageClass}`}
-            style={activeSurface.stageStyle}
+            className={
+              showTintedBg
+                ? "grid grid-cols-2 divide-x divide-border bg-[#e6edf6] transition-colors dark:bg-[#131b26]"
+                : "grid grid-cols-2 divide-x divide-border bg-background transition-colors"
+            }
           >
-            <div
-              onMouseEnter={() => setCardHovered(true)}
-              onMouseLeave={() => setCardHovered(false)}
-              onFocus={() => setCardHovered(true)}
-              onBlur={() => setCardHovered(false)}
-              tabIndex={0}
-              className={`w-full max-w-[300px] bg-card p-4 outline-none transition-[transform,box-shadow,border-color] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
-                edgeStyle === "solid" ? "border border-[#b8b8b8] dark:border-[#3b3b3b]" : "border-0"
-              }`}
-              style={{
-                borderRadius: "10px",
-                boxShadow: shadowCardBoxShadow,
-                transform: cardHovered ? "translateY(-2px)" : "translateY(0px)",
-              }}
-            >
-              <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.06em] text-muted-foreground">
-                <span>Surface card</span>
-                <span>Hover me</span>
-              </div>
-              <div className="mt-2 text-[14px] font-semibold text-foreground">
-                Translucent edge depth
-              </div>
-              <p className="mt-1 text-[12.5px] leading-[1.45] text-muted-foreground">
-                {edgeStyle === "shadow"
-                  ? "Ring + tight contact shadow + soft ambient spread elevate smoothly on hover."
-                  : "Static 1px solid border stays flat and clashes with tinted backdrops."}
-              </p>
+            <div className="flex min-h-[144px] items-center justify-center p-6">
+              <button
+                type="button"
+                className="rounded-[8px] border border-[#d4d4d4] bg-card px-4 py-2 font-sans text-[13px] font-medium text-foreground transition-colors hover:border-[#a3a3a3] dark:border-[#333333] dark:hover:border-[#525252]"
+              >
+                Button
+              </button>
+            </div>
+            <div className="flex min-h-[144px] items-center justify-center p-6">
+              <button
+                type="button"
+                className="note-detail-shadow-btn rounded-[8px] bg-card px-4 py-2 font-sans text-[13px] font-medium text-foreground"
+              >
+                Button
+              </button>
             </div>
           </div>
 
-          <p className="mt-3 font-mono text-[11px] leading-[1.45] text-muted-foreground">
-            {activeSurface.note}
-          </p>
+          <ComparisonFooter leftLabel="Border" rightLabel="Shadow" />
 
-          <pre className="mt-3 overflow-x-auto border border-border bg-background px-3 py-2.5 font-mono text-[11px] leading-[1.5] text-foreground">
-            <code>{`/* Rest (light · swap ring to rgba(255,255,255,0.12) in dark) */
-box-shadow:
-  0 0 0 1px rgba(0, 0, 0, 0.08),
-  0 1px 2px -1px rgba(0, 0, 0, 0.08),
-  0 3px 8px 0 rgba(0, 0, 0, 0.06);
+          <div className="flex items-center justify-center border-t border-border bg-card px-3.5 py-2.5">
+            <CheckboxControl
+              checked={showTintedBg}
+              onChange={setShowTintedBg}
+              label="Show background"
+            />
+          </div>
+        </div>
 
-/* Hover */
-box-shadow:
-  0 0 0 1px rgba(0, 0, 0, 0.12),
-  0 4px 10px -2px rgba(0, 0, 0, 0.12),
-  0 12px 24px -6px rgba(0, 0, 0, 0.10);`}</code>
-          </pre>
+        <CodeBlock
+          code={`.button {\n  box-shadow:\n    0px 0px 0px 1px rgba(0, 0, 0, 0.08),\n    0px 1px 2px -1px rgba(0, 0, 0, 0.08),\n    0px 2px 4px 0px rgba(0, 0, 0, 0.06);\n}\n.button:hover {\n  box-shadow:\n    0px 0px 0px 1px rgba(0, 0, 0, 0.14),\n    0px 2px 4px -1px rgba(0, 0, 0, 0.12),\n    0px 4px 10px 0px rgba(0, 0, 0, 0.10);\n}\n.dark .button {\n  box-shadow:\n    0px 0px 0px 1px rgba(255, 255, 255, 0.12),\n    0px 1px 2px -1px rgba(0, 0, 0, 0.45),\n    0px 2px 6px 0px rgba(0, 0, 0, 0.35);\n}`}
+        />
+
+        {/* Demo B: Cards over rich backdrop */}
+        <div
+          className="mt-4 border border-border p-7 sm:p-9"
+          style={{
+            background:
+              "linear-gradient(135deg, #0f172a 0%, #1e1b4b 52%, #172554 100%)",
+          }}
+        >
+          <div className="grid grid-cols-1 gap-7 sm:grid-cols-2">
+            {/* Border card */}
+            <div className="flex flex-col items-center gap-3">
+              <div className="grid w-full max-w-[196px] grid-cols-3 gap-2.5 rounded-[12px] border-2 border-[#cbd5e1] bg-white p-4">
+                <div className="aspect-square rounded-[6px] bg-[#e2e8f0]" />
+                <div className="aspect-square rounded-full bg-[#cbd5e1]" />
+                <div className="aspect-square rounded-[6px] bg-[#e2e8f0]" />
+                <div className="aspect-square rounded-full bg-[#cbd5e1]" />
+                <div className="aspect-square rounded-[6px] bg-[#e2e8f0]" />
+                <div className="aspect-square rounded-full bg-[#cbd5e1]" />
+              </div>
+              <span className="font-mono text-[11px] text-white/70">× Border</span>
+            </div>
+
+            {/* Shadow card */}
+            <div className="flex flex-col items-center gap-3">
+              <div
+                className="grid w-full max-w-[196px] grid-cols-3 gap-2.5 rounded-[12px] bg-white p-4"
+                style={{
+                  boxShadow:
+                    "0px 0px 0px 1px rgba(0, 0, 0, 0.12), 0px 4px 12px -2px rgba(0, 0, 0, 0.35), 0px 12px 28px -4px rgba(0, 0, 0, 0.32)",
+                }}
+              >
+                <div className="aspect-square rounded-[6px] bg-[#e2e8f0]" />
+                <div className="aspect-square rounded-full bg-[#cbd5e1]" />
+                <div className="aspect-square rounded-[6px] bg-[#e2e8f0]" />
+                <div className="aspect-square rounded-full bg-[#cbd5e1]" />
+                <div className="aspect-square rounded-[6px] bg-[#e2e8f0]" />
+                <div className="aspect-square rounded-full bg-[#cbd5e1]" />
+              </div>
+              <span className="font-mono text-[11px] text-white">✓ Shadow</span>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* 11. Inset outline on images */}
+      {/* 11. Add an outline to images */}
       <section className="portfolio-note-block" aria-labelledby="detail-inset-outline">
-        <h2 id="detail-inset-outline" className="portfolio-note-block-heading text-balance">
-          11. Inset outline on images
-        </h2>
+        <div className="portfolio-note-block-heading-row">
+          <h2 id="detail-inset-outline" className="portfolio-note-block-heading text-balance">
+            11. Add an outline to images
+          </h2>
+        </div>
         <p className="portfolio-note-prose">
-          When a photo or artwork has bright sky on a white page—or deep shadow on a dark page—its boundary melts into the background. Adding a 1px translucent <code>outline</code> with <code>outline-offset: -1px</code> defines the edge without shifting layout dimensions.
+          Images whose edges match the page background melt into the canvas. A subtle 1px translucent inset outline
+          anchors every corner without changing layout dimensions.
         </p>
 
-        {/* Demo A: Standalone artwork */}
+        {/* Demo A: Standalone dark-edged artwork */}
         <div className="mt-4 border border-border bg-card">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-dashed border-border bg-background px-3.5 py-2">
-            <span className="font-mono text-[11px] text-foreground">
-              Demo A · Standalone artwork
-            </span>
-            <div className="inline-flex flex-wrap gap-1.5">
-              <button
-                type="button"
-                aria-pressed={insetOutlineEnabled}
-                onClick={() => setInsetOutlineEnabled((v) => !v)}
-                className={getToggleClass(insetOutlineEnabled)}
+          <div className="flex min-h-[224px] items-center justify-center bg-background p-6">
+            <div
+              className={
+                showArtworkOutline
+                  ? "note-detail-inset-outline h-[160px] w-[160px] overflow-hidden rounded-[12px]"
+                  : "h-[160px] w-[160px] overflow-hidden rounded-[12px]"
+              }
+            >
+              <svg
+                viewBox="0 0 160 160"
+                className="h-full w-full"
+                role="img"
+                aria-label="Dark night sky landscape specimen"
               >
-                {insetOutlineEnabled ? "Show outline: ON" : "Show outline: OFF"}
-              </button>
-              <button
-                type="button"
-                aria-pressed={imageBackdrop === "light"}
-                onClick={() => setImageBackdrop("light")}
-                className={getToggleClass(imageBackdrop === "light")}
-              >
-                Light
-              </button>
-              <button
-                type="button"
-                aria-pressed={imageBackdrop === "dark"}
-                onClick={() => setImageBackdrop("dark")}
-                className={getToggleClass(imageBackdrop === "dark")}
-              >
-                Dark
-              </button>
+                <defs>
+                  <linearGradient id="night-sky-bg" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#070b14" />
+                    <stop offset="55%" stopColor="#131c31" />
+                    <stop offset="100%" stopColor="#090d16" />
+                  </linearGradient>
+                </defs>
+                <rect width="160" height="160" fill="url(#night-sky-bg)" />
+                <circle cx="118" cy="42" r="14" fill="#cbd5e1" opacity="0.88" />
+                <circle cx="34" cy="30" r="1.2" fill="#e2e8f0" opacity="0.7" />
+                <circle cx="66" cy="22" r="1" fill="#e2e8f0" opacity="0.5" />
+                <circle cx="84" cy="46" r="1.2" fill="#e2e8f0" opacity="0.6" />
+                <circle cx="48" cy="60" r="1" fill="#e2e8f0" opacity="0.45" />
+                <path
+                  d="M0 116 L46 84 L92 112 L128 92 L160 114 L160 160 L0 160 Z"
+                  fill="#0b1120"
+                />
+                <path
+                  d="M0 132 L60 104 L112 128 L160 116 L160 160 L0 160 Z"
+                  fill="#060911"
+                />
+              </svg>
             </div>
           </div>
 
-          <div className="p-4">
-            <div
-              className="flex flex-col items-center justify-center p-6 transition-colors"
-              style={{
-                backgroundColor: imageBackdrop === "light" ? "#ffffff" : "#0b0b0b",
-              }}
-            >
-              <div
-                className="relative w-full max-w-[360px] overflow-hidden"
-                style={{
-                  borderRadius: "8px",
-                  outline: insetOutlineEnabled
-                    ? imageBackdrop === "light"
-                      ? "1px solid rgba(0, 0, 0, 0.1)"
-                      : "1px solid rgba(255, 255, 255, 0.14)"
-                    : "none",
-                  outlineOffset: "-1px",
-                }}
-              >
-                {/* Pure-SVG architectural specimen with both pure-white and near-black edges */}
-                <svg
-                  viewBox="0 0 360 190"
-                  className="block h-auto w-full"
-                  role="img"
-                  aria-label="Monochrome architectural horizon with bright white sky at the top and deep black foreground at the bottom"
-                >
-                  <rect x="0" y="0" width="360" height="96" fill="#ffffff" />
-                  <rect x="0" y="96" width="360" height="94" fill="#0b0b0b" />
-                  <rect x="34" y="42" width="74" height="54" fill="#e6e6e6" />
-                  <rect x="50" y="58" width="16" height="38" fill="#181818" />
-                  <rect x="132" y="24" width="96" height="72" fill="#d4d4d4" />
-                  <rect x="150" y="40" width="60" height="22" fill="#fafafa" />
-                  <rect x="248" y="54" width="78" height="42" fill="#ececec" />
-                  <line x1="0" y1="96" x2="360" y2="96" stroke="#7a7a7a" strokeWidth="1" />
-                  <rect x="34" y="108" width="112" height="10" fill="#222222" />
-                  <rect x="34" y="126" width="194" height="6" fill="#1b1b1b" />
-                  <circle cx="292" cy="36" r="14" fill="#f3f3f3" />
-                </svg>
-              </div>
-              <div
-                className="mt-3 font-mono text-[11px] tabular-nums"
-                style={{
-                  color: imageBackdrop === "light" ? "#5c5c5c" : "#9a9a9a",
-                }}
-              >
-                {insetOutlineEnabled
-                  ? "Top and bottom edges stay crisply bounded."
-                  : "No outline — top or bottom edge bleeds into the backdrop."}
-              </div>
-            </div>
-
-            <pre className="mt-3 overflow-x-auto border border-border bg-background px-3 py-2.5 font-mono text-[11px] leading-[1.5] text-foreground">
-              <code>{`img {\n  outline: 1px solid ${imageBackdrop === "light" ? "rgba(0, 0, 0, 0.1)" : "rgba(255, 255, 255, 0.14)"};\n  outline-offset: -1px;\n}`}</code>
-            </pre>
+          <div className="flex items-center justify-center border-t border-border bg-card px-3.5 py-2.5">
+            <CheckboxControl
+              checked={showArtworkOutline}
+              onChange={setShowArtworkOutline}
+              label="Show border"
+            />
           </div>
         </div>
 
-        {/* Demo B: Design-system context */}
+        <CodeBlock
+          code={`img {\n  outline: 1px solid rgba(0, 0, 0, 0.1);\n  outline-offset: -1px;\n}`}
+        />
+
+        {/* Demo B: 8-step dark-to-light spectrum bar */}
         <div className="mt-4 border border-border bg-card">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-dashed border-border bg-background px-3.5 py-2">
-            <span className="font-mono text-[11px] text-foreground">
-              Demo B · Design-system context
-            </span>
-            <button
-              type="button"
-              aria-pressed={designSystemOutlineEnabled}
-              onClick={() => setDesignSystemOutlineEnabled((v) => !v)}
-              className={getToggleClass(designSystemOutlineEnabled)}
+          <div className="flex min-h-[196px] items-center justify-center bg-background p-6">
+            <div
+              className={
+                showSpectrumOutline
+                  ? "note-detail-inset-outline grid h-[120px] w-full max-w-[280px] grid-cols-8 overflow-hidden rounded-[12px]"
+                  : "grid h-[120px] w-full max-w-[280px] grid-cols-8 overflow-hidden rounded-[12px]"
+              }
+              role="img"
+              aria-label="8-step dark to light spectrum bar"
             >
-              {designSystemOutlineEnabled ? "Show outline: ON" : "Show outline: OFF"}
-            </button>
+              {SPECTRUM_STEPS.map((hex) => (
+                <div key={hex} style={{ backgroundColor: hex }} />
+              ))}
+            </div>
           </div>
 
-          <div className="p-4">
-            <div className="flex flex-col gap-4 border border-border bg-background p-4 sm:flex-row sm:items-center">
-              <div
-                className="w-full shrink-0 overflow-hidden sm:w-[144px]"
-                style={{
-                  borderRadius: "6px",
-                  outline: designSystemOutlineEnabled
-                    ? "1px solid color-mix(in srgb, var(--foreground) 12%, transparent)"
-                    : "none",
-                  outlineOffset: "-1px",
-                }}
-              >
-                <svg
-                  viewBox="0 0 144 96"
-                  className="block h-auto w-full"
-                  role="img"
-                  aria-label="Monochrome studio thumbnail with light backdrop"
-                >
-                  <rect x="0" y="0" width="144" height="96" fill="var(--background)" />
-                  <rect x="18" y="42" width="38" height="36" fill="var(--muted)" />
-                  <rect x="64" y="24" width="58" height="54" fill="var(--border)" />
-                  <circle cx="106" cy="40" r="9" fill="var(--foreground)" fillOpacity="0.16" />
-                  <line
-                    x1="12"
-                    y1="78"
-                    x2="132"
-                    y2="78"
-                    stroke="var(--foreground)"
-                    strokeOpacity="0.22"
-                    strokeWidth="1"
-                  />
-                </svg>
-              </div>
-
-              <div className="flex min-w-0 flex-1 flex-col gap-2">
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="border border-border bg-card px-2 py-0.5 font-mono text-[10px] text-foreground">
-                    Media token
-                  </span>
-                  <span className="border border-border bg-card px-2 py-0.5 font-mono text-[10px] text-muted-foreground">
-                    1px · 10%
-                  </span>
-                </div>
-                <div className="text-[14px] font-semibold leading-[1.3] text-foreground">
-                  Unified edge rhythm across media &amp; chrome
-                </div>
-                <div className="flex flex-wrap items-center gap-2 pt-0.5">
-                  <span className="border border-[var(--border-strong)] bg-foreground px-2.5 py-1 font-mono text-[10px] text-background">
-                    Inspect asset
-                  </span>
-                  <span className="border border-border bg-card px-2.5 py-1 font-mono text-[10px] text-foreground">
-                    Copy CSS
-                  </span>
-                </div>
-              </div>
-            </div>
-            <p className="mt-3 font-mono text-[11px] leading-[1.45] text-muted-foreground">
-              {designSystemOutlineEnabled
-                ? "With the 1px inset outline on, the thumbnail shares the exact edge crispness of neighboring bordered badges and buttons."
-                : "Without the inset outline, the thumbnail floats loosely next to bordered UI controls."}
-            </p>
+          <div className="flex items-center justify-center border-t border-border bg-card px-3.5 py-2.5">
+            <CheckboxControl
+              checked={showSpectrumOutline}
+              onChange={setShowSpectrumOutline}
+              label="Show border"
+            />
           </div>
         </div>
       </section>
 
       {/* 12. Quick reference */}
       <section className="portfolio-note-block" aria-labelledby="detail-quick-reference">
-        <h2 id="detail-quick-reference" className="portfolio-note-block-heading text-balance">
-          12. Quick reference
-        </h2>
-        <p className="portfolio-note-prose">
-          Eleven small defaults that compound into interfaces that feel calmer, sharper, and more responsive.
-        </p>
-
+        <div className="portfolio-note-block-heading-row">
+          <h2 id="detail-quick-reference" className="portfolio-note-block-heading text-balance">
+            12. Quick reference
+          </h2>
+        </div>
         <dl className="portfolio-note-rules">
-          {craftRules.map((rule) => (
+          {CRAFT_RULES.map((rule) => (
             <div key={rule.term} className="portfolio-note-rule">
               <dt>{rule.term}</dt>
-              <dd className="font-mono text-[12px] tabular-nums">{rule.spec}</dd>
+              <dd>{rule.spec}</dd>
             </div>
           ))}
         </dl>

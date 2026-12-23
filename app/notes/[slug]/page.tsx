@@ -5,12 +5,14 @@ import { notFound } from "next/navigation";
 import { ColorInUiSection } from "@/components/color-in-ui-section";
 import { DesignNoteDetail } from "@/components/design-note-detail";
 import { EditorialHierarchySection } from "@/components/editorial-hierarchy-section";
+import { InterfaceDetailsSection } from "@/components/interface-details-section";
 import { LawsOfUxSection } from "@/components/laws-of-ux-section";
 import { getAllDesignNoteSlugs, getDesignNote } from "@/lib/design-notes-data";
 import { createPageMetadata } from "@/lib/seo";
 import { buildDesignNoteJsonLd } from "@/lib/seo/json-ld";
 
 const noteCustomSections: Partial<Record<string, ComponentType>> = {
+  "interface-details": InterfaceDetailsSection,
   "color-in-ui-design": ColorInUiSection,
   "laws-of-ux": LawsOfUxSection,
   "editorial-typographic-hierarchy": EditorialHierarchySection,

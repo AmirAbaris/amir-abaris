@@ -55,6 +55,75 @@ export function getCategoryLabel(category: DesignNoteCategory) {
 
 export const designNotes: DesignNote[] = [
   {
+    slug: "invisible-details-of-interaction-design",
+    title: "Invisible details of interaction design",
+    subtitle: "Metaphors, momentum, thresholds, and when to skip motion",
+    date: "2026-12-23",
+    category: "ux",
+    coverSrc: "/notes/covers/invisible-details-of-interaction-design.svg",
+    coverLightSrc: "/notes/covers/invisible-details-of-interaction-design-light.svg",
+    coverAlt:
+      "Minimal interaction design cover showing swipe momentum curves, gesture thresholds, and a Fitts's Law radial target",
+    summary:
+      "Why great interfaces feel natural without calling attention to themselves. Rauno Freiberg's interaction principles distilled into short rules for gestures, physics, motion, and input.",
+    sections: [
+      {
+        title: "Metaphors and physics",
+        bullets: [
+          "Reuse one gesture across the whole system so learning compounds. Tapping and swiping cover most of iOS because layers behave like a deck of cards.",
+          "Make transitions interruptible. Flipping a page in a book can stop mid-motion, and UI transitions should too.",
+          "Preserve momentum and direction. Dismissed apps should follow the speed and angle of the throw instead of a fixed timing curve.",
+          "Anchor precision gestures where intent starts. Pinch-to-zoom starts with fingers together because picking an exact anchor point is easier that way.",
+        ],
+      },
+      {
+        title: "Gesture thresholds and response",
+        bullets: [
+          "Trigger lightweight actions during the swipe once movement crosses a distance threshold. Pulling down for search should appear live so you can peek and cancel in one motion.",
+          "Trigger destructive actions only on release. Closing an app in the switcher waits until you let go so an accidental swipe never destroys state.",
+          "React on the first pixel of movement. Apply scale or translation as fingers move, then snap past the threshold. Waiting for the threshold to animate from 0 to 1 gives zero affordance.",
+        ],
+      },
+      {
+        title: "Spatial consistency and morphing",
+        bullets: [
+          "Animate from the element that explains ownership. Expanding Spotify from Dynamic Island opens from its app icon or the switcher edge to show the audio source. A Clock timer opens from the Island itself because only one app owns it.",
+          "Morph shapes across states. Swiping an app home stretches its icon from the bottom edge to connect the vertical screen and square icon. That transition breaks only when an icon ignores safe zones.",
+        ],
+      },
+      {
+        title: "When to skip motion",
+        bullets: [
+          "Skip entrance motion on high-frequency keyboard and mouse actions. Command menus, right-click menus, and app switchers run hundreds of times a day, so animation turns into perceived lag.",
+          "Keep subtle exit feedback when confirmation matters. macOS context menus open without delay, blink the chosen item, and fade out so the selection registers.",
+          "Shortcut fast repeat input. Quick Command+Tab presses switch windows right away without flashing the switcher overlay.",
+        ],
+      },
+      {
+        title: "Touch visibility and ergonomics",
+        bullets: [
+          "Never hide what a finger covers. Show a magnifying loupe above the caret or an enlarged keycap on press, and hide the helper once the finger moves clear.",
+          "Keep drag gestures active when a thumb slides off a tiny target like a scrub bar. Users can then see the control while adjusting it.",
+          "Design for Fitts's Law. Screen corners have infinite target depth because the pointer cannot overshoot. Radial menus give every action equal distance so muscle memory takes over.",
+        ],
+      },
+      {
+        title: "Context, scrolling, and delight",
+        bullets: [
+          "Use context as implicit input. Raising brightness for a wallet pass, showing maps on the lock screen, or blurring banking screens in the app switcher removes manual steps.",
+          "Protect active scroll momentum. Moving the pointer over a neighboring window mid-scroll should not hijack scrolling until you focus it.",
+          "Help users recover place and enjoy small details. Shake-to-find-cursor, double-tap scroll landmarks, and tactile fidgetable details reward everyday use.",
+        ],
+      },
+    ],
+    sources: [
+      {
+        label: "Invisible Details of Interaction Design — Rauno Freiberg",
+        href: "https://rauno.me/craft/interaction-design",
+      },
+    ],
+  },
+  {
     slug: "color-in-ui-design",
     title: "Color in UI design",
     subtitle: "One base hue, HSB variations, and luminosity shifts",

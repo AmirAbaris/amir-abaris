@@ -1,13 +1,46 @@
 "use client";
 
-import type { ReactNode, SVGProps } from "react";
-import Image from "next/image";
+import { useEffect, type ReactNode, type SVGProps } from "react";
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { ArrowUpRightIcon, GithubIcon, LinkedinIcon, YoutubeIcon } from "lucide-react";
 
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card";
 import type { GithubHoverData } from "@/lib/github-contributions";
-import { socialPreviewProfiles, type SocialPreviewId } from "@/lib/social-preview-data";
+import {
+  socialPreviewImageUrls,
+  socialPreviewProfiles,
+  type SocialPreviewId,
+} from "@/lib/social-preview-data";
+
+let hasWarmedSocialImages = false;
+
+function warmSocialPreviewImages() {
+  if (hasWarmedSocialImages || typeof window === "undefined") return;
+  hasWarmedSocialImages = true;
+  for (const src of socialPreviewImageUrls) {
+    const img = new window.Image();
+    img.decoding = "async";
+    img.src = src;
+  }
+}
+
+function SocialCardBanner({ banner }: { banner: StaticImageData }) {
+  return (
+    <div className="portfolio-social-banner" aria-hidden="true">
+      <Image
+        src={banner}
+        alt=""
+        fill
+        sizes="292px"
+        loading="eager"
+        decoding="async"
+        unoptimized
+        className="object-cover"
+      />
+    </div>
+  );
+}
 
 export function XLogo(props: SVGProps<SVGSVGElement>) {
   return (
@@ -32,6 +65,9 @@ function GithubPreviewCard({ githubPreview }: { githubPreview?: GithubHoverData 
               alt={profile.name}
               width={36}
               height={36}
+              loading="eager"
+              decoding="async"
+              unoptimized
               className="size-full object-cover"
             />
           </div>
@@ -99,15 +135,7 @@ function XPreviewCard() {
 
   return (
     <div className="portfolio-social-card-inner w-[292px]">
-      <div className="portfolio-social-banner" aria-hidden="true">
-        <Image
-          src={profile.banner}
-          alt=""
-          fill
-          sizes="292px"
-          className="object-cover"
-        />
-      </div>
+      <SocialCardBanner banner={profile.banner} />
 
       <div className="portfolio-social-profile-body">
         <div className="portfolio-social-profile-top">
@@ -117,6 +145,9 @@ function XPreviewCard() {
               alt={profile.name}
               width={56}
               height={56}
+              loading="eager"
+              decoding="async"
+              unoptimized
               className="size-full object-cover"
             />
           </div>
@@ -153,20 +184,7 @@ function LinkedInPreviewCard() {
 
   return (
     <div className="portfolio-social-card-inner w-[292px]">
-      <div
-        className={`portfolio-social-banner ${profile.banner ? "" : "portfolio-social-banner-linkedin"}`}
-        aria-hidden="true"
-      >
-        {profile.banner ? (
-          <Image
-            src={profile.banner}
-            alt=""
-            fill
-            sizes="292px"
-            className="object-cover"
-          />
-        ) : null}
-      </div>
+      <SocialCardBanner banner={profile.banner} />
 
       <div className="portfolio-social-profile-body">
         <div className="portfolio-social-profile-top">
@@ -176,6 +194,9 @@ function LinkedInPreviewCard() {
               alt={profile.name}
               width={56}
               height={56}
+              loading="eager"
+              decoding="async"
+              unoptimized
               className="size-full object-cover"
             />
           </div>
@@ -211,7 +232,7 @@ function YouTubePreviewCard() {
 
   return (
     <div className="portfolio-social-card-inner w-[292px]">
-      <div className="portfolio-social-banner portfolio-social-banner-youtube" aria-hidden="true" />
+      <SocialCardBanner banner={profile.banner} />
 
       <div className="portfolio-social-profile-body">
         <div className="portfolio-social-profile-top">
@@ -221,6 +242,9 @@ function YouTubePreviewCard() {
               alt={profile.name}
               width={56}
               height={56}
+              loading="eager"
+              decoding="async"
+              unoptimized
               className="size-full object-cover"
             />
           </div>
@@ -282,9 +306,25 @@ export function SocialPreviewLink({
   align = "center",
   children,
 }: SocialPreviewLinkProps) {
+  useEffect(() => {
+    if (hasWarmedSocialImages) return;
+    if (typeof window.requestIdleCallback === "function") {
+      const handle = window.requestIdleCallback(warmSocialPreviewImages, { timeout: 1500 });
+      return () => window.cancelIdleCallback(handle);
+    }
+    const timer = globalThis.setTimeout(warmSocialPreviewImages, 800);
+    return () => globalThis.clearTimeout(timer);
+  }, []);
+
   return (
     <HoverCard openDelay={120} closeDelay={140}>
-      <HoverCardTrigger asChild>{children}</HoverCardTrigger>
+      <HoverCardTrigger
+        asChild
+        onPointerEnter={warmSocialPreviewImages}
+        onFocus={warmSocialPreviewImages}
+      >
+        {children}
+      </HoverCardTrigger>
       <HoverCardContent
         side={side}
         align={align}

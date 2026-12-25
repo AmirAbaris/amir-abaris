@@ -1,5 +1,22 @@
+import type { StaticImageData } from "next/image";
+
 import { profile } from "@/lib/profile-data";
 import { education } from "@/lib/site-data";
+import sharedBannerImage from "@/public/images/social/banner.webp";
+import githubAvatarImage from "@/public/images/social/github-avatar.webp";
+import linkedinAvatarImage from "@/public/images/social/linkedin-avatar.webp";
+import xAvatarImage from "@/public/images/social/x-avatar.webp";
+import youtubeAvatarImage from "@/public/images/social/youtube-avatar.webp";
+
+export const sharedSocialBanner: StaticImageData = sharedBannerImage;
+
+export const socialPreviewImageUrls = [
+  sharedBannerImage.src,
+  linkedinAvatarImage.src,
+  xAvatarImage.src,
+  githubAvatarImage.src,
+  youtubeAvatarImage.src,
+] as const;
 
 export type SocialPreviewId = "linkedin" | "x" | "github" | "youtube";
 
@@ -11,8 +28,8 @@ export type LinkedInPreviewProfile = {
   headline: string;
   location: string;
   institution: string;
-  avatar: string;
-  banner?: string;
+  avatar: StaticImageData;
+  banner: StaticImageData;
 };
 
 export type XPreviewProfile = {
@@ -22,8 +39,8 @@ export type XPreviewProfile = {
   name: string;
   handle: string;
   bio: string;
-  avatar: string;
-  banner: string;
+  avatar: StaticImageData;
+  banner: StaticImageData;
 };
 
 export type GithubPreviewProfile = {
@@ -33,7 +50,7 @@ export type GithubPreviewProfile = {
   name: string;
   handle: string;
   bio: string;
-  avatar: string;
+  avatar: StaticImageData;
 };
 
 export type YouTubePreviewProfile = {
@@ -43,7 +60,8 @@ export type YouTubePreviewProfile = {
   name: string;
   handle: string;
   subscribers: string;
-  avatar: string;
+  avatar: StaticImageData;
+  banner: StaticImageData;
 };
 
 export type SocialPreviewProfile =
@@ -66,7 +84,8 @@ export const socialPreviewProfiles: {
     headline: `${profile.noun} · TypeScript, Next.js, Node.js`,
     location: profile.location,
     institution: education.institution,
-    avatar: "/images/real_aba.jpeg",
+    avatar: linkedinAvatarImage,
+    banner: sharedBannerImage,
   },
   x: {
     id: "x",
@@ -75,8 +94,8 @@ export const socialPreviewProfiles: {
     name: "Amir Abaris",
     handle: "@abaris_aa",
     bio: "building stuff",
-    avatar: "/images/social/x-avatar.jpg",
-    banner: "/images/social/x-banner.jpg",
+    avatar: xAvatarImage,
+    banner: sharedBannerImage,
   },
   github: {
     id: "github",
@@ -85,7 +104,7 @@ export const socialPreviewProfiles: {
     name: "Abaris",
     handle: "AmirAbaris",
     bio: "hi.",
-    avatar: "/images/social/github-avatar.jpg",
+    avatar: githubAvatarImage,
   },
   youtube: {
     id: "youtube",
@@ -94,6 +113,7 @@ export const socialPreviewProfiles: {
     name: "Amir Abaris",
     handle: "@abaris-aa",
     subscribers: "66 subscribers",
-    avatar: "/images/social/youtube-avatar.jpg",
+    avatar: youtubeAvatarImage,
+    banner: sharedBannerImage,
   },
 };

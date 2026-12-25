@@ -31,9 +31,9 @@ import { profile } from "@/lib/profile-data";
 import { cn } from "@/lib/utils";
 
 const starterPrompts = [
-  "Tell me about Diffly and your recent builds",
-  "How do you work with AI agents and RAG?",
-  "What full-stack or AI roles are you open to?",
+  "Tell me about Diffly, webhook-kit, and Endpoint Forge",
+  "What is your core stack for shipping web products?",
+  "What product engineering roles are you open to?",
 ];
 
 function messageText(parts: { type: string; text?: string }[]) {
@@ -80,7 +80,7 @@ export function ChatView() {
           <div className="portfolio-chat-intro mt-auto">
             <span className="portfolio-chat-eyebrow">Interactive portfolio</span>
             <p className="portfolio-chat-title">Ask {profile.name.split(" ")[0]}’s AI</p>
-            <p>Ask about my products, architecture choices, AI/RAG builds, or the roles I’m open to.</p>
+            <p>Ask about my products, stack choices, experience, or the roles I’m open to.</p>
           </div>
           <div className="flex flex-wrap gap-2">
             {starterPrompts.map((prompt) => (

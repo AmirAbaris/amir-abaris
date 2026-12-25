@@ -6,14 +6,13 @@
  */
 export const profile = {
   name: "Amir Mahdi Zarei Nejad",
-  noun: "Software Engineer",
-  stackLine: "TypeScript · Node.js · Next.js · PostgreSQL · Python · Go",
+  noun: "Product Engineer",
+  stackLine: "TypeScript · Next.js · Node.js · PostgreSQL · Prisma · Docker",
 
   /**
    * The "who am I" answer.
    */
-  summary:
-    "I build and ship products end to end—from web platforms and APIs to AI agents and open-source tools. I work natively with AI to move fast, backed by the systems thinking to keep what ships solid.",
+  summary: "I design and ship web products end to end.",
 
   location: "Karaj, Iran",
   phone: "+98 990 809 7789",
@@ -22,7 +21,7 @@ export const profile = {
   /** Stated once, quietly, in the closing CTA only. */
   availability: {
     open: true,
-    label: "Open to full-stack and applied-AI product roles in Karaj, Tehran, hybrid, or remote.",
+    label: "Open to product engineering roles in Karaj, Tehran, hybrid, or remote.",
   },
 
   links: {

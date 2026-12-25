@@ -25,8 +25,7 @@ export default function Image() {
   return renderPortfolioOgImage({
     name: seoConfig.name,
     role: seoConfig.jobTitle,
-    summary:
-      "Building and shipping products end to end — web platforms, APIs, AI agents, and open-source tools.",
+    summary: profile.summary,
     stackItems,
     location: profile.location,
     handle: seoConfig.twitterCreator,

@@ -3,7 +3,7 @@
 import type { ReactNode, SVGProps } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRightIcon, GithubIcon, LinkedinIcon } from "lucide-react";
+import { ArrowUpRightIcon, GithubIcon, LinkedinIcon, YoutubeIcon } from "lucide-react";
 
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card";
 import type { GithubHoverData } from "@/lib/github-contributions";
@@ -19,24 +19,42 @@ export function XLogo(props: SVGProps<SVGSVGElement>) {
 
 function GithubPreviewCard({ githubPreview }: { githubPreview?: GithubHoverData }) {
   const profile = socialPreviewProfiles.github;
-  const isLive = Boolean(githubPreview?.isLive);
   const recentDays = githubPreview?.recentDays ?? [];
-  const repos = (githubPreview?.repos ?? []).slice(0, 2);
   const total = githubPreview?.total ?? null;
 
   return (
     <div className="portfolio-social-card-inner w-[300px]">
       <div className="portfolio-social-gh-header">
-        <span className="font-pixel text-type-ui leading-[1.2] text-foreground">
-          GitHub activity
-        </span>
-        <span className="portfolio-social-badge">
-          <span
-            aria-hidden="true"
-            className={isLive ? "portfolio-social-dot portfolio-social-dot-live" : "portfolio-social-dot"}
-          />
-          <span>{isLive ? "LIVE" : "GITHUB"}</span>
-        </span>
+        <div className="flex min-w-0 items-center gap-2.5">
+          <div className="portfolio-social-gh-avatar">
+            <Image
+              src={profile.avatar}
+              alt={profile.name}
+              width={36}
+              height={36}
+              className="size-full object-cover"
+            />
+          </div>
+          <div className="min-w-0">
+            <p className="truncate font-pixel text-type-ui leading-[1.2] text-foreground">
+              {profile.name}
+            </p>
+            <p className="truncate font-mono text-[11px] leading-[1.35] text-muted-foreground">
+              @{profile.handle} · {profile.bio}
+            </p>
+          </div>
+        </div>
+
+        <Link
+          href={profile.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Open GitHub profile"
+          className="portfolio-social-corner-link shrink-0"
+        >
+          <GithubIcon aria-hidden="true" className="size-3.5" strokeWidth={1.8} />
+          <ArrowUpRightIcon aria-hidden="true" className="size-3 text-muted-foreground" />
+        </Link>
       </div>
 
       <div className="portfolio-social-gh-body">
@@ -54,32 +72,9 @@ function GithubPreviewCard({ githubPreview }: { githubPreview?: GithubHoverData 
           </div>
         ) : (
           <p className="font-mono text-[11px] leading-[1.45] text-muted-foreground">
-            Public commits and open-source work on github.com/{profile.handle}.
+            Public commits on github.com/{profile.handle}.
           </p>
         )}
-
-        {repos.length > 0 ? (
-          <ul className="portfolio-social-repo-list" aria-label="Recent repositories">
-            {repos.map((repo) => (
-              <li key={repo.fullName}>
-                <Link
-                  href={repo.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="portfolio-social-repo-link"
-                >
-                  <span className="portfolio-social-repo-name">
-                    <span aria-hidden="true" className="portfolio-social-dot" />
-                    <span className="truncate">{repo.name}</span>
-                  </span>
-                  {repo.language ? (
-                    <span className="portfolio-social-repo-lang">{repo.language}</span>
-                  ) : null}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        ) : null}
       </div>
 
       <Link
@@ -88,13 +83,10 @@ function GithubPreviewCard({ githubPreview }: { githubPreview?: GithubHoverData 
         rel="noopener noreferrer"
         className="portfolio-social-footer portfolio-social-footer-link"
       >
-        <span className="inline-flex min-w-0 items-center gap-1.5">
-          <GithubIcon aria-hidden="true" className="size-3.5 shrink-0 text-foreground" strokeWidth={1.8} />
-          <span className="truncate tabular-nums">
-            {total !== null
-              ? `${total.toLocaleString("en-US")} contributions in the last year`
-              : `github.com/${profile.handle}`}
-          </span>
+        <span className="truncate tabular-nums">
+          {total !== null
+            ? `${total.toLocaleString("en-US")} contributions / yr`
+            : `github.com/${profile.handle}`}
         </span>
         <ArrowUpRightIcon aria-hidden="true" className="size-3 shrink-0 text-muted-foreground" />
       </Link>
@@ -107,8 +99,14 @@ function XPreviewCard() {
 
   return (
     <div className="portfolio-social-card-inner w-[292px]">
-      <div className="portfolio-social-banner portfolio-social-banner-x" aria-hidden="true">
-        <span className="portfolio-social-banner-stamp">35.8°N 50.9°E</span>
+      <div className="portfolio-social-banner" aria-hidden="true">
+        <Image
+          src={profile.banner}
+          alt=""
+          fill
+          sizes="292px"
+          className="object-cover"
+        />
       </div>
 
       <div className="portfolio-social-profile-body">
@@ -146,11 +144,6 @@ function XPreviewCard() {
           {profile.bio}
         </p>
       </div>
-
-      <div className="portfolio-social-footer">
-        <span>{profile.location}</span>
-        <span className="truncate">{profile.stack}</span>
-      </div>
     </div>
   );
 }
@@ -160,8 +153,19 @@ function LinkedInPreviewCard() {
 
   return (
     <div className="portfolio-social-card-inner w-[292px]">
-      <div className="portfolio-social-banner portfolio-social-banner-linkedin" aria-hidden="true">
-        <span className="portfolio-social-banner-stamp">PRODUCT ENGINEER</span>
+      <div
+        className={`portfolio-social-banner ${profile.banner ? "" : "portfolio-social-banner-linkedin"}`}
+        aria-hidden="true"
+      >
+        {profile.banner ? (
+          <Image
+            src={profile.banner}
+            alt=""
+            fill
+            sizes="292px"
+            className="object-cover"
+          />
+        ) : null}
       </div>
 
       <div className="portfolio-social-profile-body">
@@ -198,10 +202,47 @@ function LinkedInPreviewCard() {
           </p>
         </div>
       </div>
+    </div>
+  );
+}
 
-      <div className="portfolio-social-footer portfolio-social-footer-status">
-        <span aria-hidden="true" className="portfolio-social-dot portfolio-social-dot-live" />
-        <span className="truncate">{profile.status}</span>
+function YouTubePreviewCard() {
+  const profile = socialPreviewProfiles.youtube;
+
+  return (
+    <div className="portfolio-social-card-inner w-[292px]">
+      <div className="portfolio-social-banner portfolio-social-banner-youtube" aria-hidden="true" />
+
+      <div className="portfolio-social-profile-body">
+        <div className="portfolio-social-profile-top">
+          <div className="portfolio-social-avatar">
+            <Image
+              src={profile.avatar}
+              alt={profile.name}
+              width={56}
+              height={56}
+              className="size-full object-cover"
+            />
+          </div>
+
+          <Link
+            href={profile.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Open ${profile.label} channel`}
+            className="portfolio-social-corner-link"
+          >
+            <YoutubeIcon aria-hidden="true" className="size-3.5" strokeWidth={1.8} />
+            <ArrowUpRightIcon aria-hidden="true" className="size-3 text-muted-foreground" />
+          </Link>
+        </div>
+
+        <div className="mt-2.5">
+          <p className="font-pixel text-type-ui leading-[1.25] text-foreground">{profile.name}</p>
+          <p className="mt-0.5 font-mono text-type-caption leading-[1.35] text-muted-foreground">
+            {profile.handle} · {profile.subscribers}
+          </p>
+        </div>
       </div>
     </div>
   );
@@ -221,6 +262,8 @@ function SocialPreviewBody({
       return <XPreviewCard />;
     case "linkedin":
       return <LinkedInPreviewCard />;
+    case "youtube":
+      return <YouTubePreviewCard />;
   }
 }
 
@@ -284,8 +327,8 @@ export function SocialInlineLinks({
           X
         </Link>
       </SocialPreviewLink>
-      , and{" "}
-      <SocialPreviewLink id="github" githubPreview={githubPreview} side="top" align="start">
+      ,{" "}
+      <SocialPreviewLink id="github" githubPreview={githubPreview} side="top" align="center">
         <Link
           href={socialPreviewProfiles.github.href}
           target="_blank"
@@ -293,6 +336,17 @@ export function SocialInlineLinks({
           className="portfolio-inline-emphasis portfolio-social-inline-link"
         >
           GitHub
+        </Link>
+      </SocialPreviewLink>
+      , and{" "}
+      <SocialPreviewLink id="youtube" side="top" align="end">
+        <Link
+          href={socialPreviewProfiles.youtube.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="portfolio-inline-emphasis portfolio-social-inline-link"
+        >
+          YouTube
         </Link>
       </SocialPreviewLink>
       .

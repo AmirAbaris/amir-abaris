@@ -45,9 +45,9 @@ export const experiences: Experience[] = [
     location: "Karaj, Iran",
     duration: "Apr 2026 – Present",
     achievements: [
-      "Built and shipped **Diffly**, a live **Next.js and FastAPI** code-review arena with **stateless Gemini BYOK generation** (X-Gemini-Key) so engineers create private custom PR challenges without server-side key storage, paired with a **deterministic precision/recall scoring engine** across **25+ challenges** and **PostgreSQL on Neon**.",
-      "Published **webhook-kit** on **npm**, a zero-dependency **TypeScript** webhook verification toolkit on crypto.subtle for Node.js, Bun, Deno, and Cloudflare Workers with req.clone() stream handling and replay protection.",
-      "Co-built **EndpointForge** in a **3-person team** with a **Next.js** UI, **NestJS** backend, **PostgreSQL with Drizzle ORM**, tenant-based workspace routing, and **Docker** deployment.",
+      "Built and shipped **Diffly**, a live code-review arena with **25+ challenges**, BYOK custom PR generation, and automated scoring (**Next.js**, **FastAPI**, **PostgreSQL**).",
+      "Published **webhook-kit** on **npm**, a zero-dependency **TypeScript** webhook verification library for Node.js, Bun, Deno, and edge runtimes.",
+      "Co-built **EndpointForge** in a **3-person team**, owning tenant workspaces and UI flows across **Next.js**, **NestJS**, **PostgreSQL**, and **Docker**.",
     ],
   },
   {
@@ -56,9 +56,9 @@ export const experiences: Experience[] = [
     location: "Remote",
     duration: "Aug 2025 – Jan 2026",
     achievements: [
-      "Shipped **Melkbot** (**100+ B2B installs** on Cafe Bazaar in **Expo & React Native**) and the B2C web platform in **Next.js 15 & React**, unifying UI across web and mobile via a shared component library.",
-      "Engineered **viewport-based spatial fetching** so map views load properties for the currently visible area alongside a feature-sliced state layer with **TanStack Query and Zustand**.",
-      "Implemented **end-to-end notification pipelines** with payload normalization, cross-screen read-state sync, active-chat suppression, and deep routing.",
+      "Shipped **Melkbot** (**100+ B2B installs** on Cafe Bazaar in **Expo & React Native**) and the B2C **Next.js** web app on a shared UI library.",
+      "Built **viewport-based map fetching** so property search stays responsive as users pan and zoom (**TanStack Query**, **Zustand**).",
+      "Owned **end-to-end notifications** with cross-screen read sync, active-chat suppression, and deep linking.",
     ],
   },
   {
@@ -67,8 +67,8 @@ export const experiences: Experience[] = [
     location: "Tehran, Iran",
     duration: "Feb 2025 – Apr 2025",
     achievements: [
-      "Delivered **2 production client applications** in **React, Next.js, and TypeScript**, including an installable **Progressive Web App (PWA)** and reusable UI component modules.",
-      "Integrated REST APIs with **Redux Toolkit and RTK Query** for client caching, and configured **Sentry** for production error monitoring.",
+      "Shipped **2 production client apps** in **React**, **Next.js**, and **TypeScript**, including an installable **PWA** and reusable UI modules.",
+      "Wired **Redux Toolkit / RTK Query** caching and **Sentry** monitoring to keep client releases fast and reliable.",
     ],
   },
   {
@@ -77,8 +77,8 @@ export const experiences: Experience[] = [
     location: "Remote",
     duration: "Jan 2024 – Nov 2024",
     achievements: [
-      "Modernized Angular applications with **Angular Signals**, accessible UI components, and reactive **RxJS** data streams.",
-      "Built reactive forms, interactive **Leaflet** maps, responsive layouts, and automated unit and E2E tests.",
+      "Modernized Angular apps with **Angular Signals**, accessible UI components, and reactive **RxJS** data flows.",
+      "Delivered interactive **Leaflet** maps, complex forms, and automated unit and E2E test coverage.",
     ],
   },
 ];

@@ -26,7 +26,7 @@ const profileChunk: KnowledgeChunk = {
 
 const linksChunk: KnowledgeChunk = {
   id: "links",
-  text: `Contact and links: email ${profile.email}, phone ${profile.phone}, GitHub ${profile.links.github}, LinkedIn ${profile.links.linkedin}, X ${profile.links.x}, resume ${profile.links.resume}.`,
+  text: `Contact and links: email ${profile.email}, phone ${profile.phone}, GitHub ${profile.links.github}, LinkedIn ${profile.links.linkedin}, X ${profile.links.x}, YouTube ${profile.links.youtube}, resume ${profile.links.resume}.`,
 };
 
 const experienceChunks: KnowledgeChunk[] = experiences.map((exp, i) => ({

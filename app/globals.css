@@ -271,6 +271,7 @@
   .portfolio-quiet-link:focus-visible,
   .portfolio-project-summary:focus-visible,
   .portfolio-project-source:focus-visible,
+  .portfolio-other-project-trigger:focus-visible,
   .portfolio-footer-link:focus-visible,
   .portfolio-law-source-link:focus-visible {
     outline: 2px solid var(--ring);
@@ -962,6 +963,76 @@
 
   .portfolio-project-source:hover {
     color: var(--muted-foreground);
+  }
+
+  .portfolio-other-projects {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--border);
+  }
+
+  .portfolio-other-projects-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 12px;
+  }
+
+  .portfolio-other-projects-label {
+    font-family: var(--font-geist-mono), monospace;
+    font-size: var(--type-caption);
+    color: var(--muted-foreground);
+    opacity: 0.8;
+  }
+
+  .portfolio-other-projects-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 8px;
+  }
+
+  .portfolio-other-projects-sep {
+    color: var(--border);
+    user-select: none;
+  }
+
+  .portfolio-other-project-trigger {
+    padding: 2px 0;
+    border: 0;
+    border-bottom: 1px dashed transparent;
+    border-radius: 0px;
+    background: transparent;
+    color: var(--muted-foreground);
+    font-size: var(--type-ui);
+    line-height: 1.45;
+    cursor: pointer;
+    transition: color 80ms steps(2), border-color 80ms steps(2);
+  }
+
+  .portfolio-other-project-trigger:hover,
+  .portfolio-other-project-trigger.is-active {
+    color: var(--foreground);
+    border-bottom-color: var(--muted-foreground);
+  }
+
+  .portfolio-other-project-drawer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    background: var(--card);
+  }
+
+  .portfolio-other-project-links {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-shrink: 0;
   }
 
   .portfolio-footer-link:hover {

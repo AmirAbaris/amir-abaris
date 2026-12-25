@@ -1,34 +1,14 @@
 import Image from "next/image";
-import {
-  BracesIcon,
-  CircleHelpIcon,
-  DatabaseIcon,
-  FlaskConicalIcon,
-  LayersIcon,
-  RadioIcon,
-  SearchCodeIcon,
-  ShieldCheckIcon,
-  ZapIcon,
-} from "lucide-react";
+import { CircleHelpIcon, PenToolIcon } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
 import { skillGroups, skillIcons } from "@/lib/skills-data";
 
-const coloredSkillIcons = new Set(["reactnative", "zustand", "nativewind", "docker", "tanstackquery"]);
+const coloredSkillIcons = new Set(["docker"]);
 
 export function SkillsSection() {
   const fallbackIcons: Record<string, LucideIcon> = {
-    "Design Systems": LayersIcon,
-    FastAPI: ZapIcon,
-    SQLModel: DatabaseIcon,
-    Pydantic: ShieldCheckIcon,
-    "RAG & Vector Search": SearchCodeIcon,
-    pytest: FlaskConicalIcon,
-    RxJS: RadioIcon,
-    "Redux Toolkit": BracesIcon,
-    "RTK Query": RadioIcon,
-    "REST APIs": BracesIcon,
-    WebSockets: RadioIcon,
+    Paper: PenToolIcon,
   };
 
   return (

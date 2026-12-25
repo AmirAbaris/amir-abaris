@@ -63,7 +63,6 @@ export function AnimatedProject({
           {stars !== null && stars > 0 ? (
             <span className="portfolio-project-stars" aria-label={`${stars} GitHub stars`}><StarIcon aria-hidden="true" className="size-3.5" />{stars}</span>
           ) : null}
-          <span className="font-mono text-type-caption leading-[1.4] tabular-nums text-muted-foreground">{project.year}</span>
           <ChevronDownIcon aria-hidden="true" className="portfolio-project-chevron size-4" strokeWidth={1.7} />
         </button>
       </h3>

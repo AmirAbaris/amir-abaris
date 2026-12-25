@@ -8,6 +8,7 @@ export const primarySkills = [
   "TypeScript",
   "Next.js",
   "React",
+  "Expo",
   "Node.js",
   "PostgreSQL",
   "Prisma",
@@ -20,7 +21,7 @@ export const primarySkills = [
 export const skillGroups: SkillGroup[] = [
   {
     label: "Frontend",
-    skills: ["TypeScript", "React", "Next.js", "Tailwind CSS", "shadcn/ui"],
+    skills: ["TypeScript", "React", "Next.js", "Expo", "Tailwind CSS", "shadcn/ui"],
   },
   {
     label: "Backend & Data",
@@ -36,6 +37,7 @@ export const skillIcons: Record<string, string> = {
   TypeScript: "typescript",
   React: "react",
   "Next.js": "nextdotjs",
+  Expo: "expo",
   "Tailwind CSS": "tailwindcss",
   "shadcn/ui": "shadcnui",
   "Node.js": "nodedotjs",

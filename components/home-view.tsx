@@ -3,7 +3,6 @@ import { ArrowRightIcon, ArrowUpRightIcon } from "lucide-react";
 
 import { BrandMark } from "@/components/brand-mark";
 import { CopyEmailButton } from "@/components/copy-email-button";
-import { ContributionGrid } from "@/components/contribution-grid";
 import { EducationSection } from "@/components/education-section";
 import { ExperienceSection } from "@/components/experience-section";
 import { DesignNotesSection } from "@/components/design-notes-section";
@@ -14,16 +13,12 @@ import { SocialInlineLinks } from "@/components/social-preview-card";
 import {
   buildGithubHoverData,
   getGithubContributions,
-  getGithubRecentRepos,
 } from "@/lib/github-contributions";
 import { profile } from "@/lib/profile-data";
 
 export async function HomeView() {
-  const [activity, recentRepos] = await Promise.all([
-    getGithubContributions(),
-    getGithubRecentRepos(2),
-  ]);
-  const githubPreview = buildGithubHoverData(activity, recentRepos);
+  const activity = await getGithubContributions();
+  const githubPreview = buildGithubHoverData(activity);
 
   return (
     <main id="main" className="portfolio-shell">
@@ -52,7 +47,6 @@ export async function HomeView() {
       </div>
 
       <div className="mt-12 flex flex-col gap-11 sm:mt-13 sm:gap-12">
-        <ContributionGrid activity={activity} />
         <ExperienceSection />
         <SkillsSection />
         <ProjectsSection />

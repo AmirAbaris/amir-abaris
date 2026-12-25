@@ -1,5 +1,3 @@
-import { projects } from "@/lib/site-data";
-
 export type ContributionDay = {
   date: string;
   level: number;
@@ -13,70 +11,14 @@ export type ContributionActivity = {
   days: ContributionDay[];
 };
 
-export type GithubRecentRepo = {
-  name: string;
-  fullName: string;
-  url: string;
-  language: string | null;
-};
-
 export type GithubHoverData = {
   total: number | null;
   recentDays: ContributionDay[];
-  repos: GithubRecentRepo[];
   isLive: boolean;
 };
 
 const MINI_HEATMAP_WEEKS = 20;
 const MINI_HEATMAP_MAX_DAYS = MINI_HEATMAP_WEEKS * 7;
-
-type GithubRepoApiItem = {
-  name?: unknown;
-  full_name?: unknown;
-  html_url?: unknown;
-  language?: unknown;
-  fork?: unknown;
-};
-
-function getFallbackRepos(limit: number): GithubRecentRepo[] {
-  return projects.slice(0, limit).map((project) => {
-    const match = project.repoUrl.match(/github\.com\/([^/]+\/([^/]+))/);
-    const fullName = match
-      ? match[1]
-      : `AmirAbaris/${project.title.toLowerCase().replace(/\s+/g, "-")}`;
-    const name = match ? match[2] : project.title;
-    const language = project.stack.includes("TypeScript")
-      ? "TypeScript"
-      : (project.stack[0] ?? null);
-
-    return {
-      name,
-      fullName,
-      url: project.repoUrl,
-      language,
-    };
-  });
-}
-
-function parseGithubRepo(item: unknown): (GithubRecentRepo & { fork: boolean }) | null {
-  if (!item || typeof item !== "object") return null;
-  const record = item as GithubRepoApiItem;
-  if (
-    typeof record.name !== "string" ||
-    typeof record.full_name !== "string" ||
-    typeof record.html_url !== "string"
-  ) {
-    return null;
-  }
-
-  return {
-    name: record.name,
-    fullName: record.full_name,
-    url: record.html_url,
-    language: typeof record.language === "string" ? record.language : null,
-    fork: Boolean(record.fork),
-  };
-}
 
 function sliceRecentWeeks(days: ContributionDay[]): ContributionDay[] {
   if (days.length === 0) return [];
@@ -88,54 +30,12 @@ function sliceRecentWeeks(days: ContributionDay[]): ContributionDay[] {
   return aligned.slice(0, MINI_HEATMAP_MAX_DAYS);
 }
 
-export async function getGithubRecentRepos(limit = 2): Promise<GithubRecentRepo[]> {
-  try {
-    const response = await fetch(
-      "https://api.github.com/users/AmirAbaris/repos?sort=pushed&per_page=6&type=owner",
-      {
-        headers: {
-          "User-Agent": "AmirAbaris-Portfolio",
-          Accept: "application/vnd.github+json",
-        },
-        next: { revalidate: 86_400 },
-        signal: AbortSignal.timeout(5_000),
-      },
-    );
-
-    if (!response.ok) return getFallbackRepos(limit);
-
-    const payload: unknown = await response.json();
-    if (!Array.isArray(payload)) return getFallbackRepos(limit);
-
-    const parsed = payload
-      .map(parseGithubRepo)
-      .filter((repo): repo is GithubRecentRepo & { fork: boolean } => repo !== null);
-
-    if (parsed.length === 0) return getFallbackRepos(limit);
-
-    const nonForks = parsed.filter((repo) => !repo.fork);
-    const forks = parsed.filter((repo) => repo.fork);
-    const ordered = [...nonForks, ...forks].slice(0, limit);
-
-    return ordered.map(({ name, fullName, url, language }) => ({
-      name,
-      fullName,
-      url,
-      language,
-    }));
-  } catch {
-    return getFallbackRepos(limit);
-  }
-}
-
 export function buildGithubHoverData(
   activity: ContributionActivity | null,
-  repos: GithubRecentRepo[],
 ): GithubHoverData {
   return {
     total: activity ? activity.total : null,
     recentDays: activity ? sliceRecentWeeks(activity.days) : [],
-    repos,
     isLive: Boolean(activity),
   };
 }

@@ -41,5 +41,6 @@ export const skillIcons: Record<string, string> = {
   "Node.js": "nodedotjs",
   PostgreSQL: "postgresql",
   Prisma: "prisma",
+  Paper: "paper",
   Docker: "docker",
 };

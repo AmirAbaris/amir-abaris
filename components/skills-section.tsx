@@ -1,16 +1,11 @@
 import Image from "next/image";
-import { CircleHelpIcon, PenToolIcon } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
+import { CircleHelpIcon } from "lucide-react";
 
 import { skillGroups, skillIcons } from "@/lib/skills-data";
 
 const coloredSkillIcons = new Set(["docker"]);
 
 export function SkillsSection() {
-  const fallbackIcons: Record<string, LucideIcon> = {
-    Paper: PenToolIcon,
-  };
-
   return (
     <section id="skills" aria-labelledby="skills-heading" className="portfolio-section">
       <div className="portfolio-section-heading">
@@ -32,10 +27,9 @@ export function SkillsSection() {
                       height={16}
                       className={`portfolio-skill-icon ${coloredSkillIcons.has(skillIcons[skill]) ? "" : "dark:invert"}`}
                     />
-                  ) : (() => {
-                    const Icon = fallbackIcons[skill] ?? CircleHelpIcon;
-                    return <Icon aria-hidden="true" className="portfolio-skill-icon-fallback" />;
-                  })()}
+                  ) : (
+                    <CircleHelpIcon aria-hidden="true" className="portfolio-skill-icon-fallback" />
+                  )}
                   {skill}
                 </span>
               ))}

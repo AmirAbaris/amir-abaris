@@ -2,11 +2,15 @@ import Link from "next/link";
 import { ArrowUpRightIcon } from "lucide-react";
 
 import { ContributionGridInteractive } from "@/components/contribution-grid-interactive";
-import { getGithubContributions } from "@/lib/github-contributions";
+import { getGithubContributions, type ContributionActivity } from "@/lib/github-contributions";
 import { profile } from "@/lib/profile-data";
 
-export async function ContributionGrid() {
-  const activity = await getGithubContributions();
+export async function ContributionGrid({
+  activity: initialActivity,
+}: {
+  activity?: ContributionActivity | null;
+} = {}) {
+  const activity = initialActivity === undefined ? await getGithubContributions() : initialActivity;
 
   return (
     <section aria-labelledby="activity-heading" className="portfolio-section">

@@ -18,7 +18,7 @@ const geistMono = Geist_Mono({
 const geistPixel = localFont({
   src: "./fonts/geist-pixel.woff2",
   variable: "--font-pixel",
-  weight: "400 700",
+  weight: "400",
   display: "swap",
 });
 

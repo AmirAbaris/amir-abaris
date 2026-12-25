@@ -12,7 +12,7 @@ export const profile = {
   /**
    * The "who am I" answer.
    */
-  summary: "I design and ship web products end to end.",
+  summary: "I own products end to end, from interface design to backend and deployment.",
 
   location: "Karaj, Iran",
   phone: "+98 990 809 7789",

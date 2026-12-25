@@ -27,9 +27,7 @@ export function HomeView() {
       </header>
 
       <div className="mt-8 flex max-w-[65ch] flex-col gap-3 text-pretty text-type-body leading-[1.6] text-foreground sm:mt-9">
-        <p>
-          Hey, I’m Amir. {profile.summary}
-        </p>
+        <p>{profile.summary}</p>
       </div>
 
       <div className="mt-6 flex flex-wrap items-center gap-3">

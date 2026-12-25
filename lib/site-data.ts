@@ -12,6 +12,7 @@ export type Project = {
   tagline: string;
   year: string;
   role: string;
+  tier: "featured" | "other";
   stack: string[];
   highlights: string[];
   /** Source is the only outbound link; live hosting is being wound down. */
@@ -88,6 +89,7 @@ export const projects: Project[] = [
     tagline: "Code-review arena with stateless Gemini BYOK challenge generation and deterministic PR scoring",
     year: "2026",
     role: "Independent build · Full-stack & AI",
+    tier: "featured",
     stack: ["Next.js", "TypeScript", "Python", "FastAPI", "SQLModel", "Pydantic", "PostgreSQL", "Gemini"],
     highlights: [
       "Engineered **stateless Gemini BYOK custom challenge generation** (X-Gemini-Key) so engineers create and audit private AI-PR scenarios on demand without server-side API key storage.",
@@ -102,6 +104,7 @@ export const projects: Project[] = [
     tagline: "Zero-dependency, edge-compatible webhook verification toolkit on crypto.subtle",
     year: "2026",
     role: "Open-source build · Published on npm",
+    tier: "featured",
     stack: ["TypeScript", "Web Crypto API", "Next.js", "Hono", "Redis", "Cloudflare KV"],
     highlights: [
       "Published on **npm** as a zero-dependency, edge-compatible webhook verification toolkit on **crypto.subtle** for Node.js, Bun, Deno, and Cloudflare Workers.",
@@ -116,6 +119,7 @@ export const projects: Project[] = [
     tagline: "Mock API workbench for building and testing frontend flows",
     year: "2026",
     role: "**3-person collaboration** · End-to-end build",
+    tier: "featured",
     stack: ["Next.js", "TypeScript", "NestJS", "PostgreSQL", "Drizzle ORM", "Docker"],
     highlights: [
       "Co-built an open-source mock API workbench in a **3-person team** with tenant-based workspace routing, reusable UI components, and a bilingual landing page for frontend development and testing.",
@@ -124,5 +128,71 @@ export const projects: Project[] = [
     repoUrl: "https://github.com/Bytepute/endpointForge",
     showGitHubStars: true,
     previewImage: "/images/endpoint-forge.jpg",
+  },
+  {
+    title: "Weeto",
+    tagline: "Interview scheduling platform with conflict-aware booking",
+    year: "2026",
+    role: "Independent build · Backend & web",
+    tier: "other",
+    stack: [
+      "Go",
+      "PostgreSQL",
+      "sqlc",
+      "pgx",
+      "goose",
+      "Next.js",
+      "TypeScript",
+      "Docker",
+      "Nginx",
+    ],
+    highlights: [
+      "Built a scheduling conflict engine that prevents overlapping bookings through **timezone-aware availability windows** and configurable buffer times.",
+      "Implemented the backend in **Go** with **pgx, sqlc-generated** data access, **goose** SQL migrations, and **PostgreSQL**; deployed with **Docker, Nginx, and HTTPS**.",
+      "Built an **asynchronous email worker** for confirmations, reminders, and cancellations, with retry handling for failed sends.",
+    ],
+    repoUrl: "https://github.com/AmirAbaris/weeto-backend",
+    previewImage: "/images/weeto.jpg",
+  },
+  {
+    title: "Shenora",
+    tagline: "No-code portfolio builder with server-only DAL and cache-tag publishing",
+    year: "2026",
+    role: "Independent build · Full-stack product",
+    tier: "other",
+    stack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "shadcn/ui"],
+    highlights: [
+      "Engineered a no-code portfolio builder with **JWT and Google OAuth**, an onboarding editing workflow, and public portfolio pages.",
+      "Architected a **server-only data access layer** with **Server Actions, DTOs, and Prisma**, using cache-tag revalidation so edits publish live in **under 5 minutes**.",
+    ],
+    repoUrl: "https://github.com/AmirAbaris/shenora",
+    previewImage: "/images/shenora.jpg",
+  },
+  {
+    title: "jobinja-agent",
+    tagline: "Autonomous job-hunting AI agent with human-in-the-loop approvals",
+    year: "2026",
+    role: "Independent build · Agent workflow",
+    tier: "other",
+    stack: ["TypeScript", "Vercel Eve", "OpenRouter", "AI Agents"],
+    highlights: [
+      "Built an autonomous job-hunting AI agent on **Vercel Eve** that searches live Jobinja listings and executes authenticated tool calls.",
+      "Engineered **human-in-the-loop approval checkpoints** before submitting applications, automated batch execution, and LLM fallback via **OpenRouter**.",
+    ],
+    repoUrl: "https://github.com/AmirAbaris/jobinja-agent",
+  },
+  {
+    title: "Parked",
+    tagline: "Offline-first native iOS app on SibApp for saving rich parking memories",
+    year: "2026",
+    role: "Independent build · iOS app",
+    tier: "other",
+    stack: ["Swift", "SwiftUI", "SwiftData", "CoreLocation", "MapKit"],
+    highlights: [
+      "Shipped an **offline-first native iOS app** on **SibApp** for saving photo-rich parking details with **one-tap Apple Maps routing**.",
+      "Engineered with **SwiftUI, SwiftData, CoreLocation, and MapKit** using spec-driven agentic workflows.",
+    ],
+    repoUrl: "https://github.com/AmirAbaris/Parked",
+    liveUrl: "https://sibapp.com/applications/parked",
   },
 ];

@@ -1,4 +1,5 @@
 import { AnimatedProject } from "@/components/animated-project";
+import { OtherProjectsStrip } from "@/components/other-projects-strip";
 import { projects } from "@/lib/site-data";
 
 async function getEndpointStars() {
@@ -18,13 +19,16 @@ async function getEndpointStars() {
 
 export async function ProjectsSection() {
   const endpointStars = await getEndpointStars();
+  const featuredProjects = projects.filter((project) => project.tier === "featured");
+  const otherProjects = projects.filter((project) => project.tier === "other");
+
   return (
     <section id="projects" aria-labelledby="projects-heading" className="portfolio-section">
       <div className="portfolio-section-heading">
-        <h2 id="projects-heading">Projects</h2>
+        <h2 id="projects-heading">Featured work</h2>
       </div>
       <div className="flex flex-col gap-1">
-        {projects.map((project, index) => (
+        {featuredProjects.map((project, index) => (
           <AnimatedProject
             key={project.title}
             project={project}
@@ -33,6 +37,7 @@ export async function ProjectsSection() {
           />
         ))}
       </div>
+      <OtherProjectsStrip projects={otherProjects} />
     </section>
   );
 }

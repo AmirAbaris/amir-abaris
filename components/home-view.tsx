@@ -10,9 +10,21 @@ import { DesignNotesSection } from "@/components/design-notes-section";
 import { ProjectsSection } from "@/components/projects-section";
 import { SkillsSection } from "@/components/skills-section";
 import { SocialLinks } from "@/components/social-links";
+import { SocialInlineLinks } from "@/components/social-preview-card";
+import {
+  buildGithubHoverData,
+  getGithubContributions,
+  getGithubRecentRepos,
+} from "@/lib/github-contributions";
 import { profile } from "@/lib/profile-data";
 
-export function HomeView() {
+export async function HomeView() {
+  const [activity, recentRepos] = await Promise.all([
+    getGithubContributions(),
+    getGithubRecentRepos(2),
+  ]);
+  const githubPreview = buildGithubHoverData(activity, recentRepos);
+
   return (
     <main id="main" className="portfolio-shell">
       <header id="top" className="portfolio-header">
@@ -23,11 +35,12 @@ export function HomeView() {
           <p className="mt-1 font-mono text-type-ui leading-[1.45] text-muted-foreground">{profile.noun}</p>
         </div>
 
-        <SocialLinks />
+        <SocialLinks githubPreview={githubPreview} />
       </header>
 
       <div className="mt-8 flex max-w-[65ch] flex-col gap-3 text-pretty text-type-body leading-[1.6] text-foreground sm:mt-9">
         <p>{profile.summary}</p>
+        <SocialInlineLinks githubPreview={githubPreview} />
       </div>
 
       <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -39,7 +52,7 @@ export function HomeView() {
       </div>
 
       <div className="mt-12 flex flex-col gap-11 sm:mt-13 sm:gap-12">
-        <ContributionGrid />
+        <ContributionGrid activity={activity} />
         <ExperienceSection />
         <SkillsSection />
         <ProjectsSection />

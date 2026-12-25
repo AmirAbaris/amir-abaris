@@ -35,7 +35,7 @@ export function DesignNoteDetail({ note, children }: DesignNoteDetailProps) {
         <div className="portfolio-note-article-meta">
           <span className="portfolio-note-tag">{getCategoryLabel(note.category)}</span>
           <span className="portfolio-note-dot" aria-hidden="true" />
-          <time dateTime={note.date} className="font-mono text-[11px] tabular-nums text-muted-foreground">
+          <time dateTime={note.date} className="font-mono text-type-caption leading-[1.4] tabular-nums text-muted-foreground">
             {formattedDate}
           </time>
         </div>

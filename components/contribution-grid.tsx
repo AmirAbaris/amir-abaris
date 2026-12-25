@@ -20,7 +20,7 @@ export async function ContributionGrid() {
       {activity ? (
         <ContributionGridInteractive activity={activity} />
       ) : (
-        <p className="text-pretty text-sm leading-6 text-muted-foreground">
+        <p className="text-pretty text-type-ui leading-[1.5] text-muted-foreground">
           My contribution history is available on <Link href={profile.links.github} target="_blank" rel="noopener noreferrer" className="portfolio-inline-emphasis">GitHub</Link>.
         </p>
       )}

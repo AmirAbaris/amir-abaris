@@ -24,7 +24,7 @@ export default function DesignNotesIndexPage() {
       </header>
 
       <div className="mt-8">
-        <h1 className="font-pixel text-[18px] font-medium tracking-[0.02em] text-foreground">Design notes</h1>
+        <h1 className="font-pixel text-balance text-type-title leading-[1.2] text-foreground">Design notes</h1>
         <p className="portfolio-note-section-lead mt-3">
           Distilled UI craft—readable on its own, with links when you want the primary sources.
         </p>

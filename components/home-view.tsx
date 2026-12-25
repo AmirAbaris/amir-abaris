@@ -17,18 +17,18 @@ export function HomeView() {
     <main id="main" className="portfolio-shell">
       <header id="top" className="portfolio-header">
         <div>
-          <h1 className="font-pixel text-balance text-[18px] font-medium tracking-[0.02em] text-foreground">
+          <h1 className="font-pixel text-balance text-type-title leading-[1.2] text-foreground">
             {profile.name}
           </h1>
-          <p className="mt-1 font-mono text-[13px] text-muted-foreground">{profile.noun}</p>
+          <p className="mt-1 font-mono text-type-ui leading-[1.45] text-muted-foreground">{profile.noun}</p>
         </div>
 
         <SocialLinks />
       </header>
 
-      <div className="mt-8 flex flex-col gap-3 text-pretty text-[16px] leading-[1.48] tracking-[-0.012em] text-foreground sm:mt-9">
+      <div className="mt-8 flex max-w-[65ch] flex-col gap-3 text-pretty text-type-body leading-[1.6] text-foreground sm:mt-9">
         <p>
-          Hey, I&apos;m Amir. {profile.summary}
+          Hey, I’m Amir. {profile.summary}
         </p>
       </div>
 
@@ -51,8 +51,8 @@ export function HomeView() {
 
       <footer id="contact" className="portfolio-footer">
         <div>
-          <h2 className="font-pixel text-[15px] font-medium text-foreground">Let&apos;s talk</h2>
-          <p className="mt-1 text-pretty text-sm text-muted-foreground">
+          <h2 className="font-pixel text-type-heading leading-[1.3] text-foreground">Let’s talk</h2>
+          <p className="mt-1 text-pretty text-type-ui leading-[1.5] text-muted-foreground">
             {profile.availability.open
               ? profile.availability.label
               : "Have a role, project, or interesting problem in mind?"}

@@ -57,13 +57,13 @@ export function AnimatedProject({
         >
           <span className="portfolio-project-icon"><Icon aria-hidden="true" className="size-[17px]" strokeWidth={1.7} /></span>
           <span className="min-w-0 flex-1">
-            <span className="portfolio-project-title font-pixel block text-[13px] font-medium text-foreground">{project.title}</span>
-            <span className="block text-[13px] leading-5 text-muted-foreground">{project.tagline}</span>
+            <span className="portfolio-project-title block font-sans text-type-body font-medium leading-[1.35] text-foreground">{project.title}</span>
+            <span className="mt-0.5 block text-type-ui leading-[1.5] text-muted-foreground">{project.tagline}</span>
           </span>
           {stars !== null && stars > 0 ? (
             <span className="portfolio-project-stars" aria-label={`${stars} GitHub stars`}><StarIcon aria-hidden="true" className="size-3.5" />{stars}</span>
           ) : null}
-          <span className="font-mono text-[11px] tabular-nums text-muted-foreground">{project.year}</span>
+          <span className="font-mono text-type-caption leading-[1.4] tabular-nums text-muted-foreground">{project.year}</span>
           <ChevronDownIcon aria-hidden="true" className="portfolio-project-chevron size-4" strokeWidth={1.7} />
         </button>
       </h3>
@@ -72,7 +72,7 @@ export function AnimatedProject({
           <div className="portfolio-project-details">
             <p className="portfolio-project-role"><MetricText>{project.role}</MetricText></p>
             <p className="portfolio-project-stack" aria-label="Technology stack">{project.stack.join(" · ")}</p>
-            <ul className="mt-2 flex flex-col gap-1.5 pl-4 text-[13px] leading-[1.55] text-muted-foreground marker:text-foreground list-disc">
+            <ul className="mt-2 flex max-w-[65ch] flex-col gap-1.5 pl-4 text-type-ui leading-[1.55] text-muted-foreground marker:text-foreground list-disc">
               {project.highlights.map((highlight) => <li key={highlight}><MetricText>{highlight}</MetricText></li>)}
             </ul>
             <div className="portfolio-project-actions">

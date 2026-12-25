@@ -41,7 +41,7 @@ export function ThemeToggle() {
           )}
         </button>
       </TooltipTrigger>
-      <TooltipContent side="bottom" sideOffset={8} className="px-2 py-1 text-[11px]">
+      <TooltipContent side="bottom" sideOffset={8} className="px-2 py-1 text-type-caption">
         {theme === "dark" ? "Light mode" : "Dark mode"}
       </TooltipContent>
     </Tooltip>

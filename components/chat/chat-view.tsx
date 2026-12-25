@@ -29,6 +29,7 @@ import {
 } from "@/components/ui/message-scroller";
 import { profile } from "@/lib/profile-data";
 import { cn } from "@/lib/utils";
+import avatarImage from "@/public/images/social/linkedin-avatar.webp";
 
 const starterPrompts = [
   "Tell me about Diffly, webhook-kit, and Endpoint Forge",
@@ -47,7 +48,7 @@ function CloneAvatar() {
   return (
     <Avatar size="sm">
       <AvatarImage
-        src="/images/real_aba.jpeg"
+        src={avatarImage.src}
         alt={profile.name}
         className="object-cover"
       />

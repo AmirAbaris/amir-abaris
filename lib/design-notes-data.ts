@@ -289,7 +289,7 @@ export const designNotes: DesignNote[] = [
     ],
     images: [
       {
-        src: "/notes/type-only-changelog-figma.png",
+        src: "/notes/type-only-changelog-figma.webp",
         alt: "Type-only changelog: date tag, headline, lead paragraph, three bold-led bullets, metadata, and text CTA in black and gray",
         caption: "Airy variant — single sans, grayscale only.",
         width: 900,

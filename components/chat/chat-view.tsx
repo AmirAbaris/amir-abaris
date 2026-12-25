@@ -78,9 +78,9 @@ export function ChatView() {
       {isEmpty ? (
         <div className="portfolio-chat-welcome flex min-h-0 flex-1 flex-col overflow-y-auto px-1 pb-7">
           <div className="portfolio-chat-intro mt-auto">
-            <span className="portfolio-chat-eyebrow">INTERACTIVE PORTFOLIO</span>
-            <p className="portfolio-chat-title">Ask {profile.name.split(" ")[0]}&apos;s AI</p>
-            <p>Ask about my products, architecture choices, AI/RAG builds, or the roles I&apos;m open to.</p>
+            <span className="portfolio-chat-eyebrow">Interactive portfolio</span>
+            <p className="portfolio-chat-title">Ask {profile.name.split(" ")[0]}’s AI</p>
+            <p>Ask about my products, architecture choices, AI/RAG builds, or the roles I’m open to.</p>
           </div>
           <div className="flex flex-wrap gap-2">
             {starterPrompts.map((prompt) => (
@@ -89,7 +89,7 @@ export function ChatView() {
                 type="button"
                 variant="outline"
                 size="sm"
-                className="h-auto min-h-8 rounded-none border-border bg-card px-3 py-1.5 font-mono text-xs font-normal text-muted-foreground shadow-[2px_2px_0px_var(--pixel-shadow)] hover:text-foreground"
+                className="h-auto min-h-8 rounded-none border-border bg-card px-3 py-1.5 font-mono text-type-caption font-normal text-muted-foreground shadow-[2px_2px_0px_var(--pixel-shadow)] hover:text-foreground"
                 onClick={() => submit(prompt)}
               >
                 {prompt}
@@ -148,7 +148,7 @@ export function ChatView() {
                       <CloneAvatar />
                     </MessageAvatar>
                     <MessageContent>
-                      <p role="status" className="shimmer px-3 text-sm text-muted-foreground">
+                      <p role="status" className="shimmer px-3 text-type-ui text-muted-foreground">
                         Thinking…
                       </p>
                     </MessageContent>

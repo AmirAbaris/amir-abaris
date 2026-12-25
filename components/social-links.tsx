@@ -22,7 +22,7 @@ const links = [
   { label: "X", href: profile.links.x, icon: XLogo },
   { label: "YouTube", href: profile.links.youtube, icon: YoutubeIcon },
   { label: "Email", href: `mailto:${profile.email}`, icon: MailIcon },
-  { label: "Résumé", href: profile.links.resume, icon: FileTextIcon },
+  { label: "Resume", href: profile.links.resume, icon: FileTextIcon },
 ] as const;
 
 export function SocialLinks() {
@@ -30,7 +30,7 @@ export function SocialLinks() {
     <nav aria-label="Social links" className="flex items-center gap-0 sm:gap-2">
       <TooltipProvider delayDuration={200}>
         {links.map(({ label, href, icon: Icon }) => (
-          <div key={label} className={label === "Résumé" ? "portfolio-resume-link" : undefined}>
+          <div key={label} className={label === "Resume" ? "portfolio-resume-link" : undefined}>
             <Tooltip>
               <TooltipTrigger asChild>
                 <Link
@@ -41,14 +41,14 @@ export function SocialLinks() {
                   className="portfolio-icon-link"
                 >
                   <Icon aria-hidden="true" className="size-[15px]" strokeWidth={1.8} />
-                  {label === "Résumé" ? <span className="portfolio-resume-mobile-label" aria-hidden="true">Resume</span> : null}
+                  {label === "Resume" ? <span className="portfolio-resume-mobile-label" aria-hidden="true">Resume</span> : null}
                 </Link>
               </TooltipTrigger>
-              <TooltipContent side="bottom" sideOffset={8} className="px-2 py-1 text-[11px]">
+              <TooltipContent side="bottom" sideOffset={8} className="px-2 py-1 text-type-caption">
                 {label}
               </TooltipContent>
             </Tooltip>
-            {label === "Résumé" ? (
+            {label === "Resume" ? (
               <span className="portfolio-resume-note" aria-hidden="true">
                 <span>My resume</span>
                 <svg viewBox="0 0 54 26" fill="none">

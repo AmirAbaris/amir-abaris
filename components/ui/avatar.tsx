@@ -49,7 +49,7 @@ function AvatarFallback({
     <AvatarPrimitive.Fallback
       data-slot="avatar-fallback"
       className={cn(
-        "flex size-full items-center justify-center rounded-none bg-muted font-pixel text-xs text-muted-foreground group-data-[size=sm]/avatar:text-[10px]",
+        "flex size-full items-center justify-center rounded-none bg-muted font-pixel text-type-caption text-muted-foreground",
         className
       )}
       {...props}

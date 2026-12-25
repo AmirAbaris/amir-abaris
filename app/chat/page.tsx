@@ -18,17 +18,17 @@ export default function ChatPage() {
       <header className="portfolio-header portfolio-chat-header">
         <nav aria-label="Page navigation">
           <Link href="/" className="portfolio-quiet-link">
-            <ArrowLeftIcon aria-hidden="true" className="size-3.5" /> Back to portfolio
+            <ArrowLeftIcon aria-hidden="true" className="size-3.5" /> Portfolio
           </Link>
         </nav>
         <div className="text-right">
-          <Link href="/" className="font-pixel text-[16px] font-medium tracking-[0.02em] text-foreground hover:underline">
+          <Link href="/" className="font-pixel text-type-body leading-[1.2] text-foreground hover:underline">
             {profile.name}
           </Link>
-          <p className="mt-1 font-mono text-[12px] text-muted-foreground">{profile.noun}</p>
+          <p className="mt-1 font-mono text-type-caption leading-[1.4] text-muted-foreground">{profile.noun}</p>
         </div>
       </header>
-      <h1 className="sr-only">Ask Amir&apos;s AI</h1>
+      <h1 className="sr-only">Ask Amir’s AI</h1>
       <div id="chat-content"><ChatView /></div>
     </main>
   );

@@ -85,7 +85,7 @@ export const designNotes: DesignNote[] = [
     coverAlt:
       "Minimal interaction design cover showing swipe momentum curves, gesture thresholds, and a Fitts's Law radial target",
     summary:
-      "Why great interfaces feel natural without calling attention to themselves. Rauno Freiberg's interaction principles distilled into short rules for gestures, physics, motion, and input.",
+      "Why great interfaces feel natural without calling attention to themselves. Rauno Freiberg’s interaction principles distilled into short rules for gestures, physics, motion, and input.",
     sections: [
       {
         title: "Metaphors and physics",
@@ -124,7 +124,7 @@ export const designNotes: DesignNote[] = [
         bullets: [
           "Never hide what a finger covers. Show a magnifying loupe above the caret or an enlarged keycap on press, and hide the helper once the finger moves clear.",
           "Keep drag gestures active when a thumb slides off a tiny target like a scrub bar. Users can then see the control while adjusting it.",
-          "Design for Fitts's Law. Screen corners have infinite target depth because the pointer cannot overshoot. Radial menus give every action equal distance so muscle memory takes over.",
+          "Design for Fitts’s Law. Screen corners have infinite target depth because the pointer cannot overshoot. Radial menus give every action equal distance so muscle memory takes over.",
         ],
       },
       {

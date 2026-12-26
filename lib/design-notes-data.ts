@@ -4,7 +4,8 @@ export type DesignNoteCategory =
   | "color"
   | "motion"
   | "accessibility"
-  | "ux";
+  | "ux"
+  | "product";
 
 export type DesignNoteSource = {
   label: string;
@@ -38,6 +39,7 @@ export type DesignNote = {
   sections: DesignNoteSection[];
   images?: DesignNoteImage[];
   sources: DesignNoteSource[];
+  sourcesIntro?: string;
 };
 
 const categoryLabels: Record<DesignNoteCategory, string> = {
@@ -47,6 +49,7 @@ const categoryLabels: Record<DesignNoteCategory, string> = {
   motion: "Motion",
   accessibility: "Accessibility",
   ux: "UX",
+  product: "Product",
 };
 
 export function getCategoryLabel(category: DesignNoteCategory) {
@@ -54,6 +57,78 @@ export function getCategoryLabel(category: DesignNoteCategory) {
 }
 
 export const designNotes: DesignNote[] = [
+  {
+    slug: "failure-studies-no-users",
+    title: "Why my shipped builds didn’t get users",
+    subtitle: "Failure studies from building in the blind, ignoring design, and turning misses into data",
+    date: "2026-12-26",
+    category: "product",
+    coverSrc: "/notes/covers/failure-studies-no-users.svg",
+    coverLightSrc: "/notes/covers/failure-studies-no-users-light.svg",
+    coverAlt:
+      "Minimal product postmortem cover: seven shipped build bars against a flat pull baseline, blind-spot bars for discovery, design, and launch, and three postmortem rules",
+    summary:
+      "I started building my own products to transition from being “just a developer” into product engineering. Across seven shipped builds, the code worked—but almost nobody used them. Early on I took that personally. After enough reps, the sting turned into data.",
+    sections: [
+      {
+        title: "From personal sting to data",
+        paragraphs: [
+          "My first reason for shipping independent products was practical: I wanted to prove I could own a product end to end, not just close frontend tickets.",
+          "When an early build like Weeto didn’t get traction, it felt personal—like proof that I had missed something fundamental. After building again and again, that feeling faded and became a pattern I could actually study. Shipping code was never my bottleneck. Building in the blind was.",
+        ],
+      },
+      {
+        title: "Four mistakes that kept repeating",
+        bullets: [
+          "Asking AI what to build instead of talking to people. I skipped The Mom Test completely. Instead of interviewing real people about their jobs and workflows to uncover actual friction, I asked AI what to build—make no mistake—and expected a prompt to hand me a product people actually needed.",
+          "Entering crowded markets without a sharp wedge. Weeto (scheduling), Shenora (portfolio builder), and Endpoint Forge (mock APIs) all competed in solved categories. Clean architecture is not a reason for someone to leave tools they already trust.",
+          "Optimizing engineering before validating pull. Spending weeks on a Go/sqlc conflict engine, a server-only DAL with cache-tag revalidation, or stateless BYOK generation feels productive—until you realize you solved scale and craft problems for zero users.",
+          "Posting once and calling it a launch. For most builds, distribution meant dropping a link on LinkedIn and a few Telegram channels, then moving straight to the next repo instead of sitting with early users and fixing where they bounced.",
+        ],
+      },
+      {
+        title: "The blind spot I didn’t see: design",
+        paragraphs: [
+          "Before transitioning into product engineering, my entire focus was code. In the product world, code is only one piece of the puzzle.",
+          "Once I actually studied design fundamentals—typography, hierarchy, color, and UX rules—I looked back at my earlier shipped products and couldn’t stand them. Poor design wasn’t just a cosmetic issue; it was another major reason they failed to earn trust.",
+          "You see this pattern constantly when developers build products, especially in the AI era: they let a coding agent generate a UI, agree with the first pass, and ship it without going back and forth to refine spacing, visual hierarchy, and UX details.",
+          "That realization is also why I care so much about the product engineer role now. With AI agents making code fast to produce, pure coding speed stops being the differentiator. Caring about the whole product—problem discovery, design craft, and real user friction—is how you outperform builders who only care about code. My newest product in development already feels completely different because of it.",
+        ],
+      },
+      {
+        title: "The one exception: showing up in a room",
+        paragraphs: [
+          "Diffly broke the pattern by accident. I found a builder event where makers could present what they were working on, applied, got accepted, and shared it live.",
+          "That single session gave me more real connections, honest reactions, and usable suggestions than every passive social post combined. Putting a build in front of real people—face to face—immediately exposes what a silent analytics dashboard hides.",
+        ],
+      },
+      {
+        title: "The rules I use now",
+        paragraphs: [
+          "This is the filter I am applying to the product I am building next:",
+        ],
+        bullets: [
+          "Talk to people about their workflow before git init. Follow The Mom Test: ask about their actual job, where they lose time, and what they already tried—never pitch an idea first or ask AI to invent demand.",
+          "Never accept the agent’s first UI pass. Treat design with the same rigor as code: iterate on hierarchy, spacing, states, and UX rules until the interface actually earns trust.",
+          "Separate learning builds from products. Tools like jobinja-agent or Parked are great for exploring agents or SwiftUI, as long as I am honest that I am user #1 and not pretending they are market-validated startups.",
+          "Put distribution in the spec. Know which rooms, communities, or five specific people will try v0 before choosing the database or framework.",
+          "Use a boring stack until pull exists. Earn the right to optimize architecture after real users hit a real bottleneck.",
+          "Stay after deploy. A live URL is step one, not the finish line.",
+        ],
+      },
+    ],
+    sources: [
+      {
+        label: "The Mom Test — Rob Fitzpatrick",
+        href: "https://www.momtestbook.com/",
+      },
+      {
+        label: "Right Kind of Wrong: The Science of Failing Well — Amy C. Edmondson",
+        href: "https://www.hbs.edu/faculty/Pages/item.aspx?num=64026",
+      },
+    ],
+    sourcesIntro: "Books and frameworks referenced in this note.",
+  },
   {
     slug: "interface-details",
     title: "Interface details that feel better",

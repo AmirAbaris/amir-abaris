@@ -31,6 +31,7 @@ export const seoConfig = {
     "Next.js",
     "React",
     "Node.js",
+    "NestJS",
     "PostgreSQL",
     "Prisma",
     "Tailwind CSS",

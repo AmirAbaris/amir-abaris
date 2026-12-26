@@ -74,45 +74,39 @@ function YouTubeBrandMark(props: SVGProps<SVGSVGElement>) {
   );
 }
 
-function HandDrawnArrow(props: SVGProps<SVGSVGElement>) {
+function SocialInlineBadge({
+  id,
+  Icon,
+  align = "center",
+  githubPreview,
+}: {
+  id: SocialPreviewId;
+  Icon: (props: SVGProps<SVGSVGElement>) => ReactNode;
+  align?: "start" | "center" | "end";
+  githubPreview?: GithubHoverData;
+}) {
+  const profile = socialPreviewProfiles[id];
+
   return (
-    <svg
-      viewBox="0 0 28 18"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-      {...props}
+    <SocialPreviewLink
+      id={id}
+      githubPreview={id === "github" ? githubPreview : undefined}
+      side="top"
+      align={align}
     >
-      <path
-        d="M26 5.5C20.5 2.5 11.5 3.5 4.5 11"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M8.8 11.8L3.8 11.6L5.1 6.8"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
+      <Link
+        href={profile.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={profile.label}
+        className="portfolio-social-inline-badge"
+        data-brand={id}
+      >
+        <Icon aria-hidden="true" className="portfolio-social-inline-glyph" />
+      </Link>
+    </SocialPreviewLink>
   );
 }
-
-type SocialAppItem = {
-  id: SocialPreviewId;
-  align: "start" | "center" | "end";
-  Icon: (props: SVGProps<SVGSVGElement>) => ReactNode;
-};
-
-const socialAppItems: readonly SocialAppItem[] = [
-  { id: "linkedin", align: "start", Icon: LinkedInBrandMark },
-  { id: "x", align: "center", Icon: XLogo },
-  { id: "github", align: "center", Icon: GitHubBrandMark },
-  { id: "youtube", align: "end", Icon: YouTubeBrandMark },
-];
 
 function GithubPreviewCard({ githubPreview }: { githubPreview?: GithubHoverData }) {
   const profile = socialPreviewProfiles.github;
@@ -408,39 +402,18 @@ export function SocialInlineLinks({
   githubPreview?: GithubHoverData;
 }) {
   return (
-    <div className="portfolio-social-dock-row">
-      <div className="portfolio-social-dock" role="group" aria-label="Social profiles">
-        {socialAppItems.map((item) => {
-          const profile = socialPreviewProfiles[item.id];
-          const Icon = item.Icon;
-
-          return (
-            <SocialPreviewLink
-              key={item.id}
-              id={item.id}
-              githubPreview={item.id === "github" ? githubPreview : undefined}
-              side="top"
-              align={item.align}
-            >
-              <Link
-                href={profile.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={profile.label}
-                className="portfolio-social-app-icon"
-                data-brand={item.id}
-              >
-                <Icon aria-hidden="true" className="portfolio-social-app-glyph" />
-              </Link>
-            </SocialPreviewLink>
-          );
-        })}
-      </div>
-
-      <span className="portfolio-social-hint" aria-hidden="true">
-        <HandDrawnArrow className="portfolio-social-hint-arrow" />
-        <span className="portfolio-social-hint-text">psst, hover on me</span>
-      </span>
-    </div>
+    <p className="portfolio-social-prose">
+      Mostly active on{" "}
+      <SocialInlineBadge id="x" Icon={XLogo} align="start" />, drop my code on{" "}
+      <SocialInlineBadge
+        id="github"
+        Icon={GitHubBrandMark}
+        align="center"
+        githubPreview={githubPreview}
+      />
+      , make cool <SocialInlineBadge id="youtube" Icon={YouTubeBrandMark} align="center" /> videos,
+      and (only if I have to) post on{" "}
+      <SocialInlineBadge id="linkedin" Icon={LinkedInBrandMark} align="end" />.
+    </p>
   );
 }

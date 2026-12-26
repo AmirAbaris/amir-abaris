@@ -91,7 +91,7 @@ export function DesignNoteDetail({ note, children }: DesignNoteDetailProps) {
               Sources
             </h2>
             <p className="portfolio-note-prose portfolio-note-sources-intro">
-              Paraphrased for UI; see originals for depth.
+              {note.sourcesIntro ?? "Paraphrased for UI; see originals for depth."}
             </p>
             <ul className="portfolio-note-link-list">
               {note.sources.map((source) => (

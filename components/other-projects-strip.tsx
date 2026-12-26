@@ -4,6 +4,7 @@ import { Fragment, useId, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRightIcon } from "lucide-react";
 
+import { ClarityLadderList } from "@/components/clarity-ladder";
 import type { Project } from "@/lib/site-data";
 
 export function OtherProjectsStrip({ projects }: { projects: Project[] }) {
@@ -47,36 +48,37 @@ export function OtherProjectsStrip({ projects }: { projects: Project[] }) {
 
       {activeProject ? (
         <div id={drawerId} className="portfolio-other-project-drawer">
-          <div className="min-w-0 flex-1">
+          <div className="flex w-full flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
             <p className="text-type-ui leading-[1.5] text-muted-foreground">
               <strong className="font-medium text-foreground">{activeProject.title}.</strong>{" "}
               {activeProject.tagline}
             </p>
-            <p className="mt-1 font-mono text-type-caption leading-[1.4] text-muted-foreground">
-              {activeProject.stack.join(" · ")}
-            </p>
-          </div>
-          <div className="portfolio-other-project-links">
-            <Link
-              href={activeProject.repoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="portfolio-project-source"
-            >
-              Source <ArrowUpRightIcon aria-hidden="true" className="size-3.5" />
-            </Link>
-            {activeProject.liveUrl ? (
+            <div className="portfolio-other-project-links">
               <Link
-                href={activeProject.liveUrl}
+                href={activeProject.repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="portfolio-project-source"
               >
-                {activeProject.liveUrl.includes("sibapp") ? "SibApp" : "Live"}{" "}
-                <ArrowUpRightIcon aria-hidden="true" className="size-3.5" />
+                Source <ArrowUpRightIcon aria-hidden="true" className="size-3.5" />
               </Link>
-            ) : null}
+              {activeProject.liveUrl ? (
+                <Link
+                  href={activeProject.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="portfolio-project-source"
+                >
+                  {activeProject.liveUrl.includes("sibapp") ? "SibApp" : "Live"}{" "}
+                  <ArrowUpRightIcon aria-hidden="true" className="size-3.5" />
+                </Link>
+              ) : null}
+            </div>
           </div>
+          <ClarityLadderList ladder={activeProject.ladder} compact />
+          <p className="w-full font-mono text-type-caption leading-[1.4] text-muted-foreground">
+            {activeProject.stack.join(" · ")}
+          </p>
         </div>
       ) : null}
     </div>

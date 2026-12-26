@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Caveat, Geist, Geist_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import { getSiteUrl, seoConfig } from "@/lib/seo";
 import "./globals.css";
@@ -20,6 +20,12 @@ const geistPixel = localFont({
   variable: "--font-pixel",
   weight: "400",
   display: "swap",
+});
+
+const caveat = Caveat({
+  subsets: ["latin"],
+  weight: ["500"],
+  variable: "--font-handwriting",
 });
 
 const themeInitScript = `(function(){try{if(localStorage.getItem("theme")==="light"){document.documentElement.classList.remove("dark");}}catch(e){}})();`;
@@ -86,7 +92,13 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={cn("dark font-sans", geist.variable, geistMono.variable, geistPixel.variable)}
+      className={cn(
+        "dark font-sans",
+        geist.variable,
+        geistMono.variable,
+        geistPixel.variable,
+        caveat.variable,
+      )}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />

@@ -50,6 +50,70 @@ export function XLogo(props: SVGProps<SVGSVGElement>) {
   );
 }
 
+function LinkedInBrandMark(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" {...props}>
+      <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z" />
+    </svg>
+  );
+}
+
+function GitHubBrandMark(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" {...props}>
+      <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12Z" />
+    </svg>
+  );
+}
+
+function YouTubeBrandMark(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" {...props}>
+      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814ZM9.545 15.568V8.432L15.818 12l-6.273 3.568Z" />
+    </svg>
+  );
+}
+
+function HandDrawnArrow(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      viewBox="0 0 28 18"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      {...props}
+    >
+      <path
+        d="M26 5.5C20.5 2.5 11.5 3.5 4.5 11"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M8.8 11.8L3.8 11.6L5.1 6.8"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+type SocialAppItem = {
+  id: SocialPreviewId;
+  align: "start" | "center" | "end";
+  Icon: (props: SVGProps<SVGSVGElement>) => ReactNode;
+};
+
+const socialAppItems: readonly SocialAppItem[] = [
+  { id: "linkedin", align: "start", Icon: LinkedInBrandMark },
+  { id: "x", align: "center", Icon: XLogo },
+  { id: "github", align: "center", Icon: GitHubBrandMark },
+  { id: "youtube", align: "end", Icon: YouTubeBrandMark },
+];
+
 function GithubPreviewCard({ githubPreview }: { githubPreview?: GithubHoverData }) {
   const profile = socialPreviewProfiles.github;
   const recentDays = githubPreview?.recentDays ?? [];
@@ -317,7 +381,7 @@ export function SocialPreviewLink({
   }, []);
 
   return (
-    <HoverCard openDelay={120} closeDelay={140}>
+    <HoverCard openDelay={90} closeDelay={140}>
       <HoverCardTrigger
         asChild
         onPointerEnter={warmSocialPreviewImages}
@@ -344,52 +408,39 @@ export function SocialInlineLinks({
   githubPreview?: GithubHoverData;
 }) {
   return (
-    <p className="portfolio-social-inline">
-      Find me on{" "}
-      <SocialPreviewLink id="linkedin" side="top" align="start">
-        <Link
-          href={socialPreviewProfiles.linkedin.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="portfolio-inline-emphasis portfolio-social-inline-link"
-        >
-          LinkedIn
-        </Link>
-      </SocialPreviewLink>
-      ,{" "}
-      <SocialPreviewLink id="x" side="top" align="center">
-        <Link
-          href={socialPreviewProfiles.x.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="portfolio-inline-emphasis portfolio-social-inline-link"
-        >
-          X
-        </Link>
-      </SocialPreviewLink>
-      ,{" "}
-      <SocialPreviewLink id="github" githubPreview={githubPreview} side="top" align="center">
-        <Link
-          href={socialPreviewProfiles.github.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="portfolio-inline-emphasis portfolio-social-inline-link"
-        >
-          GitHub
-        </Link>
-      </SocialPreviewLink>
-      , and{" "}
-      <SocialPreviewLink id="youtube" side="top" align="end">
-        <Link
-          href={socialPreviewProfiles.youtube.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="portfolio-inline-emphasis portfolio-social-inline-link"
-        >
-          YouTube
-        </Link>
-      </SocialPreviewLink>
-      .
-    </p>
+    <div className="portfolio-social-dock-row">
+      <div className="portfolio-social-dock" role="group" aria-label="Social profiles">
+        {socialAppItems.map((item) => {
+          const profile = socialPreviewProfiles[item.id];
+          const Icon = item.Icon;
+
+          return (
+            <SocialPreviewLink
+              key={item.id}
+              id={item.id}
+              githubPreview={item.id === "github" ? githubPreview : undefined}
+              side="top"
+              align={item.align}
+            >
+              <Link
+                href={profile.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={profile.label}
+                className="portfolio-social-app-icon"
+                data-brand={item.id}
+              >
+                <Icon aria-hidden="true" className="portfolio-social-app-glyph" />
+              </Link>
+            </SocialPreviewLink>
+          );
+        })}
+      </div>
+
+      <span className="portfolio-social-hint" aria-hidden="true">
+        <HandDrawnArrow className="portfolio-social-hint-arrow" />
+        <span className="portfolio-social-hint-text">psst, hover on me</span>
+      </span>
+    </div>
   );
 }

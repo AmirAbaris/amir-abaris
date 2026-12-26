@@ -234,13 +234,6 @@
     transform: translate(1px, 1px);
   }
 
-  .portfolio-header-divider {
-    width: 1px;
-    height: 16px;
-    margin-inline: 2px;
-    background: var(--border);
-  }
-
   .portfolio-resume-chip {
     display: inline-flex;
     height: 28px;

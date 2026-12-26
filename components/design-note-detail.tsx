@@ -21,9 +21,9 @@ export function DesignNoteDetail({ note, children }: DesignNoteDetailProps) {
   return (
     <main id="main" className="portfolio-shell portfolio-note-detail">
       <header className="portfolio-note-detail-header">
-        <Link href="/#design-notes" className="portfolio-quiet-link portfolio-clickable">
+        <Link href="/#notes" className="portfolio-quiet-link portfolio-clickable">
           <ArrowLeftIcon aria-hidden="true" className="size-3.5" />
-          Design notes
+          Notes
         </Link>
       </header>
 

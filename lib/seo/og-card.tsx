@@ -387,7 +387,7 @@ export function renderDesignNoteOgImage({
   return new ImageResponse(
     (
       <OgFrame
-        badge={`Design note / ${category}`}
+        badge={`Note / ${category}`}
         footerLeft={
           <span
             style={{

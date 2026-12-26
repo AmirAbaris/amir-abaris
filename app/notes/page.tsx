@@ -7,7 +7,7 @@ import { designNotes } from "@/lib/design-notes-data";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Design notes",
+  title: "Notes",
   description:
     "Design studies on typography, layout, motion, and UX—constraints, references, and artifacts from Amir’s portfolio.",
   path: "/notes",
@@ -24,7 +24,7 @@ export default function DesignNotesIndexPage() {
       </header>
 
       <div className="mt-8">
-        <h1 className="font-pixel text-balance text-type-title leading-[1.2] text-foreground">Design notes</h1>
+        <h1 className="font-pixel text-balance text-type-title leading-[1.2] text-foreground">Notes</h1>
         <p className="portfolio-note-section-lead mt-3">
           Distilled UI craft—readable on its own, with links when you want the primary sources.
         </p>

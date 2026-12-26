@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!note) return {};
 
   return createPageMetadata({
-    title: `${note.title} — Design note`,
+    title: `${note.title} — Note`,
     description: note.summary,
     path: `/notes/${note.slug}`,
     type: "article",

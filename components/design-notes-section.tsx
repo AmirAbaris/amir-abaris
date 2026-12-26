@@ -10,9 +10,9 @@ export function DesignNotesSection() {
   const featuredNotes = designNotes.slice(0, LANDING_NOTES_LIMIT);
 
   return (
-    <section id="design-notes" aria-labelledby="design-notes-heading" className="portfolio-section">
+    <section id="notes" aria-labelledby="notes-heading" className="portfolio-section">
       <div className="portfolio-section-heading">
-        <h2 id="design-notes-heading">Design notes</h2>
+        <h2 id="notes-heading">Notes</h2>
         {designNotes.length > LANDING_NOTES_LIMIT ? (
           <Link href="/notes" className="portfolio-quiet-link portfolio-clickable">
             All notes

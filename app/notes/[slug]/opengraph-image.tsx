@@ -6,7 +6,7 @@ import {
   renderDesignNoteOgImage,
 } from "@/lib/seo/og-card";
 
-export const alt = `Design note by ${seoConfig.name}`;
+export const alt = `Note by ${seoConfig.name}`;
 export const contentType = OG_CONTENT_TYPE;
 export const size = OG_SIZE;
 
@@ -20,7 +20,7 @@ export default async function Image({ params }: Props) {
 
   if (!note) {
     return renderDesignNoteOgImage({
-      title: "Design notes",
+      title: "Notes",
       subtitle: "UI craft, constraints, and coded studies",
       summary: seoConfig.description,
       category: "Design",

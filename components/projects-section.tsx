@@ -34,6 +34,7 @@ export async function ProjectsSection() {
             project={project}
             index={index}
             stars={project.showGitHubStars ? endpointStars : null}
+            defaultOpen={index === 0}
           />
         ))}
       </div>

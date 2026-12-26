@@ -11,8 +11,11 @@ export const primarySkills = [
   "Expo",
   "Node.js",
   "NestJS",
+  "Python",
+  "FastAPI",
   "PostgreSQL",
   "Prisma",
+  "Drizzle",
   "Tailwind CSS",
   "shadcn/ui",
   "Docker",
@@ -26,7 +29,7 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     label: "Backend & Data",
-    skills: ["Node.js", "NestJS", "PostgreSQL", "Prisma"],
+    skills: ["Node.js", "NestJS", "Python", "FastAPI", "PostgreSQL", "Prisma", "Drizzle"],
   },
   {
     label: "Design & Infra",
@@ -43,8 +46,11 @@ export const skillIcons: Record<string, string> = {
   "shadcn/ui": "shadcnui",
   "Node.js": "nodedotjs",
   NestJS: "nestjs",
+  Python: "python",
+  FastAPI: "fastapi",
   PostgreSQL: "postgresql",
   Prisma: "prisma",
+  Drizzle: "drizzle",
   Paper: "paper",
   Docker: "docker",
 };

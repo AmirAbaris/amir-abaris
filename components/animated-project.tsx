@@ -16,7 +16,9 @@ import {
   WebhookIcon,
 } from "lucide-react";
 
+import { ClarityLadderList } from "@/components/clarity-ladder";
 import { MetricText } from "@/components/metric-text";
+import { ProjectStackIcons } from "@/components/project-stack-icons";
 import type { Project } from "@/lib/site-data";
 
 const projectIcons = [Code2Icon, CalendarDaysIcon, WandSparklesIcon, BotIcon];
@@ -25,12 +27,14 @@ export function AnimatedProject({
   project,
   index,
   stars,
+  defaultOpen = false,
 }: {
   project: Project;
   index: number;
   stars: number | null;
+  defaultOpen?: boolean;
 }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(defaultOpen);
   const contentId = useId();
   const getProjectIcon = (title: string, i: number) => {
     const t = title.toLowerCase();
@@ -69,11 +73,11 @@ export function AnimatedProject({
       <div id={contentId} className="portfolio-project-content" aria-hidden={!open} inert={!open}>
         <div className="portfolio-project-content-inner">
           <div className="portfolio-project-details">
-            <p className="portfolio-project-role"><MetricText>{project.role}</MetricText></p>
-            <p className="portfolio-project-stack" aria-label="Technology stack">{project.stack.join(" · ")}</p>
-            <ul className="mt-2 flex max-w-[65ch] flex-col gap-1.5 pl-4 text-type-ui leading-[1.55] text-muted-foreground marker:text-foreground list-disc">
-              {project.highlights.map((highlight) => <li key={highlight}><MetricText>{highlight}</MetricText></li>)}
-            </ul>
+            <div className="portfolio-project-meta">
+              <p className="portfolio-project-role"><MetricText>{project.role}</MetricText></p>
+              <ProjectStackIcons stack={project.stack} />
+            </div>
+            <ClarityLadderList ladder={project.ladder} />
             <div className="portfolio-project-actions">
               <Link href={project.repoUrl} target="_blank" rel="noopener noreferrer" className="portfolio-project-source">
                 View source <ArrowUpRightIcon aria-hidden="true" className="size-3.5" />

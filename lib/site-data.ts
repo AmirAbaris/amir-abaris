@@ -1,9 +1,16 @@
+export type ClarityLadder = {
+  /** Copy may emphasize metrics and key mechanisms with **double asterisks**. */
+  problem: string;
+  decision: string;
+  result: string;
+};
+
 export type Experience = {
   title: string;
   company: string;
   location: string;
   duration: string;
-  /** Copy may emphasize metrics and key technologies with **double asterisks**. */
+  /** Outcome-first bullets; emphasize metrics and constraints with **double asterisks**. */
   achievements: string[];
 };
 
@@ -14,10 +21,9 @@ export type Project = {
   role: string;
   tier: "featured" | "other";
   stack: string[];
-  highlights: string[];
-  /** Source is the only outbound link; live hosting is being wound down. */
+  ladder: ClarityLadder;
   repoUrl: string;
-  /** Optional link to a live listing / app store page for the project. */
+  /** Optional link to a live site or app store listing for the project. */
   liveUrl?: string;
   /** Show the public repository star count only when it adds useful context. */
   showGitHubStars?: boolean;
@@ -45,9 +51,9 @@ export const experiences: Experience[] = [
     location: "Karaj, Iran",
     duration: "Apr 2026 – Present",
     achievements: [
-      "Built and shipped **Diffly**, a live code-review arena with **25+ challenges**, BYOK custom PR generation, and automated scoring (**Next.js**, **FastAPI**, **PostgreSQL**).",
-      "Published **webhook-kit** on **npm**, a zero-dependency **TypeScript** webhook verification library for Node.js, Bun, Deno, and edge runtimes.",
-      "Co-built **EndpointForge** in a **3-person team**, owning tenant workspaces and UI flows across **Next.js**, **NestJS**, **PostgreSQL**, and **Docker**.",
+      "Shipped **Diffly** live with **41 code-review challenges** across **6 languages**, a **streaming Agent Coach** that diagnoses review blind spots and generates targeted drills, deterministic defect scoring, and encrypted multi-provider BYOK (**85%+ test coverage**).",
+      "Published **@amirabaris/webhook-kit** on npm with **0 dependencies**, fixing raw-body HMAC failures across Node, Bun, Deno, and Edge via crypto.subtle and req.clone().",
+      "Co-built **Endpoint Forge** (**23+ GitHub stars**) in a **3-person team**, owning tenant workspace routing, bilingual flows, and mock server controls.",
     ],
   },
   {
@@ -56,9 +62,9 @@ export const experiences: Experience[] = [
     location: "Remote",
     duration: "Aug 2025 – Jan 2026",
     achievements: [
-      "Shipped **Melkbot** (**100+ B2B installs** on Cafe Bazaar in **Expo & React Native**) and the B2C **Next.js** web app on a shared UI library.",
-      "Built **viewport-based map fetching** so property search stays responsive as users pan and zoom (**TanStack Query**, **Zustand**).",
-      "Owned **end-to-end notifications** with cross-screen read sync, active-chat suppression, and deep linking.",
+      "Shipped **Melkbot** to **100+ B2B installs** on Cafe Bazaar (Expo/React Native) and the B2C Next.js web app from one shared UI library.",
+      "Eliminated map pan and zoom lag by building **viewport-based map fetching** with TanStack Query and Zustand.",
+      "Cut chat notification spam by owning **active-chat suppression**, cross-screen read sync, and deep linking.",
     ],
   },
   {
@@ -67,8 +73,8 @@ export const experiences: Experience[] = [
     location: "Tehran, Iran",
     duration: "Feb 2025 – Apr 2025",
     achievements: [
-      "Shipped **2 production client apps** in **React**, **Next.js**, and **TypeScript**, including an installable **PWA** and reusable UI modules.",
-      "Wired **Redux Toolkit / RTK Query** caching and **Sentry** monitoring to keep client releases fast and reliable.",
+      "Delivered **2 production client apps** in React, Next.js, and TypeScript, including an installable **PWA** and shared UI modules.",
+      "Wired Redux Toolkit, RTK Query caching, and **Sentry** monitoring to stabilize client releases and surface production errors early.",
     ],
   },
   {
@@ -77,8 +83,8 @@ export const experiences: Experience[] = [
     location: "Remote",
     duration: "Jan 2024 – Nov 2024",
     achievements: [
-      "Modernized Angular apps with **Angular Signals**, accessible UI components, and reactive **RxJS** data flows.",
-      "Delivered interactive **Leaflet** maps, complex forms, and automated unit and E2E test coverage.",
+      "Modernized production Angular apps with **Angular Signals**, structured RxJS state flows, and accessible UI components.",
+      "Shipped interactive **Leaflet** maps and multi-step forms backed by automated unit and E2E regression tests.",
     ],
   },
 ];
@@ -86,52 +92,81 @@ export const experiences: Experience[] = [
 export const projects: Project[] = [
   {
     title: "Diffly",
-    tagline: "Code-review arena with stateless Gemini BYOK challenge generation and deterministic PR scoring",
+    tagline: "Agentic code-review arena with a streaming AI coach and deterministic PR scoring",
     year: "2026",
     role: "Independent build · Full-stack & AI",
     tier: "featured",
-    stack: ["Next.js", "TypeScript", "Python", "FastAPI", "SQLModel", "Pydantic", "PostgreSQL", "Gemini"],
-    highlights: [
-      "Engineered **stateless Gemini BYOK custom challenge generation** (X-Gemini-Key) so engineers create and audit private AI-PR scenarios on demand without server-side API key storage.",
-      "Built an interactive **line-flagging diff review UI** in **Next.js and TypeScript** with side-by-side fix debriefs, **Zustand** state, and a **FastAPI/PostgreSQL (Neon)** evaluation engine with **JWT authentication**.",
-      "Shipped **25+ curated challenges** across Python, TypeScript, Go, and Rust with **deterministic line precision/recall scoring**.",
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "Vercel AI SDK",
+      "Python",
+      "FastAPI",
+      "SQLModel",
+      "Pydantic",
+      "PostgreSQL",
     ],
+    ladder: {
+      problem:
+        "Engineers drill LeetCode to write code, but with AI agents writing most code, catching bugs in diffs is the real skill gap.",
+      decision:
+        "Built a **streaming Agent Coach** (blind-spot analysis, debriefs, custom drill generation) with a **deterministic FastAPI grader** and **AES-256-GCM BYOK** (**$0** server LLM cost).",
+      result:
+        "Live with **41 challenges** across **6 languages**, multi-provider BYOK (Gemini, OpenAI, Anthropic), and **85%+ test coverage**.",
+    },
     repoUrl: "https://github.com/AmirAbaris/diffly",
     liveUrl: "https://diffly-sigma.vercel.app",
   },
   {
     title: "webhook-kit",
-    tagline: "Zero-dependency, edge-compatible webhook verification toolkit on crypto.subtle",
+    tagline: "Edge-safe webhook verification that prevents raw-body HMAC failures",
     year: "2026",
     role: "Open-source build · Published on npm",
     tier: "featured",
     stack: ["TypeScript", "Web Crypto API", "Next.js", "Hono", "Redis", "Cloudflare KV"],
-    highlights: [
-      "Published on **npm** as a zero-dependency, edge-compatible webhook verification toolkit on **crypto.subtle** for Node.js, Bun, Deno, and Cloudflare Workers.",
-      "Solved JSON re-serialization HMAC failures via **stream cloning (req.clone())**, constant-time comparison, and replay-protection stores.",
-      "Designed with **Agent-First DX**, shipping AI rules and CLI tools so coding agents (Cursor, Claude) generate safe webhook handlers.",
-    ],
+    ladder: {
+      problem:
+        "JSON parsing breaks webhook HMAC signatures, Node crypto fails on Edge, and naive checks consume the body stream.",
+      decision:
+        "Built on **crypto.subtle** with **req.clone()** raw hashing, constant-time compare, Redis/KV replay stores, and AI agent rules.",
+      result:
+        "Published on **npm** with **0 dependencies**, a 3-line Next.js/Hono handler, and Node, Bun, Deno, and Workers support.",
+    },
     repoUrl: "https://github.com/AmirAbaris/webhook-kit",
     liveUrl: "https://webhook-kit.vercel.app",
   },
   {
     title: "Endpoint Forge",
-    tagline: "Mock API workbench for building and testing frontend flows",
+    tagline: "Mock API workbench for shipping frontend flows before backend endpoints exist",
     year: "2026",
     role: "**3-person collaboration** · End-to-end build",
     tier: "featured",
-    stack: ["Next.js", "TypeScript", "NestJS", "PostgreSQL", "Drizzle ORM", "Docker"],
-    highlights: [
-      "Co-built an open-source mock API workbench in a **3-person team** with tenant-based workspace routing, reusable UI components, and a bilingual landing page for frontend development and testing.",
-      "Contributed to the end-to-end architecture and implementation using **Next.js, NestJS, PostgreSQL, Drizzle ORM, and Docker**.",
+    stack: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "TanStack Query",
+      "NestJS",
+      "PostgreSQL",
+      "Drizzle ORM",
+      "Docker",
     ],
+    ladder: {
+      problem:
+        "Frontend teams stall without backend APIs, and static JSON fixtures cannot test real status codes or latency.",
+      decision:
+        "Co-built a **3-person** mock API workbench, owning tenant workspace routing, CodeMirror JSON editing, and mock server controls.",
+      result:
+        "Open-source at **23+ GitHub stars**, letting frontend and QA teams call live mock endpoints without backend code.",
+    },
     repoUrl: "https://github.com/Bytepute/endpointForge",
+    liveUrl: "https://www.endpointforge.ir",
     showGitHubStars: true,
     previewImage: "/images/endpoint-forge.jpg",
   },
   {
     title: "Weeto",
-    tagline: "Interview scheduling platform with conflict-aware booking",
+    tagline: "Conflict-aware interview scheduling API and notification worker",
     year: "2026",
     role: "Independent build · Backend & web",
     tier: "other",
@@ -146,39 +181,50 @@ export const projects: Project[] = [
       "Docker",
       "Nginx",
     ],
-    highlights: [
-      "Built a scheduling conflict engine that prevents overlapping bookings through **timezone-aware availability windows** and configurable buffer times.",
-      "Implemented the backend in **Go** with **pgx, sqlc-generated** data access, **goose** SQL migrations, and **PostgreSQL**; deployed with **Docker, Nginx, and HTTPS**.",
-      "Built an **asynchronous email worker** for confirmations, reminders, and cancellations, with retry handling for failed sends.",
-    ],
+    ladder: {
+      problem:
+        "Hiring teams scheduling interviews over chat and spreadsheets hit double-bookings, timezone mismatches, and missed candidate reminders.",
+      decision:
+        "Built a Go scheduling engine with **timezone-aware windows** and buffer times using pgx, sqlc, and goose, plus a separate **outbox worker** that retries failed email and SMS sends.",
+      result:
+        "Deployed the API and worker with Docker, Nginx, and HTTPS, backed by OpenAPI Swagger docs and database integration tests.",
+    },
     repoUrl: "https://github.com/AmirAbaris/weeto-backend",
     previewImage: "/images/weeto.jpg",
   },
   {
     title: "Shenora",
-    tagline: "No-code portfolio builder with server-only DAL and cache-tag publishing",
+    tagline: "No-code portfolio builder with a server-only DAL and instant cache invalidation",
     year: "2026",
     role: "Independent build · Full-stack product",
     tier: "other",
     stack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "shadcn/ui"],
-    highlights: [
-      "Engineered a no-code portfolio builder with **JWT and Google OAuth**, an onboarding editing workflow, and public portfolio pages.",
-      "Architected a **server-only data access layer** with **Server Actions, DTOs, and Prisma**, using cache-tag revalidation so edits publish live in **under 5 minutes**.",
-    ],
+    ladder: {
+      problem:
+        "Portfolio builders often leak raw ORM fields across server actions or serve stale public pages after a user saves edits.",
+      decision:
+        "Isolated Prisma queries and auth behind a single **server-only DAL** returning minimal DTOs, and paired Next.js **use cache** with Server Action **updateTag** invalidation.",
+      result:
+        "Shipped JWT and Google OAuth onboarding with **read-your-own-writes** publishing on cached public pages.",
+    },
     repoUrl: "https://github.com/AmirAbaris/shenora",
     previewImage: "/images/shenora.jpg",
   },
   {
     title: "jobinja-agent",
-    tagline: "Autonomous job-hunting AI agent with human-in-the-loop approvals",
+    tagline: "Job-search and apply agent grounded in live Jobinja tool calls",
     year: "2026",
     role: "Independent build · Agent workflow",
     tier: "other",
     stack: ["TypeScript", "Vercel Eve", "OpenRouter", "AI Agents"],
-    highlights: [
-      "Built an autonomous job-hunting AI agent on **Vercel Eve** that searches live Jobinja listings and executes authenticated tool calls.",
-      "Engineered **human-in-the-loop approval checkpoints** before submitting applications, automated batch execution, and LLM fallback via **OpenRouter**.",
-    ],
+    ladder: {
+      problem:
+        "Autonomous job-apply agents can hallucinate listings or spam applications without consent, and single-model setups stall on rate limits.",
+      decision:
+        "Grounded every answer in live Jobinja tool calls on Vercel eve, added a **human-in-the-loop approval gate** before the first application, and wired **OpenRouter fallback** retries.",
+      result:
+        "Built a TUI and Vercel-deployable assistant that searches live listings and runs authenticated batch applications safely.",
+    },
     repoUrl: "https://github.com/AmirAbaris/jobinja-agent",
   },
   {
@@ -188,10 +234,14 @@ export const projects: Project[] = [
     role: "Independent build · iOS app",
     tier: "other",
     stack: ["Swift", "SwiftUI", "SwiftData", "CoreLocation", "MapKit"],
-    highlights: [
-      "Shipped an **offline-first native iOS app** on **SibApp** for saving photo-rich parking details with **one-tap Apple Maps routing**.",
-      "Engineered with **SwiftUI, SwiftData, CoreLocation, and MapKit** using spec-driven agentic workflows.",
-    ],
+    ladder: {
+      problem:
+        "GPS pins fail in multi-level garages and underground lots where coordinates miss the floor or landmark and signal drops.",
+      decision:
+        "Built an **offline-first SwiftUI and SwiftData** app saving photo, floor, section, spot, and landmark locally, using CoreLocation and MapKit only when online, in a Finglish UI.",
+      result:
+        "Shipped on **SibApp** with one-tap Apple Maps walking directions and **ParkedTests** unit coverage.",
+    },
     repoUrl: "https://github.com/AmirAbaris/Parked",
     liveUrl: "https://sibapp.com/applications/parked",
   },

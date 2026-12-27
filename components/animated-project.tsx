@@ -18,6 +18,7 @@ import {
 
 import { ClarityLadderList } from "@/components/clarity-ladder";
 import { MetricText } from "@/components/metric-text";
+import { ProjectStackIcons } from "@/components/project-stack-icons";
 import type { Project } from "@/lib/site-data";
 
 const projectIcons = [Code2Icon, CalendarDaysIcon, WandSparklesIcon, BotIcon];
@@ -72,8 +73,10 @@ export function AnimatedProject({
       <div id={contentId} className="portfolio-project-content" aria-hidden={!open} inert={!open}>
         <div className="portfolio-project-content-inner">
           <div className="portfolio-project-details">
-            <p className="portfolio-project-role"><MetricText>{project.role}</MetricText></p>
-            <p className="portfolio-project-stack" aria-label="Technology stack">{project.stack.join(" · ")}</p>
+            <div className="portfolio-project-meta">
+              <p className="portfolio-project-role"><MetricText>{project.role}</MetricText></p>
+              <ProjectStackIcons stack={project.stack} />
+            </div>
             <ClarityLadderList ladder={project.ladder} />
             <div className="portfolio-project-actions">
               <Link href={project.repoUrl} target="_blank" rel="noopener noreferrer" className="portfolio-project-source">

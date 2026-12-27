@@ -928,32 +928,60 @@
 
   .portfolio-clarity-row {
     display: grid;
-    grid-template-columns: 74px minmax(0, 1fr);
+    grid-template-columns: 18px minmax(0, 1fr);
     gap: 10px;
-    align-items: baseline;
+    align-items: start;
   }
 
-  .portfolio-clarity-label {
+  .portfolio-clarity-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 3px;
     color: var(--muted-foreground);
-    font-family: var(--font-geist-mono), monospace;
-    font-size: var(--type-caption);
-    line-height: 1.5;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+  }
+
+  .portfolio-clarity-icon.is-accent {
+    color: var(--brand-accent);
   }
 
   .portfolio-clarity-value {
     margin: 0;
     color: var(--muted-foreground);
     font-size: var(--type-ui);
-    line-height: 1.55;
+    line-height: 1.5;
   }
 
-  @media (max-width: 520px) {
-    .portfolio-clarity-row {
-      grid-template-columns: 1fr;
-      gap: 2px;
-    }
+  .portfolio-project-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 14px;
+  }
+
+  .portfolio-project-stack-icons {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .portfolio-project-tech-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border: 1px solid var(--border);
+    background: var(--secondary);
+    opacity: 0.85;
+    transition: opacity 80ms steps(2), border-color 80ms steps(2);
+  }
+
+  .portfolio-project-tech-icon:hover {
+    opacity: 1;
+    border-color: var(--border-strong);
   }
 
   .portfolio-project-content {

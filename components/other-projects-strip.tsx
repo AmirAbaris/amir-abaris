@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowUpRightIcon } from "lucide-react";
 
 import { ClarityLadderList } from "@/components/clarity-ladder";
+import { ProjectStackIcons } from "@/components/project-stack-icons";
 import type { Project } from "@/lib/site-data";
 
 export function OtherProjectsStrip({ projects }: { projects: Project[] }) {
@@ -76,9 +77,9 @@ export function OtherProjectsStrip({ projects }: { projects: Project[] }) {
             </div>
           </div>
           <ClarityLadderList ladder={activeProject.ladder} compact />
-          <p className="w-full font-mono text-type-caption leading-[1.4] text-muted-foreground">
-            {activeProject.stack.join(" · ")}
-          </p>
+          <div className="w-full pt-1">
+            <ProjectStackIcons stack={activeProject.stack} />
+          </div>
         </div>
       ) : null}
     </div>

@@ -108,11 +108,11 @@ export const projects: Project[] = [
     ],
     ladder: {
       problem:
-        "Engineers drill LeetCode to write code faster, but as AI agents write most of the code, judging diffs and catching subtle bugs has become the real skill gap.",
+        "Engineers drill LeetCode to write code, but with AI agents writing most code, catching bugs in diffs is the real skill gap.",
       decision:
-        "Built a **multi-step streaming Agent Coach** (Vercel AI SDK) that analyzes recurring blind spots, debriefs missed bugs, and generates targeted custom drills, paired with a **deterministic FastAPI grader** and **AES-256-GCM HttpOnly BYOK** across Gemini, OpenAI, and Anthropic (**$0** server LLM cost).",
+        "Built a **streaming Agent Coach** (blind-spot analysis, debriefs, custom drill generation) with a **deterministic FastAPI grader** and **AES-256-GCM BYOK** (**$0** server LLM cost).",
       result:
-        "Shipped live with **41 challenges** across **6 languages**, streaming coach and debrief drawers, per-user history isolation, and **85%+ test coverage**.",
+        "Live with **41 challenges** across **6 languages**, multi-provider BYOK (Gemini, OpenAI, Anthropic), and **85%+ test coverage**.",
     },
     repoUrl: "https://github.com/AmirAbaris/diffly",
     liveUrl: "https://diffly-sigma.vercel.app",
@@ -126,11 +126,11 @@ export const projects: Project[] = [
     stack: ["TypeScript", "Web Crypto API", "Next.js", "Hono", "Redis", "Cloudflare KV"],
     ladder: {
       problem:
-        "Parsing webhooks as JSON alters whitespace and key order, breaking HMAC signatures, while Node crypto fails on edge runtimes and naive checks consume the body stream.",
+        "JSON parsing breaks webhook HMAC signatures, Node crypto fails on Edge, and naive checks consume the body stream.",
       decision:
-        "Built on **crypto.subtle** with **req.clone().text()** raw hashing so req.bodyUsed stays false, constant-time compare, Redis/KV replay stores, and AI rules for coding agents.",
+        "Built on **crypto.subtle** with **req.clone()** raw hashing, constant-time compare, Redis/KV replay stores, and AI agent rules.",
       result:
-        "Published **@amirabaris/webhook-kit** on npm with **0 runtime dependencies**, a 3-line Next.js/Hono handler, and Node, Bun, Deno, and Cloudflare Workers support.",
+        "Published on **npm** with **0 dependencies**, a 3-line Next.js/Hono handler, and Node, Bun, Deno, and Workers support.",
     },
     repoUrl: "https://github.com/AmirAbaris/webhook-kit",
     liveUrl: "https://webhook-kit.vercel.app",
@@ -153,11 +153,11 @@ export const projects: Project[] = [
     ],
     ladder: {
       problem:
-        "Frontend teams stall when backend APIs are missing or unstable, and static JSON fixtures cannot test realistic status codes, latency, or shared demos.",
+        "Frontend teams stall without backend APIs, and static JSON fixtures cannot test real status codes or latency.",
       decision:
-        "Co-built a Project, Controller, and Endpoint workbench in a **3-person team**, owning tenant workspace routing, bilingual landing flows, CodeMirror JSON editing, and mock server start/stop controls.",
+        "Co-built a **3-person** mock API workbench, owning tenant workspace routing, CodeMirror JSON editing, and mock server controls.",
       result:
-        "Open-source workbench at **23+ GitHub stars** that lets frontend and QA teams call live mock endpoints without touching backend code.",
+        "Open-source at **23+ GitHub stars**, letting frontend and QA teams call live mock endpoints without backend code.",
     },
     repoUrl: "https://github.com/Bytepute/endpointForge",
     liveUrl: "https://www.endpointforge.ir",

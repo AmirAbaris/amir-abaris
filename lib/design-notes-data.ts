@@ -1,3 +1,6 @@
+import { categoryLabelsFa, designNotesFa } from "@/lib/design-notes-data-fa";
+import type { NoteLocale } from "@/lib/note-locale";
+
 export type DesignNoteCategory =
   | "typography"
   | "layout"
@@ -52,8 +55,35 @@ const categoryLabels: Record<DesignNoteCategory, string> = {
   product: "Product",
 };
 
-export function getCategoryLabel(category: DesignNoteCategory) {
+export function getCategoryLabel(category: DesignNoteCategory, locale: NoteLocale = "en") {
+  if (locale === "fa") {
+    return categoryLabelsFa[category];
+  }
   return categoryLabels[category];
+}
+
+export function getLocalizedDesignNote(note: DesignNote, locale: NoteLocale): DesignNote {
+  if (locale !== "fa") {
+    return note;
+  }
+
+  const fa = designNotesFa[note.slug];
+  if (!fa) {
+    return note;
+  }
+
+  return {
+    ...note,
+    title: fa.title,
+    subtitle: fa.subtitle,
+    summary: fa.summary,
+    sections: fa.sections ?? note.sections,
+    images: note.images?.map((image) => ({
+      ...image,
+      caption: fa.imageCaptions?.[image.src] ?? image.caption,
+    })),
+    sourcesIntro: fa.sourcesIntro ?? note.sourcesIntro,
+  };
 }
 
 export const designNotes: DesignNote[] = [

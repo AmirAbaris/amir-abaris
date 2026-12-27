@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Vazirmatn } from "next/font/google";
 import localFont from "next/font/local";
+import { NoteLocaleProvider } from "@/components/note-locale-provider";
 import { getSiteUrl, seoConfig } from "@/lib/seo";
 import "./globals.css";
 import { cn } from "@/lib/utils";
@@ -19,6 +20,12 @@ const geistPixel = localFont({
   src: "./fonts/geist-pixel.woff2",
   variable: "--font-pixel",
   weight: "400",
+  display: "swap",
+});
+
+const vazirmatn = Vazirmatn({
+  subsets: ["arabic", "latin"],
+  variable: "--font-vazirmatn",
   display: "swap",
 });
 
@@ -86,12 +93,20 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={cn("dark font-sans", geist.variable, geistMono.variable, geistPixel.variable)}
+      className={cn(
+        "dark font-sans",
+        geist.variable,
+        geistMono.variable,
+        geistPixel.variable,
+        vazirmatn.variable,
+      )}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">
+        <NoteLocaleProvider>{children}</NoteLocaleProvider>
+      </body>
     </html>
   );
 }

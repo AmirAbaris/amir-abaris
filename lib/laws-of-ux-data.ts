@@ -1,3 +1,6 @@
+import { uxLawGroupsFa, uxLawsFa } from "@/lib/laws-of-ux-data-fa";
+import type { NoteLocale } from "@/lib/note-locale";
+
 export type LawGroupId =
   | "perception"
   | "decisions"
@@ -292,6 +295,38 @@ export const uxLaws: UxLaw[] = [
   },
 ];
 
-export function getLawsByGroup(group: LawGroupId): UxLaw[] {
-  return uxLaws.filter((law) => law.group === group);
+export function getLawsByGroup(group: LawGroupId, locale: NoteLocale = "en"): UxLaw[] {
+  const list = uxLaws.filter((law) => law.group === group);
+  if (locale !== "fa") {
+    return list;
+  }
+
+  return list.map((law) => {
+    const fa = uxLawsFa[law.id];
+    return fa
+      ? {
+          ...law,
+          name: fa.name,
+          explanation: fa.explanation,
+          example: fa.example,
+        }
+      : law;
+  });
+}
+
+export function getLocalizedLawGroups(locale: NoteLocale = "en"): UxLawGroup[] {
+  if (locale !== "fa") {
+    return uxLawGroups;
+  }
+
+  return uxLawGroups.map((group) => {
+    const fa = uxLawGroupsFa[group.id];
+    return fa
+      ? {
+          ...group,
+          title: fa.title,
+          description: fa.description,
+        }
+      : group;
+  });
 }

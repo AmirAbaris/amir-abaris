@@ -10,6 +10,7 @@
   --font-sans: var(--font-sans);
   --font-mono: var(--font-geist-mono);
   --font-pixel: var(--font-pixel);
+  --font-persian: var(--font-vazirmatn);
   --font-display: var(--font-pixel);
   --font-heading: var(--font-pixel);
   --text-type-caption: var(--type-caption);
@@ -1167,7 +1168,7 @@
     position: relative;
     aspect-ratio: 16 / 10;
     overflow: hidden;
-    border-right: 1px solid var(--border);
+    border-inline-end: 1px solid var(--border);
     background: var(--muted);
   }
 
@@ -1290,6 +1291,240 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 12px;
+  }
+
+  .portfolio-lang-switch {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--border);
+    border-radius: 0px;
+    background: var(--card);
+    box-shadow: 2px 2px 0px var(--pixel-shadow);
+    direction: ltr;
+  }
+
+  .portfolio-lang-switch-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 26px;
+    min-width: 34px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 0px;
+    background: transparent;
+    color: var(--muted-foreground);
+    font-family: var(--font-pixel), var(--font-geist-mono), monospace;
+    font-size: var(--type-caption);
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    line-height: 1;
+    transition: background-color 80ms steps(2), color 80ms steps(2);
+  }
+
+  .portfolio-lang-switch-btn[data-lang="fa"] {
+    font-family: var(--font-vazirmatn), "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+
+  .portfolio-lang-switch-btn + .portfolio-lang-switch-btn {
+    border-left: 1px solid var(--border);
+  }
+
+  .portfolio-lang-switch-btn:hover {
+    color: var(--foreground);
+    background: var(--muted);
+  }
+
+  .portfolio-lang-switch-btn[aria-pressed="true"] {
+    background: var(--foreground);
+    color: var(--background);
+  }
+
+  .portfolio-lang-switch-btn:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
+  }
+
+  /* Persian (RTL) typography system for notes */
+  .note-locale-fa {
+    font-family: var(--font-vazirmatn), "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+    letter-spacing: 0;
+    font-feature-settings: normal;
+  }
+
+  .note-locale-fa .font-pixel {
+    font-family: var(--font-vazirmatn), "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+
+  .note-locale-fa .portfolio-quiet-link {
+    font-family: var(--font-vazirmatn), "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 1.5;
+  }
+
+  .note-locale-fa .portfolio-section-heading h2 {
+    font-family: var(--font-vazirmatn), "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1.45;
+  }
+
+  .note-locale-fa .portfolio-note-section-lead {
+    font-size: 0.96875rem;
+    line-height: 1.8;
+    letter-spacing: 0;
+  }
+
+  .note-locale-fa .portfolio-note-tag {
+    font-family: var(--font-vazirmatn), "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.5;
+    text-transform: none;
+  }
+
+  .note-locale-fa .portfolio-note-card-title {
+    font-size: 1.03125rem;
+    font-weight: 600;
+    line-height: 1.55;
+    letter-spacing: 0;
+  }
+
+  .note-locale-fa .portfolio-note-card-summary {
+    font-size: 0.90625rem;
+    line-height: 1.75;
+    letter-spacing: 0;
+  }
+
+  .note-locale-fa .portfolio-note-title {
+    font-family: var(--font-vazirmatn), "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+    font-size: clamp(1.625rem, 4vw, 2rem);
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1.45;
+  }
+
+  .note-locale-fa .portfolio-note-lead {
+    font-size: 1.0625rem;
+    line-height: 1.85;
+    letter-spacing: 0;
+  }
+
+  .note-locale-fa .portfolio-note-block-heading,
+  .note-locale-fa .portfolio-law-group-title {
+    font-family: var(--font-vazirmatn), "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1.5;
+  }
+
+  .note-locale-fa .portfolio-note-prose,
+  .note-locale-fa .portfolio-note-list {
+    font-size: 1.03125rem;
+    line-height: 1.9;
+    letter-spacing: 0;
+  }
+
+  .note-locale-fa .portfolio-note-list {
+    gap: 12px;
+    padding-inline-start: 1.35rem;
+  }
+
+  .note-locale-fa .portfolio-note-sources-intro {
+    font-size: 0.9375rem;
+    line-height: 1.75;
+  }
+
+  .note-locale-fa .portfolio-note-external-link {
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    letter-spacing: 0;
+  }
+
+  .note-locale-fa .portfolio-note-caption {
+    font-family: var(--font-vazirmatn), "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+    font-size: 0.8125rem;
+    line-height: 1.65;
+    letter-spacing: 0;
+  }
+
+  .note-locale-fa .portfolio-note-rule dt {
+    font-family: var(--font-vazirmatn), "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.55;
+  }
+
+  .note-locale-fa .portfolio-note-rule dd {
+    font-size: 0.9375rem;
+    line-height: 1.75;
+    letter-spacing: 0;
+  }
+
+  .note-locale-fa .portfolio-law-group-count {
+    font-family: var(--font-vazirmatn), "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+
+  .note-locale-fa .portfolio-law-group-desc {
+    font-size: 0.9375rem;
+    line-height: 1.75;
+    letter-spacing: 0;
+  }
+
+  .note-locale-fa .portfolio-law-name {
+    font-size: 1.03125rem;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0;
+  }
+
+  .note-locale-fa .portfolio-law-explanation {
+    font-size: 0.90625rem;
+    line-height: 1.75;
+    letter-spacing: 0;
+  }
+
+  .note-locale-fa .portfolio-law-example {
+    font-family: var(--font-vazirmatn), "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+    font-size: 0.8125rem;
+    line-height: 1.65;
+    letter-spacing: 0;
+  }
+
+  .note-locale-fa time {
+    font-family: var(--font-vazirmatn), "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+    letter-spacing: 0;
+  }
+
+  .note-locale-fa code {
+    direction: ltr;
+    unicode-bidi: isolate;
+    font-family: var(--font-geist-mono), monospace;
+  }
+
+  .note-locale-fa .portfolio-rtl-flip {
+    transform: scaleX(-1);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .note-locale-fa .portfolio-note-card-link:hover .portfolio-note-card-arrow {
+      transform: scaleX(-1) translate(2px, -2px);
+    }
   }
 
   .portfolio-note-article {
@@ -1358,7 +1593,7 @@
     display: flex;
     flex-direction: column;
     gap: 10px;
-    padding-left: 1.1rem;
+    padding-inline-start: 1.2rem;
     max-width: 65ch;
     font-size: var(--type-body);
     line-height: 1.6;
@@ -1947,7 +2182,7 @@
   }
   .portfolio-note-card-cover {
     aspect-ratio: 16 / 9;
-    border-right: 0;
+    border-inline-end: 0;
     border-bottom: 1px solid var(--border);
   }
   .portfolio-note-card-body {

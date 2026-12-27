@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useNoteLocale } from "@/components/note-locale-provider";
 import {
   ArrowRight,
   Check,
@@ -198,6 +199,53 @@ const CRAFT_RULES: CraftRule[] = [
   },
 ];
 
+const CRAFT_RULES_FA: CraftRule[] = [
+  {
+    term: "شکستن خطوط",
+    spec: "برای تیترها text-wrap: balance و برای متن بدنه text-wrap: pretty بگذار تا تک‌کلمه‌های سرگردان حذف شوند.",
+  },
+  {
+    term: "شعاع‌های هم‌مرکز",
+    spec: "شعاع بیرونی برابر است با شعاع درونی به علاوه‌ی فاصله‌ی داخلی (padding) تا هر دو قوس یک مرکز مشترک داشته باشند.",
+  },
+  {
+    term: "تبدیل نرم آیکون",
+    spec: "آیکون‌ها را با ترکیب opacity، کوچک‌شدن به 0.65 و blur(4px) در ۲۴۰ میلی‌ثانیه به هم تبدیل کن.",
+  },
+  {
+    term: "رندر شفاف متن",
+    spec: "کلاس antialiased را روی body فعال کن تا ضخامت حروف در نمایشگرهای با تراکم بالا یکدست بماند.",
+  },
+  {
+    term: "اعداد هم‌عرض",
+    spec: "روی شمارنده‌های زنده، تایمرها و ستون‌های عددی از font-variant-numeric: tabular-nums استفاده کن.",
+  },
+  {
+    term: "انیمیشن قابل توقف",
+    spec: "ترنزیشن‌های CSS را به کی‌فریم ترجیح بده تا حرکت کاربر در میانه‌ی راه بدون پرش جهت عوض کند.",
+  },
+  {
+    term: "ورود پلکانی",
+    spec: "ورود عناصر را با تأخیر پلکانی، کمی جابه‌جایی عمودی و محوشدگی ملایم بشکن تا حس سبکی بدهد.",
+  },
+  {
+    term: "خروج ظریف",
+    spec: "به‌جای بیرون کشیدن کامل پنل، حدود ۶۵ درصد حرکتش بده و هم‌زمان محوش کن تا خروج سنگین به نظر نرسد.",
+  },
+  {
+    term: "تراز بصری",
+    spec: "شکل‌های نامتقارن مثل مثلث پخش یا ستاره را چند پیکسل به صورت بصری جابه‌جا کن تا در چشم واقعاً وسط بنشینند.",
+  },
+  {
+    term: "سایه به‌جای کادر",
+    spec: "به‌جای خط دور یک‌پیکسلی تخت، از سایه‌ی چندلایه‌ی نیمه‌شفاف استفاده کن تا روی هر پس‌زمینه‌ای طبیعی بنشیند.",
+  },
+  {
+    term: "خط دور داخلی تصویر",
+    spec: "یک خط دور نیمه‌شفاف داخلی ۱ پیکسلی روی تصاویر بگذار تا لبه‌های هم‌رنگ پس‌زمینه در صفحه محو نشوند.",
+  },
+];
+
 const toggleButtonBase =
   "border px-2.5 py-1 font-mono text-[11px] leading-[1.2] tabular-nums transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
@@ -280,13 +328,14 @@ function CheckboxControl({
 
 function CodeBlock({ code }: { code: string }) {
   return (
-    <pre className="mt-3 overflow-x-auto border border-border bg-background px-3.5 py-3 font-mono text-[11px] leading-[1.6] text-foreground">
+    <pre dir="ltr" className="mt-3 overflow-x-auto border border-border bg-background px-3.5 py-3 font-mono text-[11px] leading-[1.6] text-foreground">
       <code>{code}</code>
     </pre>
   );
 }
 
 export function InterfaceDetailsSection() {
+  const { isFa } = useNoteLocale();
   // 1. Text wrapping
   const [wrapMode, setWrapMode] = useState<WrapMode>("balance-pretty");
   const [wrapWidth, setWrapWidth] = useState(260);
@@ -447,9 +496,9 @@ export function InterfaceDetailsSection() {
       <section className="portfolio-note-block" aria-labelledby="detail-text-wrap">
         <div className="portfolio-note-block-heading-row">
           <h2 id="detail-text-wrap" className="portfolio-note-block-heading text-balance">
-            1. Text wrapping
+            {isFa ? "۱. شکستن خطوط متن" : "1. Text wrapping"}
           </h2>
-          <div className="flex flex-wrap gap-1" role="group" aria-label="Text wrap preset">
+          <div dir="ltr" className="flex flex-wrap gap-1" role="group" aria-label="Text wrap preset">
             {WRAP_MODE_PRESETS.map((preset) => (
               <button
                 key={preset.id}
@@ -464,11 +513,20 @@ export function InterfaceDetailsSection() {
           </div>
         </div>
         <p className="portfolio-note-prose">
-          Default wrapping fills the first line greedily and leaves awkward single-word orphans. Pair{" "}
-          <code>text-wrap: balance</code> on headings with <code>text-wrap: pretty</code> on body copy for even rhythm.
+          {isFa ? (
+            <>
+              شکستن پیش‌فرض مرورگر خط اول را تا آخر پر می‌کند و تک‌کلمه‌های سرگردان در خط آخر می‌گذارد. ترکیب{" "}
+              <code>text-wrap: balance</code> روی تیترها با <code>text-wrap: pretty</code> روی متن بدنه، ریتم متعادلی می‌سازد.
+            </>
+          ) : (
+            <>
+              Default wrapping fills the first line greedily and leaves awkward single-word orphans. Pair{" "}
+              <code>text-wrap: balance</code> on headings with <code>text-wrap: pretty</code> on body copy for even rhythm.
+            </>
+          )}
         </p>
 
-        <div className="mt-4 border border-border bg-card">
+        <div dir="ltr" className="mt-4 border border-border bg-card">
           <div className="grid grid-cols-1 divide-y divide-border sm:grid-cols-2 sm:divide-x sm:divide-y-0">
             {/* Left: Default */}
             <div className="flex flex-col">
@@ -566,21 +624,30 @@ export function InterfaceDetailsSection() {
       <section className="portfolio-note-block" aria-labelledby="detail-concentric-radius">
         <div className="portfolio-note-block-heading-row">
           <h2 id="detail-concentric-radius" className="portfolio-note-block-heading text-balance">
-            2. Concentric border radius
+            {isFa ? "۲. شعاع گوشه‌های هم‌مرکز" : "2. Concentric border radius"}
           </h2>
           <CheckboxControl
             checked={showRadiusValues}
             onChange={setShowRadiusValues}
-            label="Show values"
+            label={isFa ? "نمایش مقادیر" : "Show values"}
           />
         </div>
         <p className="portfolio-note-prose">
-          Nested rounded corners look pinched when they share the same radius. Set the outer radius to{" "}
-          <code>inner radius + padding</code> so both arcs share the same center point.
+          {isFa ? (
+            <>
+              گوشه‌های گرد تو در تو وقتی شعاع یکسان دارند، جمع و ناهماهنگ دیده می‌شوند. شعاع بیرونی را برابر با{" "}
+              <code>inner radius + padding</code> بگذار تا هر دو قوس مرکز مشترک داشته باشند.
+            </>
+          ) : (
+            <>
+              Nested rounded corners look pinched when they share the same radius. Set the outer radius to{" "}
+              <code>inner radius + padding</code> so both arcs share the same center point.
+            </>
+          )}
         </p>
 
         {/* Demo A: Mismatched vs Concentric */}
-        <div className="mt-4 border border-border bg-card">
+        <div dir="ltr" className="mt-4 border border-border bg-card">
           <div className="grid grid-cols-2 divide-x divide-border">
             {/* Left: Mismatched (12px / 12px) */}
             <div className="flex min-h-[196px] items-center justify-center p-6">
@@ -793,16 +860,27 @@ export function InterfaceDetailsSection() {
       <section className="portfolio-note-block" aria-labelledby="detail-icon-morph">
         <div className="portfolio-note-block-heading-row">
           <h2 id="detail-icon-morph" className="portfolio-note-block-heading text-balance">
-            3. Contextual icon morph
+            {isFa ? "۳. تبدیل نرم آیکون در تغییر وضعیت" : "3. Contextual icon morph"}
           </h2>
-          <span className="font-mono text-[11px] text-muted-foreground">Click either icon</span>
+          <span className={isFa ? "text-[12px] text-muted-foreground" : "font-mono text-[11px] text-muted-foreground"}>
+            {isFa ? "روی هر آیکون کلیک کن" : "Click either icon"}
+          </span>
         </div>
         <p className="portfolio-note-prose">
-          Swapping icons instantly feels abrupt. Layering <code>opacity</code>, <code>scale</code>, and a subtle{" "}
-          <code>blur</code> turns a hard cut into one continuous morph.
+          {isFa ? (
+            <>
+              عوض کردن ناگهانی دو آیکون خشک و بریده به نظر می‌رسد. ترکیب لایه‌ای <code>opacity</code>، <code>scale</code> و کمی{" "}
+              <code>blur</code> یک برش سخت را به یک تبدیل پیوسته عوض می‌کند.
+            </>
+          ) : (
+            <>
+              Swapping icons instantly feels abrupt. Layering <code>opacity</code>, <code>scale</code>, and a subtle{" "}
+              <code>blur</code> turns a hard cut into one continuous morph.
+            </>
+          )}
         </p>
 
-        <div className="mt-4 border border-border bg-card">
+        <div dir="ltr" className="mt-4 border border-border bg-card">
           <div className="grid grid-cols-2 divide-x divide-border">
             {/* Left: No animation */}
             <div className="flex min-h-[144px] items-center justify-center p-6">
@@ -891,9 +969,9 @@ export function InterfaceDetailsSection() {
       <section className="portfolio-note-block" aria-labelledby="detail-font-smoothing">
         <div className="portfolio-note-block-heading-row">
           <h2 id="detail-font-smoothing" className="portfolio-note-block-heading text-balance">
-            4. Crisp text rendering
+            {isFa ? "۴. رندر شفاف و یکدست متن" : "4. Crisp text rendering"}
           </h2>
-          <div className="flex gap-1" role="group" aria-label="Preview surface">
+          <div dir="ltr" className="flex gap-1" role="group" aria-label="Preview surface">
             {(["light", "dark"] as const).map((tone) => (
               <button
                 key={tone}
@@ -908,11 +986,20 @@ export function InterfaceDetailsSection() {
           </div>
         </div>
         <p className="portfolio-note-prose">
-          Subpixel rendering can make light-on-dark and high-DPI sans-serif strokes look heavier than intended. Enabling{" "}
-          <code>antialiased</code> on <code>&lt;body&gt;</code> keeps stroke weight even and crisp.
+          {isFa ? (
+            <>
+              رندر زیرپیکسلی می‌تواند متن روشن روی پس‌زمینه‌ی تیره و فونت‌های بدون دندانه را ضخیم‌تر از حد واقعی نشان دهد. فعال کردن{" "}
+              <code>antialiased</code> روی <code>&lt;body&gt;</code> ضخامت خطوط را یکنواخت و شفاف نگه می‌دارد.
+            </>
+          ) : (
+            <>
+              Subpixel rendering can make light-on-dark and high-DPI sans-serif strokes look heavier than intended. Enabling{" "}
+              <code>antialiased</code> on <code>&lt;body&gt;</code> keeps stroke weight even and crisp.
+            </>
+          )}
         </p>
 
-        <div className="mt-4 border border-border bg-card">
+        <div dir="ltr" className="mt-4 border border-border bg-card">
           <div
             className={
               renderSurface === "dark"
@@ -957,9 +1044,9 @@ export function InterfaceDetailsSection() {
       <section className="portfolio-note-block" aria-labelledby="detail-tabular-nums">
         <div className="portfolio-note-block-heading-row">
           <h2 id="detail-tabular-nums" className="portfolio-note-block-heading text-balance">
-            5. Tabular numbers
+            {isFa ? "۵. اعداد هم‌عرض (جدولی)" : "5. Tabular numbers"}
           </h2>
-          <div className="flex items-center gap-1.5">
+          <div dir="ltr" className="flex items-center gap-1.5">
             <button
               type="button"
               onClick={() =>
@@ -990,11 +1077,20 @@ export function InterfaceDetailsSection() {
           </div>
         </div>
         <p className="portfolio-note-prose">
-          Proportional digits vary in width, causing live counters and prices to jitter horizontally.{" "}
-          <code>tabular-nums</code> gives every digit the exact same advance width.
+          {isFa ? (
+            <>
+              اعداد متناسب عرض یکسانی ندارند و باعث می‌شوند شمارنده‌های زنده و قیمت‌ها مدام به چپ و راست بلرزند. ویژگی{" "}
+              <code>tabular-nums</code> به همه‌ی ارقام عرض دقیقاً برابر می‌دهد.
+            </>
+          ) : (
+            <>
+              Proportional digits vary in width, causing live counters and prices to jitter horizontally.{" "}
+              <code>tabular-nums</code> gives every digit the exact same advance width.
+            </>
+          )}
         </p>
 
-        <div className="mt-4 border border-border bg-card">
+        <div dir="ltr" className="mt-4 border border-border bg-card">
           <div className="grid grid-cols-2 divide-x divide-border">
             <div className="flex min-h-[144px] items-center justify-center p-6">
               <div
@@ -1020,19 +1116,20 @@ export function InterfaceDetailsSection() {
       <section className="portfolio-note-block" aria-labelledby="detail-interruptible">
         <div className="portfolio-note-block-heading-row">
           <h2 id="detail-interruptible" className="portfolio-note-block-heading text-balance">
-            6. Interruptible animations
+            {isFa ? "۶. انیمیشن‌های قابل توقف" : "6. Interruptible animations"}
           </h2>
-          <span className="font-mono text-[11px] text-muted-foreground">
-            Click rapidly mid-flight
+          <span className={isFa ? "text-[12px] text-muted-foreground" : "font-mono text-[11px] text-muted-foreground"}>
+            {isFa ? "وسط حرکت تندتند کلیک کن" : "Click rapidly mid-flight"}
           </span>
         </div>
         <p className="portfolio-note-prose">
-          Keyframe timelines play from fixed start and end states, so triggering them mid-flight causes harsh snaps. CSS
-          transitions always interpolate from the element&apos;s current computed position.
+          {isFa
+            ? "انیمیشن‌های کی‌فریم بین دو نقطه‌ی ثابت شروع و پایان حرکت می‌کنند، بنابراین اجرای دوباره وسط حرکت باعث پرش تند می‌شود. ترنزیشن‌های CSS همیشه از موقعیت فعلی عنصر ادامه می‌دهند."
+            : "Keyframe timelines play from fixed start and end states, so triggering them mid-flight causes harsh snaps. CSS transitions always interpolate from the element's current computed position."}
         </p>
 
         {/* Demo A: Rotate */}
-        <div className="mt-4 border border-border bg-card">
+        <div dir="ltr" className="mt-4 border border-border bg-card">
           <div className="flex items-center justify-between border-b border-dashed border-border bg-background px-3.5 py-2">
             <span className="font-mono text-[11px] text-muted-foreground">A · Rotate</span>
             <button type="button" onClick={handleRotate} className={getToggleClass(false)}>
@@ -1075,7 +1172,7 @@ export function InterfaceDetailsSection() {
         </div>
 
         {/* Demo B: Dropdown Menu */}
-        <div className="mt-4 border border-border bg-card">
+        <div dir="ltr" className="mt-4 border border-border bg-card">
           <div className="flex items-center justify-between border-b border-dashed border-border bg-background px-3.5 py-2">
             <span className="font-mono text-[11px] text-muted-foreground">B · Dropdown Menu</span>
             <div className="flex gap-1" role="group" aria-label="Dropdown speed">
@@ -1172,7 +1269,7 @@ export function InterfaceDetailsSection() {
         </div>
 
         {/* Demo C: Horizontal sliding squares */}
-        <div className="mt-4 border border-border bg-card">
+        <div dir="ltr" className="mt-4 border border-border bg-card">
           <div className="flex items-center justify-between border-b border-dashed border-border bg-background px-3.5 py-2">
             <span className="font-mono text-[11px] text-muted-foreground">
               C · Mid-flight reversal
@@ -1230,7 +1327,7 @@ export function InterfaceDetailsSection() {
         </div>
 
         {/* Demo D: Wireframe app windows with sliding sidebar */}
-        <div className="mt-4 border border-border bg-card">
+        <div dir="ltr" className="mt-4 border border-border bg-card">
           <div className="flex items-center justify-between border-b border-dashed border-border bg-background px-3.5 py-2">
             <span className="font-mono text-[11px] text-muted-foreground">
               D · Inspector drawer
@@ -1320,15 +1417,24 @@ export function InterfaceDetailsSection() {
       <section className="portfolio-note-block" aria-labelledby="detail-stagger">
         <div className="portfolio-note-block-heading-row">
           <h2 id="detail-stagger" className="portfolio-note-block-heading text-balance">
-            7. Split and stagger entering elements
+            {isFa ? "۷. شکستن و ورود پلکانی عناصر" : "7. Split and stagger entering elements"}
           </h2>
         </div>
         <p className="portfolio-note-prose">
-          Revealing an entire card at once feels heavy. Breaking the entrance into tiers—or individual words and
-          controls—with small <code>--stagger</code> offsets creates clarity and momentum.
+          {isFa ? (
+            <>
+              ظاهر شدن یکجای یک کارت حس سنگینی دارد. شکستن ورود به چند لایه یا کلمه‌ها و کنترل‌های جداگانه با تأخیرهای کوچک{" "}
+              <code>--stagger</code> وضوح و ریتم می‌سازد.
+            </>
+          ) : (
+            <>
+              Revealing an entire card at once feels heavy. Breaking the entrance into tiers—or individual words and
+              controls—with small <code>--stagger</code> offsets creates clarity and momentum.
+            </>
+          )}
         </p>
 
-        <div className="mt-4 border border-border bg-card">
+        <div dir="ltr" className="mt-4 border border-border bg-card">
           <div
             key={`stagger-${staggerMode}-${staggerReplayKey}`}
             className="flex min-h-[224px] flex-col items-start justify-center px-7 py-8 sm:px-10"
@@ -1462,22 +1568,30 @@ export function InterfaceDetailsSection() {
       <section className="portfolio-note-block" aria-labelledby="detail-subtle-exit">
         <div className="portfolio-note-block-heading-row">
           <h2 id="detail-subtle-exit" className="portfolio-note-block-heading text-balance">
-            8. Make exit animations subtle
+            {isFa ? "۸. انیمیشن خروج را ظریف نگه دار" : "8. Make exit animations subtle"}
           </h2>
           <button
             type="button"
             onClick={() => setExitOpen((v) => !v)}
             className={getToggleClass(false)}
           >
-            Animate
+            {isFa ? "اجرا" : "Animate"}
           </button>
         </div>
         <p className="portfolio-note-prose">
-          Sliding a panel 100% off-screen makes exits feel slow and theatrical. Stop around <code>-65%</code> while
-          fading opacity and adding a touch of blur so dismissed surfaces vanish effortlessly.
+          {isFa ? (
+            <>
+              بیرون کشیدن ۱۰۰ درصدی یک پنل از صفحه، خروج را کند و نمایشی می‌کند. حدود <code>-65%</code> متوقفش کن و هم‌زمان با کم کردن شفافیت و کمی محوشدگی بگذار بی‌دردسر ناپدید شود.
+            </>
+          ) : (
+            <>
+              Sliding a panel 100% off-screen makes exits feel slow and theatrical. Stop around <code>-65%</code> while
+              fading opacity and adding a touch of blur so dismissed surfaces vanish effortlessly.
+            </>
+          )}
         </p>
 
-        <div className="mt-4 border border-border bg-card">
+        <div dir="ltr" className="mt-4 border border-border bg-card">
           <div className="grid grid-cols-1 divide-y divide-border sm:grid-cols-2 sm:divide-x sm:divide-y-0">
             {/* Left: Full exit */}
             <div className="relative h-44 overflow-hidden bg-background p-3">
@@ -1539,16 +1653,17 @@ export function InterfaceDetailsSection() {
       <section className="portfolio-note-block" aria-labelledby="detail-optical-alignment">
         <div className="portfolio-note-block-heading-row">
           <h2 id="detail-optical-alignment" className="portfolio-note-block-heading text-balance">
-            9. Align optically, not geometrically
+            {isFa ? "۹. تراز بصری، نه هندسی" : "9. Align optically, not geometrically"}
           </h2>
         </div>
         <p className="portfolio-note-prose">
-          Asymmetric shapes like arrows, play triangles, and five-pointed stars carry uneven visual weight. Small
-          optical nudges make them feel truly centered to the human eye.
+          {isFa
+            ? "شکل‌های نامتقارن مثل فلش‌ها، مثلث پخش و ستاره‌های پنج‌پر وزن بصری نابرابری دارند. جابه‌جایی‌های کوچک بصری باعث می‌شوند به چشم انسان واقعاً در مرکز قرار بگیرند."
+            : "Asymmetric shapes like arrows, play triangles, and five-pointed stars carry uneven visual weight. Small optical nudges make them feel truly centered to the human eye."}
         </p>
 
         {/* Demo A: Button padding */}
-        <div className="mt-4 border border-border bg-card">
+        <div dir="ltr" className="mt-4 border border-border bg-card">
           <div className="flex items-center justify-between border-b border-dashed border-border bg-background px-3.5 py-2">
             <span className="font-mono text-[11px] text-muted-foreground">A · Button padding</span>
             <CheckboxControl
@@ -1632,7 +1747,7 @@ export function InterfaceDetailsSection() {
         </div>
 
         {/* Demo B: Interactive Play <-> Pause circle */}
-        <div className="mt-4 border border-border bg-card">
+        <div dir="ltr" className="mt-4 border border-border bg-card">
           <div className="flex items-center justify-between border-b border-dashed border-border bg-background px-3.5 py-2">
             <span className="font-mono text-[11px] text-muted-foreground">
               B · Play / Pause (click to toggle)
@@ -1718,7 +1833,7 @@ export function InterfaceDetailsSection() {
         </div>
 
         {/* Demo C: 5-pointed Star in rounded square */}
-        <div className="mt-4 border border-border bg-card">
+        <div dir="ltr" className="mt-4 border border-border bg-card">
           <div className="flex items-center justify-between border-b border-dashed border-border bg-background px-3.5 py-2">
             <span className="font-mono text-[11px] text-muted-foreground">C · Star tile</span>
             <CheckboxControl
@@ -1780,16 +1895,25 @@ export function InterfaceDetailsSection() {
       <section className="portfolio-note-block" aria-labelledby="detail-shadows-borders">
         <div className="portfolio-note-block-heading-row">
           <h2 id="detail-shadows-borders" className="portfolio-note-block-heading text-balance">
-            10. Shadows instead of borders
+            {isFa ? "۱۰. سایه به جای خط دور" : "10. Shadows instead of borders"}
           </h2>
         </div>
         <p className="portfolio-note-prose">
-          Opaque 1px borders look flat and clash on tinted or colorful surfaces. A multi-layered translucent{" "}
-          <code>box-shadow</code> blends naturally with whatever sits behind it.
+          {isFa ? (
+            <>
+              کادرهای یک‌پیکسلی مات روی پس‌زمینه‌های رنگی تخت و ناهماهنگ به نظر می‌رسند. یک{" "}
+              <code>box-shadow</code> چندلایه‌ی نیمه‌شفاف به شکل طبیعی با هر سطحی که زیرش باشد ترکیب می‌شود.
+            </>
+          ) : (
+            <>
+              Opaque 1px borders look flat and clash on tinted or colorful surfaces. A multi-layered translucent{" "}
+              <code>box-shadow</code> blends naturally with whatever sits behind it.
+            </>
+          )}
         </p>
 
         {/* Demo A: Interactive buttons */}
-        <div className="mt-4 border border-border bg-card">
+        <div dir="ltr" className="mt-4 border border-border bg-card">
           <div
             className={
               showTintedBg
@@ -1878,16 +2002,17 @@ export function InterfaceDetailsSection() {
       <section className="portfolio-note-block" aria-labelledby="detail-inset-outline">
         <div className="portfolio-note-block-heading-row">
           <h2 id="detail-inset-outline" className="portfolio-note-block-heading text-balance">
-            11. Add an outline to images
+            {isFa ? "۱۱. خط دور ظریف برای تصاویر" : "11. Add an outline to images"}
           </h2>
         </div>
         <p className="portfolio-note-prose">
-          Images whose edges match the page background melt into the canvas. A subtle 1px translucent inset outline
-          anchors every corner without changing layout dimensions.
+          {isFa
+            ? "تصاویری که لبه‌شان هم‌رنگ پس‌زمینه‌ی صفحه است، در بوم گم می‌شوند. یک خط دور داخلی ۱ پیکسلی نیمه‌شفاف همه‌ی گوشه‌ها را بدون تغییر ابعاد چیدمان محکم نگه می‌دارد."
+            : "Images whose edges match the page background melt into the canvas. A subtle 1px translucent inset outline anchors every corner without changing layout dimensions."}
         </p>
 
         {/* Demo A: Standalone dark-edged artwork */}
-        <div className="mt-4 border border-border bg-card">
+        <div dir="ltr" className="mt-4 border border-border bg-card">
           <div className="flex min-h-[224px] items-center justify-center bg-background p-6">
             <div
               className={
@@ -1941,7 +2066,7 @@ export function InterfaceDetailsSection() {
         />
 
         {/* Demo B: 8-step dark-to-light spectrum bar */}
-        <div className="mt-4 border border-border bg-card">
+        <div dir="ltr" className="mt-4 border border-border bg-card">
           <div className="flex min-h-[196px] items-center justify-center bg-background p-6">
             <div
               className={
@@ -1972,11 +2097,11 @@ export function InterfaceDetailsSection() {
       <section className="portfolio-note-block" aria-labelledby="detail-quick-reference">
         <div className="portfolio-note-block-heading-row">
           <h2 id="detail-quick-reference" className="portfolio-note-block-heading text-balance">
-            12. Quick reference
+            {isFa ? "۱۲. مرجع سریع" : "12. Quick reference"}
           </h2>
         </div>
         <dl className="portfolio-note-rules">
-          {CRAFT_RULES.map((rule) => (
+          {(isFa ? CRAFT_RULES_FA : CRAFT_RULES).map((rule) => (
             <div key={rule.term} className="portfolio-note-rule">
               <dt>{rule.term}</dt>
               <dd>{rule.spec}</dd>

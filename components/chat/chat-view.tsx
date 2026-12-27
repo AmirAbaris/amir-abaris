@@ -90,7 +90,7 @@ export function ChatView() {
                 type="button"
                 variant="outline"
                 size="sm"
-                className="h-auto min-h-8 rounded-[var(--radius-control)] border-border bg-card px-3 py-1.5 font-sans text-type-caption font-medium text-muted-foreground transition-colors hover:border-[var(--border-strong)] hover:bg-muted hover:text-foreground"
+                className="h-auto min-h-8 rounded-full border-border bg-card px-3.5 py-1.5 font-sans text-type-caption font-medium text-muted-foreground shadow-[var(--shadow-xs)] transition-[background-color,border-color,color,transform] duration-150 hover:border-[var(--border-strong)] hover:bg-muted hover:text-foreground active:scale-[0.97]"
                 onClick={() => submit(prompt)}
               >
                 {prompt}

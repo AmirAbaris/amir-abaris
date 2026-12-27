@@ -46,7 +46,7 @@ export async function HomeView() {
         <CopyEmailButton email={profile.email} />
       </div>
 
-      <div className="mt-14 flex flex-col gap-12 sm:mt-16 sm:gap-14">
+      <div className="mt-14 flex flex-col gap-16 sm:mt-16 sm:gap-20">
         <ExperienceSection />
         <SkillsSection />
         <ProjectsSection />

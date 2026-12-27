@@ -1,17 +1,41 @@
 import type { Metadata, Viewport } from "next";
-import { Caveat, Geist, Geist_Mono, Vazirmatn } from "next/font/google";
+import {
+  Caveat,
+  Geist,
+  Geist_Mono,
+  Inter,
+  Source_Serif_4,
+  Vazirmatn,
+} from "next/font/google";
 import { getSiteUrl, seoConfig } from "@/lib/seo";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 
+const sourceSerif = Source_Serif_4({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-editorial",
+  display: "swap",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-ui",
+  display: "swap",
+});
+
 const geist = Geist({
   subsets: ["latin"],
   variable: "--font-sans",
+  display: "swap",
 });
 
 const geistMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-geist-mono",
+  display: "swap",
 });
 
 const vazirmatn = Vazirmatn({
@@ -26,7 +50,7 @@ const caveat = Caveat({
   variable: "--font-handwriting",
 });
 
-const themeInitScript = `(function(){try{if(localStorage.getItem("theme")==="light"){document.documentElement.classList.remove("dark");}}catch(e){}})();`;
+const themeInitScript = `(function(){try{if(localStorage.getItem("theme")==="dark"){document.documentElement.classList.add("dark");}}catch(e){}})();`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
@@ -76,8 +100,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#060606" },
-    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
+    { media: "(prefers-color-scheme: light)", color: "#faf9f6" },
+    { media: "(prefers-color-scheme: dark)", color: "#181716" },
   ],
 };
 
@@ -91,7 +115,9 @@ export default function RootLayout({
       lang="en"
       suppressHydrationWarning
       className={cn(
-        "dark font-sans",
+        "font-sans",
+        sourceSerif.variable,
+        inter.variable,
         geist.variable,
         geistMono.variable,
         vazirmatn.variable,

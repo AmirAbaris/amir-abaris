@@ -3,7 +3,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { BriefcaseBusinessIcon, ChevronDownIcon } from "lucide-react";
 
-import { ClarityLadderList } from "@/components/clarity-ladder";
+import { MetricText } from "@/components/metric-text";
 import { experiences } from "@/lib/site-data";
 
 export function ExperienceSection() {
@@ -111,7 +111,13 @@ export function ExperienceSection() {
                     </p>
                   </div>
                 </div>
-                <ClarityLadderList ladder={experience.ladder} />
+                <ul className="mt-2.5 flex max-w-[65ch] flex-col gap-1.5 pl-4 text-type-ui leading-[1.55] text-muted-foreground marker:text-foreground list-disc">
+                  {experience.achievements.map((achievement) => (
+                    <li key={achievement}>
+                      <MetricText>{achievement}</MetricText>
+                    </li>
+                  ))}
+                </ul>
               </article>
             ))}
           </div>

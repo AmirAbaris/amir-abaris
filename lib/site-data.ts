@@ -53,7 +53,7 @@ export const experiences: Experience[] = [
     location: "Karaj, Iran",
     duration: "Apr 2026 – Present",
     achievements: [
-      "Shipped **Diffly** live with **30+ code-review challenges**, deterministic defect scoring, stateless Gemini BYOK (**$0** server LLM cost), and **85%+ test coverage**.",
+      "Shipped **Diffly** live with **41 code-review challenges** across **6 languages**, deterministic defect scoring, stateless Gemini BYOK (**$0** server LLM cost), and **85%+ test coverage**.",
       "Published **@amirabaris/webhook-kit** on npm with **0 dependencies**, fixing raw-body HMAC failures across Node, Bun, Deno, and Edge via crypto.subtle and req.clone().",
       "Co-built **Endpoint Forge** (**23+ GitHub stars**) in a **3-person team**, owning tenant workspace routing, bilingual flows, and mock server controls.",
     ],
@@ -98,7 +98,7 @@ export const projects: Project[] = [
     year: "2026",
     role: "Independent build · Full-stack & AI",
     tier: "featured",
-    proofLabel: "Live · 30+ PRs",
+    proofLabel: "41 challenges · 6 languages",
     stack: [
       "Next.js",
       "TypeScript",
@@ -115,7 +115,7 @@ export const projects: Project[] = [
       decision:
         "Built a **deterministic evaluation engine** in FastAPI that scores flagged lines and critique keywords with a false-positive penalty, plus **stateless BYOK** (X-Gemini-Key) so custom PRs store no keys and cost **$0** to host.",
       result:
-        "Shipped live with **30+ curated challenges** across Python, TypeScript, Go, and Rust, side-by-side staff fix debriefs, and **85%+ test coverage**.",
+        "Shipped live with **41 challenges** across **6 languages**, side-by-side staff fix debriefs, and **85%+ test coverage**.",
     },
     repoUrl: "https://github.com/AmirAbaris/diffly",
     liveUrl: "https://diffly-sigma.vercel.app",

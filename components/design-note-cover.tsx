@@ -10,7 +10,7 @@ type DesignNoteCoverProps = {
   priority?: boolean;
 };
 
-const COVER_ASSET_VERSION = "v2";
+const COVER_ASSET_VERSION = "v3";
 
 function versionedCoverSrc(src: string) {
   return src.includes("?") ? `${src}&v=${COVER_ASSET_VERSION}` : `${src}?v=${COVER_ASSET_VERSION}`;

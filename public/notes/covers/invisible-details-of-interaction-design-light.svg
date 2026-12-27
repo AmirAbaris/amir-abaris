@@ -1,7 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
   <rect width="800" height="500" fill="#faf9f6"/>
   <line x1="80" y1="420" x2="720" y2="420" stroke="#e2dfd8" stroke-width="1"/>
-  <line x1="80" y1="420" x2="80" y2="80" stroke="#e6e3dc" stroke-width="1" stroke-dasharray="4 6"/>
   <text x="88" y="96" fill="#7d7770" font-family="ui-monospace, monospace" font-size="11" letter-spacing="0.1em">INTERACTION DESIGN · 6 RULES</text>
 
   <!-- Left motif: swipe momentum curve and gesture thresholds -->

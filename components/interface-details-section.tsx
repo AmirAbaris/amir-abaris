@@ -247,11 +247,11 @@ const CRAFT_RULES_FA: CraftRule[] = [
 ];
 
 const toggleButtonBase =
-  "border px-2.5 py-1 font-mono text-[11px] leading-[1.2] tabular-nums transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+  "rounded-full border px-3 py-1 font-sans text-type-caption font-medium leading-[1.2] tabular-nums shadow-[var(--shadow-xs)] transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
 function getToggleClass(active: boolean) {
   return active
-    ? `${toggleButtonBase} border-[var(--border-strong)] bg-foreground text-background`
+    ? `${toggleButtonBase} border-primary bg-primary text-primary-foreground`
     : `${toggleButtonBase} border-border bg-card text-muted-foreground hover:border-[var(--border-strong)] hover:text-foreground`;
 }
 

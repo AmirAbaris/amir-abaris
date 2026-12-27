@@ -90,7 +90,7 @@ export function ChatView() {
                 type="button"
                 variant="outline"
                 size="sm"
-                className="h-auto min-h-8 rounded-none border-border bg-card px-3 py-1.5 font-mono text-type-caption font-normal text-muted-foreground shadow-[2px_2px_0px_var(--pixel-shadow)] hover:text-foreground"
+                className="h-auto min-h-8 rounded-[var(--radius-control)] border-border bg-card px-3 py-1.5 font-sans text-type-caption font-medium text-muted-foreground transition-colors hover:border-[var(--border-strong)] hover:bg-muted hover:text-foreground"
                 onClick={() => submit(prompt)}
               >
                 {prompt}
@@ -130,7 +130,7 @@ export function ChatView() {
                               message.role === "user" ? "default" : "outline"
                             }
                           >
-                            <BubbleContent className="rounded-none px-3 py-2.5">
+                            <BubbleContent className="rounded-[var(--radius-surface)] px-3.5 py-2.5">
                               {message.role === "assistant" ? (
                                 <MessageMarkdown text={text} />
                               ) : (
@@ -196,7 +196,7 @@ export function ChatView() {
             submit(input);
           }}
         >
-          <InputGroup className="h-11 rounded-none">
+          <InputGroup className="h-11 rounded-[var(--radius-surface)]">
             <InputGroupInput
               placeholder="Ask me anything about my work…"
               aria-label="Ask about Amir's work"

@@ -263,7 +263,7 @@ export function EditorialHierarchySection() {
             : "An editorial page separates content into six distinct text roles. Each tier answers one reader question before the eye moves down."}
         </p>
 
-        <div dir="ltr" className="mt-4 border border-border bg-card p-5 sm:p-6">
+        <div dir="ltr" className="mt-4 overflow-hidden rounded-[var(--radius-surface)] border border-border bg-card shadow-[var(--shadow-sm)] p-5 sm:p-6">
           <div className="flex flex-col gap-3">
             <div
               className={
@@ -320,7 +320,7 @@ export function EditorialHierarchySection() {
               className={
                 showAnatomy
                   ? "border border-dashed border-muted-foreground/50 bg-background/70 p-2.5"
-                  : "border-b border-dashed border-border pb-3"
+                  : "border-b border-[var(--border-subtle)] pb-3"
               }
             >
               {showAnatomy ? (
@@ -381,8 +381,8 @@ export function EditorialHierarchySection() {
         </p>
 
         <div dir="ltr" className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div className="flex flex-col border border-border bg-card">
-            <div className="flex items-center justify-between border-b border-dashed border-border bg-background px-3.5 py-2 font-mono text-[11px] tabular-nums">
+          <div className="flex flex-col overflow-hidden rounded-[var(--radius-surface)] border border-border bg-card shadow-[var(--shadow-sm)]">
+            <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--band-warm)] px-3.5 py-2 font-mono text-[11px] tabular-nums">
               <span className="text-foreground">Noisy</span>
               <span className="text-muted-foreground">6 cues</span>
             </div>
@@ -403,7 +403,7 @@ export function EditorialHierarchySection() {
           </div>
 
           <div className="flex flex-col border border-[var(--border-strong)] bg-card">
-            <div className="flex items-center justify-between border-b border-dashed border-border bg-background px-3.5 py-2 font-mono text-[11px] tabular-nums">
+            <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--band-warm)] px-3.5 py-2 font-mono text-[11px] tabular-nums">
               <span className="text-foreground">Restrained</span>
               <span className="text-muted-foreground">3 cues</span>
             </div>
@@ -454,7 +454,7 @@ export function EditorialHierarchySection() {
           ))}
         </div>
 
-        <div dir="ltr" className="mt-3 border border-border bg-card">
+        <div dir="ltr" className="mt-3 overflow-hidden rounded-[var(--radius-surface)] border border-border bg-card shadow-[var(--shadow-sm)]">
           {scaleSteps.map((step) => {
             const rawPx = BASE_FONT_PX * Math.pow(activeScale.ratio, step.power);
             const displayPx = Math.round(rawPx * 10) / 10;
@@ -521,7 +521,7 @@ export function EditorialHierarchySection() {
             : "Give subheads 1.5×–2× more space above than below. Proximity tells the reader which paragraph a heading owns before they read a word."}
         </p>
 
-        <div dir="ltr" className="mt-4 border border-border bg-card p-5">
+        <div dir="ltr" className="mt-4 overflow-hidden rounded-[var(--radius-surface)] border border-border bg-card shadow-[var(--shadow-sm)] p-5">
           <p className="max-w-[60ch] text-[15px] font-normal leading-[1.6] text-muted-foreground text-pretty">
             Body paragraphs establish a steady baseline cadence. When a section ends, the reader needs a clear visual pause before the next topic begins.
           </p>
@@ -558,8 +558,8 @@ export function EditorialHierarchySection() {
             dir={isFa ? "rtl" : "ltr"}
             className={
               isFa
-                ? "mt-4 border-t border-dashed border-border pt-3 text-[13px] leading-[1.7] text-foreground"
-                : "mt-4 border-t border-dashed border-border pt-3 font-mono text-[11px] leading-[1.45] text-foreground tabular-nums"
+                ? "mt-4 border-t border-[var(--border-subtle)] pt-3 text-[13px] leading-[1.7] text-foreground"
+                : "mt-4 border-t border-[var(--border-subtle)] pt-3 font-mono text-[11px] leading-[1.45] text-foreground tabular-nums"
             }
           >
             {isFa ? spacingDiagnosisFa[activeSpacing.id] : activeSpacing.diagnosis}
@@ -591,8 +591,8 @@ export function EditorialHierarchySection() {
           ))}
         </div>
 
-        <div dir="ltr" className="mt-3 border border-border bg-card">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-dashed border-border bg-background px-4 py-2 font-mono text-[11px] leading-[1.3] tabular-nums">
+        <div dir="ltr" className="mt-3 overflow-hidden rounded-[var(--radius-surface)] border border-border bg-card shadow-[var(--shadow-sm)]">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--band-warm)] px-4 py-2 font-mono text-[11px] leading-[1.3] tabular-nums">
             <span className="text-foreground">
               max-width: {activeMeasure.measureCh}ch · line-height: {activeMeasure.lineHeight}
             </span>
@@ -616,8 +616,8 @@ export function EditorialHierarchySection() {
             dir={isFa ? "rtl" : "ltr"}
             className={
               isFa
-                ? "border-t border-dashed border-border px-4 py-2.5 text-[13px] leading-[1.7] text-muted-foreground"
-                : "border-t border-dashed border-border px-4 py-2.5 font-mono text-[11px] leading-[1.45] text-muted-foreground"
+                ? "border-t border-[var(--border-subtle)] px-4 py-2.5 text-[13px] leading-[1.7] text-muted-foreground"
+                : "border-t border-[var(--border-subtle)] px-4 py-2.5 font-mono text-[11px] leading-[1.45] text-muted-foreground"
             }
           >
             {isFa ? measureDiagnosisFa[activeMeasure.id] : activeMeasure.diagnosis}

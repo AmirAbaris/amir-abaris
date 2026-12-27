@@ -35,8 +35,9 @@ export const profile = {
 } as const;
 
 export const sections = [
-  { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
+  { id: "experience", label: "Experience" },
+  { id: "notes", label: "Notes" },
   { id: "skills", label: "Skills" },
   { id: "education", label: "Education" },
   { id: "contact", label: "Contact" },

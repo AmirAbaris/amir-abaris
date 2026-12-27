@@ -526,11 +526,11 @@ export function InterfaceDetailsSection() {
           )}
         </p>
 
-        <div dir="ltr" className="mt-4 border border-border bg-card">
+        <div dir="ltr" className="mt-4 overflow-hidden rounded-[var(--radius-surface)] border border-border bg-card shadow-[var(--shadow-sm)]">
           <div className="grid grid-cols-1 divide-y divide-border sm:grid-cols-2 sm:divide-x sm:divide-y-0">
             {/* Left: Default */}
             <div className="flex flex-col">
-              <div className="border-b border-dashed border-border px-3.5 py-2 text-center font-mono text-[10px] text-muted-foreground">
+              <div className="border-b border-[var(--border-subtle)] px-3.5 py-2 text-center font-mono text-[10px] text-muted-foreground">
                 title wrap | description wrap
               </div>
               <div className="flex min-h-[176px] flex-1 items-stretch justify-center overflow-x-auto px-4">
@@ -560,7 +560,7 @@ export function InterfaceDetailsSection() {
 
             {/* Right: Selected preset */}
             <div className="flex flex-col">
-              <div className="border-b border-dashed border-border px-3.5 py-2 text-center font-mono text-[10px] text-foreground">
+              <div className="border-b border-[var(--border-subtle)] px-3.5 py-2 text-center font-mono text-[10px] text-foreground">
                 title {activeWrapPreset.titleWrap} | description {activeWrapPreset.descWrap}
               </div>
               <div className="flex min-h-[176px] flex-1 items-stretch justify-center overflow-x-auto px-4">
@@ -592,7 +592,7 @@ export function InterfaceDetailsSection() {
           <ComparisonFooter leftLabel="Default" rightLabel={activeWrapPreset.label} />
         </div>
 
-        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-3 border border-border bg-card px-3.5 py-2">
+        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-3 overflow-hidden rounded-[var(--radius-surface)] border border-border bg-card shadow-[var(--shadow-sm)] px-3.5 py-2">
           <label
             htmlFor="wrap-width-slider"
             className="flex min-w-[200px] flex-1 items-center gap-3 font-mono text-[11px] text-foreground tabular-nums"
@@ -647,7 +647,7 @@ export function InterfaceDetailsSection() {
         </p>
 
         {/* Demo A: Mismatched vs Concentric */}
-        <div dir="ltr" className="mt-4 border border-border bg-card">
+        <div dir="ltr" className="mt-4 overflow-hidden rounded-[var(--radius-surface)] border border-border bg-card shadow-[var(--shadow-sm)]">
           <div className="grid grid-cols-2 divide-x divide-border">
             {/* Left: Mismatched (12px / 12px) */}
             <div className="flex min-h-[196px] items-center justify-center p-6">
@@ -779,7 +779,7 @@ export function InterfaceDetailsSection() {
         </div>
 
         {/* Demo B: Interactive 3-slider calculator */}
-        <div className="mt-3 border border-border bg-card">
+        <div className="mt-3 overflow-hidden rounded-[var(--radius-surface)] border border-border bg-card shadow-[var(--shadow-sm)]">
           <div className="flex min-h-[192px] flex-col items-center justify-center gap-4 p-6">
             <div
               className="flex h-[128px] w-[128px] items-center justify-center border border-[var(--border-strong)] bg-background transition-[border-radius,padding] duration-100"
@@ -880,7 +880,7 @@ export function InterfaceDetailsSection() {
           )}
         </p>
 
-        <div dir="ltr" className="mt-4 border border-border bg-card">
+        <div dir="ltr" className="mt-4 overflow-hidden rounded-[var(--radius-surface)] border border-border bg-card shadow-[var(--shadow-sm)]">
           <div className="grid grid-cols-2 divide-x divide-border">
             {/* Left: No animation */}
             <div className="flex min-h-[144px] items-center justify-center p-6">
@@ -999,7 +999,7 @@ export function InterfaceDetailsSection() {
           )}
         </p>
 
-        <div dir="ltr" className="mt-4 border border-border bg-card">
+        <div dir="ltr" className="mt-4 overflow-hidden rounded-[var(--radius-surface)] border border-border bg-card shadow-[var(--shadow-sm)]">
           <div
             className={
               renderSurface === "dark"
@@ -1090,7 +1090,7 @@ export function InterfaceDetailsSection() {
           )}
         </p>
 
-        <div dir="ltr" className="mt-4 border border-border bg-card">
+        <div dir="ltr" className="mt-4 overflow-hidden rounded-[var(--radius-surface)] border border-border bg-card shadow-[var(--shadow-sm)]">
           <div className="grid grid-cols-2 divide-x divide-border">
             <div className="flex min-h-[144px] items-center justify-center p-6">
               <div
@@ -1129,8 +1129,8 @@ export function InterfaceDetailsSection() {
         </p>
 
         {/* Demo A: Rotate */}
-        <div dir="ltr" className="mt-4 border border-border bg-card">
-          <div className="flex items-center justify-between border-b border-dashed border-border bg-background px-3.5 py-2">
+        <div dir="ltr" className="mt-4 overflow-hidden rounded-[var(--radius-surface)] border border-border bg-card shadow-[var(--shadow-sm)]">
+          <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--band-warm)] px-3.5 py-2">
             <span className="font-mono text-[11px] text-muted-foreground">A · Rotate</span>
             <button type="button" onClick={handleRotate} className={getToggleClass(false)}>
               <span className="inline-flex items-center gap-1.5">
@@ -1172,8 +1172,8 @@ export function InterfaceDetailsSection() {
         </div>
 
         {/* Demo B: Dropdown Menu */}
-        <div dir="ltr" className="mt-4 border border-border bg-card">
-          <div className="flex items-center justify-between border-b border-dashed border-border bg-background px-3.5 py-2">
+        <div dir="ltr" className="mt-4 overflow-hidden rounded-[var(--radius-surface)] border border-border bg-card shadow-[var(--shadow-sm)]">
+          <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--band-warm)] px-3.5 py-2">
             <span className="font-mono text-[11px] text-muted-foreground">B · Dropdown Menu</span>
             <div className="flex gap-1" role="group" aria-label="Dropdown speed">
               {(["fast", "slow"] as const).map((speed) => (
@@ -1269,8 +1269,8 @@ export function InterfaceDetailsSection() {
         </div>
 
         {/* Demo C: Horizontal sliding squares */}
-        <div dir="ltr" className="mt-4 border border-border bg-card">
-          <div className="flex items-center justify-between border-b border-dashed border-border bg-background px-3.5 py-2">
+        <div dir="ltr" className="mt-4 overflow-hidden rounded-[var(--radius-surface)] border border-border bg-card shadow-[var(--shadow-sm)]">
+          <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--band-warm)] px-3.5 py-2">
             <span className="font-mono text-[11px] text-muted-foreground">
               C · Mid-flight reversal
             </span>
@@ -1327,8 +1327,8 @@ export function InterfaceDetailsSection() {
         </div>
 
         {/* Demo D: Wireframe app windows with sliding sidebar */}
-        <div dir="ltr" className="mt-4 border border-border bg-card">
-          <div className="flex items-center justify-between border-b border-dashed border-border bg-background px-3.5 py-2">
+        <div dir="ltr" className="mt-4 overflow-hidden rounded-[var(--radius-surface)] border border-border bg-card shadow-[var(--shadow-sm)]">
+          <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--band-warm)] px-3.5 py-2">
             <span className="font-mono text-[11px] text-muted-foreground">
               D · Inspector drawer
             </span>
@@ -1434,7 +1434,7 @@ export function InterfaceDetailsSection() {
           )}
         </p>
 
-        <div dir="ltr" className="mt-4 border border-border bg-card">
+        <div dir="ltr" className="mt-4 overflow-hidden rounded-[var(--radius-surface)] border border-border bg-card shadow-[var(--shadow-sm)]">
           <div
             key={`stagger-${staggerMode}-${staggerReplayKey}`}
             className="flex min-h-[224px] flex-col items-start justify-center px-7 py-8 sm:px-10"
@@ -1591,7 +1591,7 @@ export function InterfaceDetailsSection() {
           )}
         </p>
 
-        <div dir="ltr" className="mt-4 border border-border bg-card">
+        <div dir="ltr" className="mt-4 overflow-hidden rounded-[var(--radius-surface)] border border-border bg-card shadow-[var(--shadow-sm)]">
           <div className="grid grid-cols-1 divide-y divide-border sm:grid-cols-2 sm:divide-x sm:divide-y-0">
             {/* Left: Full exit */}
             <div className="relative h-44 overflow-hidden bg-background p-3">
@@ -1663,8 +1663,8 @@ export function InterfaceDetailsSection() {
         </p>
 
         {/* Demo A: Button padding */}
-        <div dir="ltr" className="mt-4 border border-border bg-card">
-          <div className="flex items-center justify-between border-b border-dashed border-border bg-background px-3.5 py-2">
+        <div dir="ltr" className="mt-4 overflow-hidden rounded-[var(--radius-surface)] border border-border bg-card shadow-[var(--shadow-sm)]">
+          <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--band-warm)] px-3.5 py-2">
             <span className="font-mono text-[11px] text-muted-foreground">A · Button padding</span>
             <CheckboxControl
               checked={showButtonPadding}
@@ -1747,8 +1747,8 @@ export function InterfaceDetailsSection() {
         </div>
 
         {/* Demo B: Interactive Play <-> Pause circle */}
-        <div dir="ltr" className="mt-4 border border-border bg-card">
-          <div className="flex items-center justify-between border-b border-dashed border-border bg-background px-3.5 py-2">
+        <div dir="ltr" className="mt-4 overflow-hidden rounded-[var(--radius-surface)] border border-border bg-card shadow-[var(--shadow-sm)]">
+          <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--band-warm)] px-3.5 py-2">
             <span className="font-mono text-[11px] text-muted-foreground">
               B · Play / Pause (click to toggle)
             </span>
@@ -1833,8 +1833,8 @@ export function InterfaceDetailsSection() {
         </div>
 
         {/* Demo C: 5-pointed Star in rounded square */}
-        <div dir="ltr" className="mt-4 border border-border bg-card">
-          <div className="flex items-center justify-between border-b border-dashed border-border bg-background px-3.5 py-2">
+        <div dir="ltr" className="mt-4 overflow-hidden rounded-[var(--radius-surface)] border border-border bg-card shadow-[var(--shadow-sm)]">
+          <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--band-warm)] px-3.5 py-2">
             <span className="font-mono text-[11px] text-muted-foreground">C · Star tile</span>
             <CheckboxControl
               checked={showStarMargin}
@@ -1913,7 +1913,7 @@ export function InterfaceDetailsSection() {
         </p>
 
         {/* Demo A: Interactive buttons */}
-        <div dir="ltr" className="mt-4 border border-border bg-card">
+        <div dir="ltr" className="mt-4 overflow-hidden rounded-[var(--radius-surface)] border border-border bg-card shadow-[var(--shadow-sm)]">
           <div
             className={
               showTintedBg
@@ -2012,7 +2012,7 @@ export function InterfaceDetailsSection() {
         </p>
 
         {/* Demo A: Standalone dark-edged artwork */}
-        <div dir="ltr" className="mt-4 border border-border bg-card">
+        <div dir="ltr" className="mt-4 overflow-hidden rounded-[var(--radius-surface)] border border-border bg-card shadow-[var(--shadow-sm)]">
           <div className="flex min-h-[224px] items-center justify-center bg-background p-6">
             <div
               className={
@@ -2066,7 +2066,7 @@ export function InterfaceDetailsSection() {
         />
 
         {/* Demo B: 8-step dark-to-light spectrum bar */}
-        <div dir="ltr" className="mt-4 border border-border bg-card">
+        <div dir="ltr" className="mt-4 overflow-hidden rounded-[var(--radius-surface)] border border-border bg-card shadow-[var(--shadow-sm)]">
           <div className="flex min-h-[196px] items-center justify-center bg-background p-6">
             <div
               className={

@@ -84,7 +84,7 @@ export function ExperienceSection() {
                   </span>
                   <span>{experience.company}</span>
                 </div>
-                <p className="mt-1.5 font-mono text-type-caption leading-[1.4] tabular-nums text-muted-foreground">{experience.duration}</p>
+                <p className="mt-1 font-mono text-type-caption leading-[1.4] tabular-nums text-muted-foreground/85">{experience.duration}</p>
               </li>
             ))}
           </ol>
@@ -102,11 +102,12 @@ export function ExperienceSection() {
               <article key={experience.company} className="portfolio-experience-entry">
                 <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
                   <div>
-                    <h3 className="font-sans text-type-body font-medium leading-[1.35] text-foreground">
+                    <h3 className="font-sans text-type-body font-semibold tracking-[-0.01em] leading-[1.35] text-foreground">
                       {experience.title}{" "}
-                      <span className="font-normal text-muted-foreground">· {experience.company}</span>
+                      <span className="font-normal text-muted-foreground">·</span>{" "}
+                      <span className="font-medium text-foreground/75">{experience.company}</span>
                     </h3>
-                    <p className="mt-1 font-mono text-type-caption leading-[1.4] tabular-nums text-muted-foreground">
+                    <p className="mt-1 font-mono text-type-caption leading-[1.4] tabular-nums text-muted-foreground/85">
                       {experience.duration} · {experience.location}
                     </p>
                   </div>

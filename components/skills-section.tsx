@@ -23,8 +23,8 @@ export function SkillsSection() {
                       src={`/icons/skills/${skillIcons[skill]}.svg`}
                       alt=""
                       aria-hidden="true"
-                      width={16}
-                      height={16}
+                      width={15}
+                      height={15}
                       className={`portfolio-skill-icon ${coloredSkillIcons.has(skillIcons[skill]) ? "" : "dark:invert"}`}
                     />
                   ) : (

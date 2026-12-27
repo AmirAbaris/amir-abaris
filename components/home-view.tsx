@@ -27,7 +27,7 @@ export async function HomeView() {
           <h1 className="font-display text-balance text-type-title font-semibold tracking-[-0.025em] leading-[1.15] text-foreground">
             {profile.name}
           </h1>
-          <p className="mt-1.5 font-mono text-type-ui leading-[1.4] text-muted-foreground">{profile.noun}</p>
+          <p className="mt-1.5 font-sans text-[0.9375rem] font-normal tracking-[-0.005em] leading-[1.4] text-muted-foreground">{profile.noun}</p>
         </div>
 
         <SocialLinks />
@@ -46,7 +46,7 @@ export async function HomeView() {
         <CopyEmailButton email={profile.email} />
       </div>
 
-      <div className="mt-12 flex flex-col gap-11 sm:mt-13 sm:gap-12">
+      <div className="mt-14 flex flex-col gap-12 sm:mt-16 sm:gap-14">
         <ExperienceSection />
         <SkillsSection />
         <ProjectsSection />

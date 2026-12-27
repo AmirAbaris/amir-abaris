@@ -20,6 +20,12 @@ export const categoryLabelsFa: Record<DesignNoteCategory, string> = {
 };
 
 export const designNotesFa: Record<string, DesignNoteTranslation> = {
+  "portfolio-ui-evolution": {
+    title: "این پورتفولیو چطور از نسخه‌ی اول به اینجا رسید",
+    subtitle: "مقایسه‌ی تعاملی قبل و بعد در تایپوگرافی، حذف شلوغی‌ها و سلسله‌مراتب بصری",
+    summary:
+      "مقایسه‌ی مستقیم نسخه‌ی پیش از PR #7 با طراحی فعلی این سایت. خط عمودی هر بخش را بکشید تا ببینید چیدمان هدر، بخش پروژه‌ها و سلسله‌مراتب بصری چطور تغییر کرد.",
+  },
   "failure-studies-no-users": {
     title: "چرا محصولاتی که ساختم کاربر نگرفتند؟",
     subtitle: "مرور شکست‌ها: ساختن در تاریکی، نادیده‌گرفتن طراحی و تبدیل خطا به داده",

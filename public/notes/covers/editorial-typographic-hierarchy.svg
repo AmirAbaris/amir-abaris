@@ -1,13 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
   <rect width="800" height="500" fill="#181716"/>
-  <line x1="80" y1="64" x2="80" y2="436" stroke="#2c2a28" stroke-width="1" stroke-dasharray="4 6"/>
   <line x1="468" y1="64" x2="468" y2="436" stroke="#2c2a28" stroke-width="1" stroke-dasharray="4 6"/>
   <line x1="80" y1="84" x2="246" y2="84" stroke="#32302e" stroke-width="1"/>
   <line x1="302" y1="84" x2="468" y2="84" stroke="#32302e" stroke-width="1"/>
   <text x="274" y="88" text-anchor="middle" fill="#8a857f" font-family="ui-monospace, monospace" font-size="11" letter-spacing="0.04em">65ch</text>
   <text x="96" y="132" fill="#959089" font-family="ui-monospace, monospace" font-size="10" letter-spacing="0.12em">FIELD NOTES</text>
   <rect x="96" y="144" width="356" height="1" fill="#32302e"/>
-  <text x="96" y="232" fill="#f5f4f2" font-family="ui-sans-serif, system-ui, sans-serif" font-size="82" font-weight="600" letter-spacing="-0.04em">Editorial</text>
+  <text x="96" y="232" fill="#f5f4f2" font-family="Georgia, serif" font-size="82" font-weight="600" letter-spacing="-0.04em">Editorial</text>
   <text x="96" y="268" fill="#a6a29c" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Six text roles, modular scale ratios, and</text>
   <text x="96" y="290" fill="#a6a29c" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">asymmetric spacing that guide the eye.</text>
   <text x="96" y="324" fill="#525252" font-family="ui-monospace, monospace" font-size="11" letter-spacing="0.08em">BYLINE · 12PX · TNUM</text>

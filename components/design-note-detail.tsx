@@ -8,6 +8,9 @@ import { ArrowLeftIcon, ArrowUpRightIcon } from "lucide-react";
 import { DesignNoteCover } from "@/components/design-note-cover";
 import { NoteLanguageSwitcher } from "@/components/note-language-switcher";
 import { useNoteLocale } from "@/components/note-locale-provider";
+import { SectionReveal } from "@/components/section-reveal";
+import { ThemeToggle } from "@/components/theme-toggle";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import {
   type DesignNote,
   getCategoryLabel,
@@ -44,13 +47,19 @@ export function DesignNoteDetail({ note, children }: DesignNoteDetailProps) {
           />
           {isFa ? "یادداشت‌ها" : "Notes"}
         </Link>
-        <NoteLanguageSwitcher />
+        <div className="flex items-center gap-2">
+          <NoteLanguageSwitcher />
+          <TooltipProvider delayDuration={200}>
+            <ThemeToggle />
+          </TooltipProvider>
+        </div>
       </header>
 
-      <div className="portfolio-note-cover-wrap portfolio-note-cover-wrap-hero mt-8">
+      <SectionReveal immediate y={8} className="portfolio-note-cover-wrap portfolio-note-cover-wrap-hero mt-8">
         <DesignNoteCover note={note} priority />
-      </div>
+      </SectionReveal>
 
+      <SectionReveal immediate y={10} delay={0.07}>
       <article className="portfolio-note-article">
         <div className="portfolio-note-article-meta">
           <span className="portfolio-note-tag">{getCategoryLabel(note.category, locale)}</span>
@@ -147,6 +156,7 @@ export function DesignNoteDetail({ note, children }: DesignNoteDetailProps) {
           </section>
         ) : null}
       </article>
+      </SectionReveal>
     </main>
   );
 }

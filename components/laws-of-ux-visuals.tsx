@@ -66,7 +66,7 @@ function CommonRegionVisual() {
       {[0, 1].map((box) => (
         <div
           key={box}
-          className="flex flex-col items-center gap-2 border border-[var(--border-strong)] bg-[var(--card)] px-3.5 py-2.5 shadow-[2px_2px_0_var(--pixel-shadow)]"
+          className="flex flex-col items-center gap-2 rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--card)] px-3.5 py-2.5 shadow-[var(--shadow-control)]"
         >
           <div className="flex items-center gap-2">
             <span className="h-2.5 w-2.5 bg-[var(--foreground)]" />
@@ -193,7 +193,7 @@ function VonRestorffVisual() {
         i === 4 ? (
           <span
             key={i}
-            className="h-6 w-6 rounded-full bg-[var(--ring)] shadow-[2px_2px_0_var(--pixel-shadow)]"
+            className="h-6 w-6 rounded-full bg-[var(--ring)] shadow-[var(--shadow-control)]"
           />
         ) : (
           <span
@@ -236,7 +236,7 @@ function AestheticUsabilityVisual() {
         <div className="ml-auto h-3 w-8 border border-[var(--border-strong)] bg-[var(--card)]" />
         <div className="mt-2 font-mono text-[9px] text-[var(--muted-foreground)]">Messy</div>
       </div>
-      <div className="w-[92px] border border-[var(--border-strong)] bg-[var(--card)] p-2.5 shadow-[2px_2px_0_var(--pixel-shadow)]">
+      <div className="w-[92px] rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--card)] p-2.5 shadow-[var(--shadow-control)]">
         <div className="mb-1.5 flex items-center justify-between">
           <span className="h-2 w-10 bg-[var(--foreground)]" />
           <span className="h-2 w-2 bg-[var(--ring)]" />
@@ -315,7 +315,7 @@ function FittsVisual() {
         <span className="font-mono text-[9px] text-[var(--muted-foreground)]">16px</span>
       </div>
       <div className="flex flex-col items-center gap-2">
-        <div className="flex h-10 w-24 items-center justify-center border border-[var(--primary)] bg-[var(--primary)] font-mono text-[11px] font-medium text-[var(--primary-foreground)] shadow-[3px_3px_0_var(--pixel-shadow)] transition-transform hover:-translate-x-px hover:-translate-y-px">
+        <div className="flex h-10 w-24 items-center justify-center rounded-[var(--radius-control)] border border-[var(--primary)] bg-[var(--primary)] font-mono text-[11px] font-medium text-[var(--primary-foreground)] shadow-[var(--shadow-control)] transition-transform hover:-translate-x-px hover:-translate-y-px">
           Play
         </div>
         <span className="font-mono text-[9px] text-[var(--foreground)]">96 x 40px</span>
@@ -397,7 +397,7 @@ function MentalModelVisual() {
             justifyContent: on ? "flex-end" : "flex-start",
           }}
         >
-          <span className="h-5 w-5 bg-[var(--card)] shadow-[1px_1px_0_var(--pixel-shadow)]" />
+          <span className="h-5 w-5 rounded-[var(--radius-xs)] bg-[var(--card)] shadow-[var(--shadow-control)]" />
         </div>
         <span className="font-mono text-[9px] text-[var(--foreground)]">
           {on ? "ON (click)" : "OFF (click)"}
@@ -463,7 +463,7 @@ function MillersVisual() {
         </div>
         <span className="mt-1.5 font-mono text-[9px] text-[var(--muted-foreground)]">12 items</span>
       </div>
-      <div className="flex w-[84px] flex-col justify-between border border-[var(--border-strong)] bg-[var(--card)] p-2 shadow-[2px_2px_0_var(--pixel-shadow)]">
+      <div className="flex w-[84px] flex-col justify-between rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--card)] p-2 shadow-[var(--shadow-control)]">
         <div className="space-y-1.5">
           {Array.from({ length: 5 }).map((_, idx) => (
             <div key={idx} className="h-1.5 w-full bg-[var(--foreground)]" />
@@ -524,7 +524,7 @@ function CognitiveLoadVisual() {
         </div>
         <div className="mt-1.5 font-mono text-[9px] text-[var(--muted-foreground)]">all at once</div>
       </div>
-      <div className="flex w-[94px] flex-col justify-between border border-[var(--border-strong)] bg-[var(--card)] p-2 shadow-[2px_2px_0_var(--pixel-shadow)]">
+      <div className="flex w-[94px] flex-col justify-between rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--card)] p-2 shadow-[var(--shadow-control)]">
         <div>
           <div className="mb-1.5 font-mono text-[9px] text-[var(--muted-foreground)]">Step 1/3</div>
           <div className="h-5 w-full border border-[var(--ring)] bg-[var(--background)]" />
@@ -655,7 +655,7 @@ function GoalGradientVisual() {
         <span className="h-3 bg-[var(--chart-2)]" />
         <span className="h-3 bg-[var(--chart-3)]" />
         <span className="h-3 bg-[var(--chart-4)]" />
-        <span className="h-3 bg-[var(--ring)] shadow-[2px_2px_0_var(--pixel-shadow)]" />
+        <span className="h-3 rounded-[var(--radius-xs)] bg-[var(--ring)] shadow-[var(--shadow-control)]" />
       </div>
       <div className="flex items-center justify-between font-mono text-[9px] text-[var(--muted-foreground)]">
         <span>1</span>

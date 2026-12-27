@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Caveat, Geist, Geist_Mono, Vazirmatn } from "next/font/google";
-import localFont from "next/font/local";
 import { getSiteUrl, seoConfig } from "@/lib/seo";
 import "./globals.css";
 import { cn } from "@/lib/utils";
@@ -13,13 +12,6 @@ const geist = Geist({
 const geistMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-geist-mono",
-});
-
-const geistPixel = localFont({
-  src: "./fonts/geist-pixel.woff2",
-  variable: "--font-pixel",
-  weight: "400",
-  display: "swap",
 });
 
 const vazirmatn = Vazirmatn({
@@ -102,7 +94,6 @@ export default function RootLayout({
         "dark font-sans",
         geist.variable,
         geistMono.variable,
-        geistPixel.variable,
         vazirmatn.variable,
         caveat.variable,
       )}

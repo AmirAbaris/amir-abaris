@@ -468,7 +468,7 @@ export function EditorialHierarchySection() {
                 className="border-t border-border px-4 py-3 first:border-t-0"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] leading-[1.3] tabular-nums">
-                  <span className="font-pixel text-foreground">{step.role}</span>
+                  <span className="font-mono font-medium text-foreground">{step.role}</span>
                   <span className="text-muted-foreground">
                     {displayPx.toFixed(1)}px · {remValue.toFixed(2)}rem · {multiplier.toFixed(2)}×
                   </span>

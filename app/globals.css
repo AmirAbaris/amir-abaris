@@ -914,26 +914,6 @@
     white-space: nowrap;
   }
 
-  .portfolio-project-proof {
-    display: inline-flex;
-    align-items: center;
-    padding: 2px 7px;
-    border: 1px solid var(--border);
-    background: var(--secondary);
-    color: var(--muted-foreground);
-    font-family: var(--font-geist-mono), monospace;
-    font-size: var(--type-caption);
-    line-height: 1.35;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-  }
-
-  .portfolio-project.is-open .portfolio-project-proof {
-    border-color: var(--brand-accent);
-    color: var(--brand-accent);
-    background: var(--brand-accent-soft);
-  }
-
   .portfolio-clarity-ladder {
     display: grid;
     gap: 8px;
@@ -973,10 +953,6 @@
     .portfolio-clarity-row {
       grid-template-columns: 1fr;
       gap: 2px;
-    }
-
-    .portfolio-project-proof {
-      display: none;
     }
   }
 
@@ -1053,9 +1029,7 @@
   }
 
   .portfolio-other-projects {
-    margin-top: 16px;
     padding-top: 14px;
-    border-top: 1px dashed var(--border);
   }
 
   .portfolio-other-projects-row {

@@ -22,8 +22,6 @@ export type Project = {
   tier: "featured" | "other";
   stack: string[];
   ladder: ClarityLadder;
-  /** Short verifiable proof pill shown on the collapsed project row. */
-  proofLabel?: string;
   repoUrl: string;
   /** Optional link to a live site or app store listing for the project. */
   liveUrl?: string;
@@ -98,7 +96,6 @@ export const projects: Project[] = [
     year: "2026",
     role: "Independent build · Full-stack & AI",
     tier: "featured",
-    proofLabel: "41 challenges · 6 languages",
     stack: [
       "Next.js",
       "TypeScript",
@@ -126,7 +123,6 @@ export const projects: Project[] = [
     year: "2026",
     role: "Open-source build · Published on npm",
     tier: "featured",
-    proofLabel: "npm · 0 deps",
     stack: ["TypeScript", "Web Crypto API", "Next.js", "Hono", "Redis", "Cloudflare KV"],
     ladder: {
       problem:

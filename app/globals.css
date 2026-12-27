@@ -12,8 +12,8 @@
   --font-pixel: var(--font-pixel);
   --font-persian: var(--font-vazirmatn);
   --font-handwriting: var(--font-handwriting);
-  --font-display: var(--font-pixel);
-  --font-heading: var(--font-pixel);
+  --font-display: var(--font-sans);
+  --font-heading: var(--font-sans);
   --text-type-caption: var(--type-caption);
   --text-type-ui: var(--type-ui);
   --text-type-body: var(--type-body);
@@ -63,8 +63,8 @@
   --type-ui: 0.875rem;
   --type-body: 1rem;
   --type-heading: 1.125rem;
-  --type-title: 1.5rem;
-  --type-display: 2rem;
+  --type-title: clamp(1.375rem, 3.2vw, 1.75rem);
+  --type-display: clamp(1.625rem, 4vw, 2rem);
   --radius: 0px;
   /* 60-30-10 Color System (Light): 60% canvas, 30% structural surfaces/text, 10% focal accent */
   --background: #f7f7f5;
@@ -314,10 +314,10 @@
     padding: 6px 14px;
     border: 1.5px solid transparent;
     border-radius: 0px;
-    font-family: var(--font-pixel), var(--font-geist-mono), monospace;
+    font-family: var(--font-sans);
     font-size: var(--type-ui);
-    font-weight: 400;
-    letter-spacing: 0.02em;
+    font-weight: 500;
+    letter-spacing: -0.005em;
     line-height: 1.2;
     transition: background-color 80ms steps(2), border-color 80ms steps(2), transform 60ms steps(2), box-shadow 60ms steps(2);
   }
@@ -493,11 +493,11 @@
 
   .portfolio-section-heading h2 {
     color: var(--foreground);
-    font-family: var(--font-pixel), var(--font-geist-mono), monospace;
+    font-family: var(--font-heading);
     font-size: var(--type-heading);
-    font-weight: 400;
-    letter-spacing: 0.02em;
-    line-height: 1.3;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
     text-wrap: balance;
   }
 
@@ -1601,10 +1601,10 @@
 
   .portfolio-note-title {
     margin-top: 14px;
-    font-family: var(--font-pixel), var(--font-geist-mono), monospace;
+    font-family: var(--font-display);
     font-size: var(--type-display);
-    font-weight: 400;
-    letter-spacing: 0.02em;
+    font-weight: 600;
+    letter-spacing: -0.025em;
     line-height: 1.15;
     text-wrap: balance;
     color: var(--foreground);
@@ -1633,10 +1633,10 @@
   }
 
   .portfolio-note-block-heading {
-    font-family: var(--font-pixel), var(--font-geist-mono), monospace;
+    font-family: var(--font-heading);
     font-size: var(--type-heading);
-    font-weight: 400;
-    letter-spacing: 0.02em;
+    font-weight: 600;
+    letter-spacing: -0.015em;
     line-height: 1.3;
     color: var(--foreground);
   }
@@ -1802,10 +1802,10 @@
 
   .portfolio-law-group-title {
     color: var(--foreground);
-    font-family: var(--font-pixel), var(--font-geist-mono), monospace;
+    font-family: var(--font-heading);
     font-size: var(--type-heading);
-    font-weight: 400;
-    letter-spacing: 0.02em;
+    font-weight: 600;
+    letter-spacing: -0.015em;
     line-height: 1.3;
   }
 
@@ -1931,11 +1931,11 @@
   .portfolio-chat-intro .portfolio-chat-title {
     margin-top: 10px;
     color: var(--foreground);
-    font-family: var(--font-pixel), var(--font-geist-mono), monospace;
+    font-family: var(--font-display);
     font-size: var(--type-title);
-    font-weight: 400;
-    letter-spacing: 0.02em;
-    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.18;
     text-wrap: balance;
   }
 
@@ -2002,7 +2002,7 @@
   .portfolio-social-prose {
     color: var(--muted-foreground);
     font-size: var(--type-body);
-    line-height: 1.9;
+    line-height: 1.75;
     text-wrap: pretty;
   }
 
@@ -2267,8 +2267,7 @@
     gap: 10px;
   }
   .portfolio-header h1 {
-    max-width: 240px;
-    line-height: 1.2;
+    line-height: 1.18;
   }
   .portfolio-icon-link {
     width: 25px;

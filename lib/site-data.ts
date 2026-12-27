@@ -51,7 +51,7 @@ export const experiences: Experience[] = [
     location: "Karaj, Iran",
     duration: "Apr 2026 – Present",
     achievements: [
-      "Shipped **Diffly** live with **41 code-review challenges** across **6 languages**, deterministic defect scoring, stateless Gemini BYOK (**$0** server LLM cost), and **85%+ test coverage**.",
+      "Shipped **Diffly** live with **41 code-review challenges** across **6 languages**, a **streaming Agent Coach** that diagnoses review blind spots and generates targeted drills, deterministic defect scoring, and encrypted multi-provider BYOK (**85%+ test coverage**).",
       "Published **@amirabaris/webhook-kit** on npm with **0 dependencies**, fixing raw-body HMAC failures across Node, Bun, Deno, and Edge via crypto.subtle and req.clone().",
       "Co-built **Endpoint Forge** (**23+ GitHub stars**) in a **3-person team**, owning tenant workspace routing, bilingual flows, and mock server controls.",
     ],
@@ -92,27 +92,27 @@ export const experiences: Experience[] = [
 export const projects: Project[] = [
   {
     title: "Diffly",
-    tagline: "Code-review arena for catching real bugs in AI-generated PRs",
+    tagline: "Agentic code-review arena with a streaming AI coach and deterministic PR scoring",
     year: "2026",
     role: "Independent build · Full-stack & AI",
     tier: "featured",
     stack: [
       "Next.js",
       "TypeScript",
+      "Vercel AI SDK",
       "Python",
       "FastAPI",
       "SQLModel",
       "Pydantic",
       "PostgreSQL",
-      "Gemini",
     ],
     ladder: {
       problem:
         "Engineers drill LeetCode to write code faster, but as AI agents write most of the code, judging diffs and catching subtle bugs has become the real skill gap.",
       decision:
-        "Built a **deterministic evaluation engine** in FastAPI that scores flagged lines and critique keywords with a false-positive penalty, plus **stateless BYOK** (X-Gemini-Key) so custom PRs store no keys and cost **$0** to host.",
+        "Built a **multi-step streaming Agent Coach** (Vercel AI SDK) that analyzes recurring blind spots, debriefs missed bugs, and generates targeted custom drills, paired with a **deterministic FastAPI grader** and **AES-256-GCM HttpOnly BYOK** across Gemini, OpenAI, and Anthropic (**$0** server LLM cost).",
       result:
-        "Shipped live with **41 challenges** across **6 languages**, side-by-side staff fix debriefs, and **85%+ test coverage**.",
+        "Shipped live with **41 challenges** across **6 languages**, streaming coach and debrief drawers, per-user history isolation, and **85%+ test coverage**.",
     },
     repoUrl: "https://github.com/AmirAbaris/diffly",
     liveUrl: "https://diffly-sigma.vercel.app",

@@ -11,6 +11,7 @@
   --font-mono: var(--font-geist-mono);
   --font-pixel: var(--font-pixel);
   --font-persian: var(--font-vazirmatn);
+  --font-handwriting: var(--font-handwriting);
   --font-display: var(--font-pixel);
   --font-heading: var(--font-pixel);
   --text-type-caption: var(--type-caption);
@@ -232,13 +233,6 @@
 
   .portfolio-icon-link:active {
     transform: translate(1px, 1px);
-  }
-
-  .portfolio-header-divider {
-    width: 1px;
-    height: 16px;
-    margin-inline: 2px;
-    background: var(--border);
   }
 
   .portfolio-resume-chip {
@@ -1931,26 +1925,95 @@
     box-shadow: 3px 3px 0px var(--pixel-shadow);
   }
 
-  .portfolio-social-inline {
+  .portfolio-social-prose {
     color: var(--muted-foreground);
-    font-size: var(--type-ui);
-    line-height: 1.55;
+    font-size: var(--type-body);
+    line-height: 1.9;
+    text-wrap: pretty;
   }
 
-  .portfolio-social-inline-link {
+  .portfolio-social-inline-badge {
+    position: relative;
+    top: -1px;
+    display: inline-flex;
+    width: 24px;
+    height: 24px;
+    margin-inline: 2px;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    border: 1px solid var(--border-strong);
+    border-radius: 0px;
+    background: var(--card);
     color: var(--foreground);
-    transition: color 120ms var(--ease-out), text-decoration-color 120ms var(--ease-out), background-color 120ms var(--ease-out);
+    touch-action: manipulation;
+    box-shadow:
+      2px 2px 0px var(--pixel-shadow),
+      inset 1px 1px 0px var(--pixel-bevel);
+    transition:
+      background-color 140ms var(--ease-out),
+      border-color 140ms var(--ease-out),
+      color 140ms var(--ease-out),
+      transform 140ms var(--ease-out),
+      box-shadow 140ms var(--ease-out);
   }
 
-  .portfolio-social-inline-link:hover {
-    text-decoration-style: solid;
-    text-decoration-color: var(--foreground);
-    background: var(--muted);
+  @media (hover: hover) and (pointer: fine) {
+    .portfolio-social-inline-badge:hover,
+    .portfolio-social-inline-badge[data-state="open"] {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0px var(--pixel-shadow);
+    }
+
+    .portfolio-social-inline-badge[data-brand="x"]:hover,
+    .portfolio-social-inline-badge[data-brand="x"][data-state="open"],
+    .portfolio-social-inline-badge[data-brand="github"]:hover,
+    .portfolio-social-inline-badge[data-brand="github"][data-state="open"] {
+      background: var(--foreground);
+      border-color: var(--foreground);
+      color: var(--background);
+    }
+
+    .portfolio-social-inline-badge[data-brand="youtube"]:hover,
+    .portfolio-social-inline-badge[data-brand="youtube"][data-state="open"] {
+      background: #ff0033;
+      border-color: #ff0033;
+      color: #ffffff;
+    }
+
+    .portfolio-social-inline-badge[data-brand="linkedin"]:hover,
+    .portfolio-social-inline-badge[data-brand="linkedin"][data-state="open"] {
+      background: #0a66c2;
+      border-color: #0a66c2;
+      color: #ffffff;
+    }
   }
 
-  .portfolio-social-inline-link:focus-visible {
+  .portfolio-social-inline-badge:active {
+    transform: translate(1px, 1px) scale(0.95);
+    box-shadow: 1px 1px 0px var(--pixel-shadow);
+  }
+
+  .portfolio-social-inline-badge:focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 2px;
+  }
+
+  .portfolio-social-inline-glyph {
+    width: 13px;
+    height: 13px;
+    flex: none;
+  }
+
+  .portfolio-social-inline-badge[data-brand="x"] .portfolio-social-inline-glyph {
+    width: 11px;
+    height: 11px;
+  }
+
+  .portfolio-social-inline-badge[data-brand="github"] .portfolio-social-inline-glyph,
+  .portfolio-social-inline-badge[data-brand="youtube"] .portfolio-social-inline-glyph {
+    width: 14px;
+    height: 14px;
   }
 
   .portfolio-social-card {
@@ -2105,6 +2168,12 @@
     .portfolio-social-card {
       animation: none !important;
       transition: none !important;
+    }
+
+    .portfolio-social-inline-badge:hover,
+    .portfolio-social-inline-badge[data-state="open"],
+    .portfolio-social-inline-badge:active {
+      transform: none;
     }
   }
 }

@@ -30,7 +30,7 @@ export async function HomeView() {
           <p className="mt-1 font-mono text-type-ui leading-[1.45] text-muted-foreground">{profile.noun}</p>
         </div>
 
-        <SocialLinks githubPreview={githubPreview} />
+        <SocialLinks />
       </header>
 
       <div className="mt-8 flex max-w-[65ch] flex-col gap-3 text-pretty text-type-body leading-[1.6] text-foreground sm:mt-9">

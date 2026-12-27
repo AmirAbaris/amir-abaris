@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Vazirmatn } from "next/font/google";
+import { Caveat, Geist, Geist_Mono, Vazirmatn } from "next/font/google";
 import localFont from "next/font/local";
 import { NoteLocaleProvider } from "@/components/note-locale-provider";
 import { getSiteUrl, seoConfig } from "@/lib/seo";
@@ -27,6 +27,12 @@ const vazirmatn = Vazirmatn({
   subsets: ["arabic", "latin"],
   variable: "--font-vazirmatn",
   display: "swap",
+});
+
+const caveat = Caveat({
+  subsets: ["latin"],
+  weight: ["500"],
+  variable: "--font-handwriting",
 });
 
 const themeInitScript = `(function(){try{if(localStorage.getItem("theme")==="light"){document.documentElement.classList.remove("dark");}}catch(e){}})();`;
@@ -99,6 +105,7 @@ export default function RootLayout({
         geistMono.variable,
         geistPixel.variable,
         vazirmatn.variable,
+        caveat.variable,
       )}
     >
       <head>

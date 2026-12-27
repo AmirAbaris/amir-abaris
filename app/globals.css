@@ -2250,6 +2250,262 @@
       transform: none;
     }
   }
+
+  .portfolio-compare {
+    margin-top: 18px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    box-shadow: 2px 2px 0px var(--pixel-shadow);
+  }
+
+  .portfolio-compare-frame {
+    position: relative;
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+    cursor: ew-resize;
+    background: var(--background);
+  }
+
+  .portfolio-compare-frame[data-dragging="true"] {
+    cursor: grabbing;
+  }
+
+  .portfolio-compare-before-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    will-change: clip-path;
+  }
+
+  .portfolio-compare-pill {
+    position: absolute;
+    top: 10px;
+    z-index: 2;
+    pointer-events: none;
+    padding: 4px 8px;
+    border: 1px solid var(--border-strong);
+    background: color-mix(in srgb, var(--background) 88%, transparent);
+    color: var(--foreground);
+    font-family: var(--font-geist-mono), monospace;
+    font-size: 11px;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    backdrop-filter: blur(4px);
+    transition: opacity 140ms var(--ease-out);
+  }
+
+  .portfolio-compare-pill-before {
+    left: 10px;
+  }
+
+  .portfolio-compare-pill-after {
+    right: 10px;
+    border-color: var(--brand-accent);
+  }
+
+  .portfolio-compare-pill[data-hidden="true"] {
+    opacity: 0;
+  }
+
+  .portfolio-compare-divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 3;
+    width: 2px;
+    transform: translateX(-50%);
+    background: var(--brand-accent);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--background) 70%, transparent);
+    pointer-events: none;
+  }
+
+  .portfolio-compare-handle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: inline-flex;
+    width: 30px;
+    height: 30px;
+    align-items: center;
+    justify-content: center;
+    transform: translate(-50%, -50%);
+    border: 1.5px solid var(--brand-accent);
+    background: var(--card);
+    color: var(--foreground);
+    box-shadow: 2px 2px 0px var(--pixel-shadow);
+    pointer-events: auto;
+    cursor: ew-resize;
+    transition: background-color 80ms steps(2), color 80ms steps(2), border-color 80ms steps(2);
+  }
+
+  .portfolio-compare-handle:hover,
+  .portfolio-compare-frame[data-dragging="true"] .portfolio-compare-handle {
+    background: var(--brand-accent);
+    color: var(--brand-accent-foreground);
+  }
+
+  .portfolio-compare-handle:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  .portfolio-compare-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 14px;
+    padding: 9px 12px;
+    border-top: 1px dashed var(--border);
+    background: var(--muted);
+  }
+
+  .portfolio-compare-presets {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--border);
+    background: var(--card);
+  }
+
+  .portfolio-compare-preset-btn {
+    height: 26px;
+    padding: 0 10px;
+    border: 0;
+    background: transparent;
+    color: var(--muted-foreground);
+    font-family: var(--font-geist-mono), monospace;
+    font-size: 11px;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    transition: background-color 80ms steps(2), color 80ms steps(2);
+  }
+
+  .portfolio-compare-preset-btn + .portfolio-compare-preset-btn {
+    border-inline-start: 1px solid var(--border);
+  }
+
+  .portfolio-compare-preset-btn:hover {
+    background: var(--muted);
+    color: var(--foreground);
+  }
+
+  .portfolio-compare-preset-btn[aria-pressed="true"] {
+    background: var(--brand-accent);
+    color: var(--brand-accent-foreground);
+  }
+
+  .portfolio-compare-preset-btn:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
+  }
+
+  .portfolio-compare-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-inline-start: auto;
+  }
+
+  .portfolio-compare-hint {
+    font-size: var(--type-caption);
+    line-height: 1.4;
+    color: var(--muted-foreground);
+  }
+
+  .portfolio-compare-readout {
+    min-width: 38px;
+    padding: 3px 6px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--foreground);
+    text-align: center;
+    font-family: var(--font-geist-mono), monospace;
+    font-size: 11px;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .portfolio-compare-table-wrap {
+    margin-top: 16px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    overflow-x: auto;
+  }
+
+  .portfolio-compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: start;
+    font-size: var(--type-ui);
+    line-height: 1.55;
+  }
+
+  .portfolio-compare-table thead th {
+    padding: 9px 12px;
+    border-bottom: 1px dashed var(--border);
+    background: var(--muted);
+    color: var(--muted-foreground);
+    font-family: var(--font-geist-mono), monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-align: start;
+  }
+
+  .portfolio-compare-table tbody tr + tr {
+    border-top: 1px dashed var(--border);
+  }
+
+  .portfolio-compare-table tbody th,
+  .portfolio-compare-table tbody td {
+    padding: 10px 12px;
+    vertical-align: top;
+    text-align: start;
+  }
+
+  .portfolio-compare-table tbody th {
+    width: 24%;
+    color: var(--foreground);
+    font-weight: 500;
+  }
+
+  .portfolio-compare-table tbody td:first-of-type {
+    color: var(--muted-foreground);
+  }
+
+  .portfolio-compare-table tbody td:last-of-type {
+    color: var(--foreground);
+  }
+
+  .note-locale-fa .portfolio-compare-pill,
+  .note-locale-fa .portfolio-compare-preset-btn,
+  .note-locale-fa .portfolio-compare-hint,
+  .note-locale-fa .portfolio-compare-table thead th {
+    font-family: var(--font-vazirmatn), "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .note-locale-fa .portfolio-compare-pill {
+    font-size: 0.75rem;
+    line-height: 1.45;
+  }
+
+  .note-locale-fa .portfolio-compare-preset-btn {
+    font-size: 0.78rem;
+  }
+
+  .note-locale-fa .portfolio-compare-table {
+    font-size: 0.90625rem;
+    line-height: 1.75;
+  }
+
+  .note-locale-fa .portfolio-compare-table thead th {
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
 }
 
 @media (max-width: 560px) {
@@ -2330,6 +2586,19 @@
   }
   .portfolio-note-card-body {
     padding: 12px 14px 13px;
+  }
+  .portfolio-compare-controls {
+    padding: 8px 10px;
+  }
+  .portfolio-compare-hint {
+    display: none;
+  }
+  .portfolio-compare-table tbody th,
+  .portfolio-compare-table tbody td {
+    padding: 8px 10px;
+  }
+  .portfolio-compare-table thead th {
+    padding: 8px 10px;
   }
 }
 

@@ -1500,9 +1500,15 @@
     letter-spacing: 0;
   }
 
+  .portfolio-note-date-fa,
   .note-locale-fa time {
     font-family: var(--font-vazirmatn), "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 400;
+    line-height: 1.5;
     letter-spacing: 0;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted-foreground);
   }
 
   .note-locale-fa code {

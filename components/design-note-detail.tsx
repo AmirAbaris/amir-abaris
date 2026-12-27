@@ -57,7 +57,11 @@ export function DesignNoteDetail({ note, children }: DesignNoteDetailProps) {
           <span className="portfolio-note-dot" aria-hidden="true" />
           <time
             dateTime={note.date}
-            className="font-mono text-type-caption leading-[1.4] tabular-nums text-muted-foreground"
+            className={
+              isFa
+                ? "portfolio-note-date-fa"
+                : "font-mono text-type-caption leading-[1.4] tabular-nums text-muted-foreground"
+            }
           >
             {formattedDate}
           </time>

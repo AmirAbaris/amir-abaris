@@ -7,6 +7,7 @@ import { DesignNoteDetail } from "@/components/design-note-detail";
 import { EditorialHierarchySection } from "@/components/editorial-hierarchy-section";
 import { InterfaceDetailsSection } from "@/components/interface-details-section";
 import { LawsOfUxSection } from "@/components/laws-of-ux-section";
+import { NoteLocaleProvider } from "@/components/note-locale-provider";
 import { getAllDesignNoteSlugs, getDesignNote } from "@/lib/design-notes-data";
 import { createPageMetadata } from "@/lib/seo";
 import { buildDesignNoteJsonLd } from "@/lib/seo/json-ld";
@@ -53,9 +54,11 @@ export default async function DesignNotePage({ params }: PageProps) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <DesignNoteDetail note={note}>
-        {CustomSection ? <CustomSection /> : null}
-      </DesignNoteDetail>
+      <NoteLocaleProvider>
+        <DesignNoteDetail note={note}>
+          {CustomSection ? <CustomSection /> : null}
+        </DesignNoteDetail>
+      </NoteLocaleProvider>
     </>
   );
 }

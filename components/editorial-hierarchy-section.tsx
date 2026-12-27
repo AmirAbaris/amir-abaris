@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 
+import { useNoteLocale } from "@/components/note-locale-provider";
+
 type ScalePresetId = "1.125" | "1.250" | "1.414";
 
 type ScalePreset = {
@@ -195,6 +197,7 @@ function getToggleClass(active: boolean) {
 }
 
 export function EditorialHierarchySection() {
+  const { isFa } = useNoteLocale();
   const [showAnatomy, setShowAnatomy] = useState(false);
   const [scaleId, setScaleId] = useState<ScalePresetId>("1.250");
   const [spacingMode, setSpacingMode] = useState<SpacingMode>("asymmetric");
@@ -208,21 +211,41 @@ export function EditorialHierarchySection() {
 
   const maxStepPx = BASE_FONT_PX * Math.pow(activeScale.ratio, 3);
 
+  const spacingDiagnosisFa: Record<SpacingMode, string> = {
+    equal: "زیرتیتر دقیقاً وسط دو پاراگراف معلق می‌ماند و مشخص نیست به کدام‌یک تعلق دارد.",
+    asymmetric: "فاصله‌ی ۳٫۵ برابری در بالا نسبت به پایین، تیتر را به پاراگراف زیرش قفل می‌کند.",
+  };
+
+  const measureDiagnosisFa: Record<MeasurePresetId, string> = {
+    cramped: "خطوط کوتاه چشم را مدام برمی‌گردانند و فاصله‌ی کم خطوط باعث برخورد سطرها می‌شود.",
+    editorial: "در محدوده‌ی راحت ۴۵ تا ۷۵ کاراکتر با ریتم عمودی باز.",
+    wide: "خطوط بلند باعث می‌شوند چشم هنگام برگشت به سطر بعد جایش را گم کند.",
+  };
+
+  const tierNamesFa: Record<string, string> = {
+    Kicker: "روتیتر (Kicker)",
+    Headline: "تیتر اصلی (H1)",
+    Dek: "زیرتیتر (Dek)",
+    Byline: "خط نویسنده (Byline)",
+    Body: "متن بدنه (Body)",
+    "Pull quote": "نقل‌قول برجسته",
+  };
+
   return (
     <div>
       <section className="portfolio-note-block" aria-labelledby="hierarchy-anatomy">
         <div className="portfolio-note-block-heading-row">
           <h2 id="hierarchy-anatomy" className="portfolio-note-block-heading text-balance">
-            1. Six-tier editorial anatomy
+            {isFa ? "۱. ساختار شش‌لایه‌ی صفحه‌ی تحریریه" : "1. Six-tier editorial anatomy"}
           </h2>
-          <div className="inline-flex flex-wrap gap-1.5" role="group" aria-label="Anatomy overlay mode">
+          <div className="inline-flex flex-wrap gap-1.5" role="group" aria-label="Anatomy overlay mode" dir="ltr">
             <button
               type="button"
               aria-pressed={!showAnatomy}
               onClick={() => setShowAnatomy(false)}
               className={getToggleClass(!showAnatomy)}
             >
-              Clean view
+              {isFa ? "نمای ساده" : "Clean view"}
             </button>
             <button
               type="button"
@@ -230,15 +253,17 @@ export function EditorialHierarchySection() {
               onClick={() => setShowAnatomy(true)}
               className={getToggleClass(showAnatomy)}
             >
-              Show anatomy
+              {isFa ? "نمایش آناتومی" : "Show anatomy"}
             </button>
           </div>
         </div>
         <p className="portfolio-note-prose">
-          An editorial page separates content into six distinct text roles. Each tier answers one reader question before the eye moves down.
+          {isFa
+            ? "یک صفحه‌ی تحریریه محتوا را به شش نقش متنی مجزا تقسیم می‌کند. هر لایه پیش از اینکه چشم پایین‌تر برود به یک پرسش خواننده پاسخ می‌دهد."
+            : "An editorial page separates content into six distinct text roles. Each tier answers one reader question before the eye moves down."}
         </p>
 
-        <div className="mt-4 border border-border bg-card p-5 sm:p-6">
+        <div dir="ltr" className="mt-4 border border-border bg-card p-5 sm:p-6">
           <div className="flex flex-col gap-3">
             <div
               className={
@@ -347,13 +372,15 @@ export function EditorialHierarchySection() {
 
       <section className="portfolio-note-block" aria-labelledby="hierarchy-signals">
         <h2 id="hierarchy-signals" className="portfolio-note-block-heading text-balance">
-          2. Economy of signals
+          {isFa ? "۲. صرفه‌جویی در نشانه‌ها" : "2. Economy of signals"}
         </h2>
         <p className="portfolio-note-prose">
-          Separate adjacent tiers with two or three cues from size, weight, value, case, or space. Changing every property at once adds noise.
+          {isFa
+            ? "لایه‌های مجاور را با دو یا سه نشانه (از میان اندازه، وزن، تیرگی، حالت حروف یا فاصله) از هم جدا کن. تغییر هم‌زمان همه‌ی ویژگی‌ها فقط شلوغی اضافه می‌کند."
+            : "Separate adjacent tiers with two or three cues from size, weight, value, case, or space. Changing every property at once adds noise."}
         </p>
 
-        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div dir="ltr" className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div className="flex flex-col border border-border bg-card">
             <div className="flex items-center justify-between border-b border-dashed border-border bg-background px-3.5 py-2 font-mono text-[11px] tabular-nums">
               <span className="text-foreground">Noisy</span>
@@ -401,17 +428,19 @@ export function EditorialHierarchySection() {
       <section className="portfolio-note-block" aria-labelledby="hierarchy-scale">
         <div className="portfolio-note-block-heading-row">
           <h2 id="hierarchy-scale" className="portfolio-note-block-heading text-balance">
-            3. Compose with a modular scale
+            {isFa ? "۳. ساختن با مقیاس ماژولار" : "3. Compose with a modular scale"}
           </h2>
-          <span className="font-mono text-[11px] text-muted-foreground tabular-nums">
+          <span dir="ltr" className="font-mono text-[11px] text-muted-foreground tabular-nums">
             Base {BASE_FONT_PX}px · {activeScale.ratio.toFixed(3)}×
           </span>
         </div>
         <p className="portfolio-note-prose">
-          Pick one base body size (16px) and multiply by a single ratio so every step feels intentional. Smaller ratios flatten contrast while larger ratios suit magazine display pages.
+          {isFa
+            ? "یک اندازه‌ی پایه برای متن بدنه انتخاب کن (۱۶ پیکسل) و آن را در یک نسبت ثابت ضرب کن تا همه‌ی پله‌ها حساب‌شده به نظر برسند. نسبت‌های کوچک کنتراست را تخت می‌کنند و نسبت‌های بزرگ‌تر به درد صفحه‌های مجله‌ای می‌خورند."
+            : "Pick one base body size (16px) and multiply by a single ratio so every step feels intentional. Smaller ratios flatten contrast while larger ratios suit magazine display pages."}
         </p>
 
-        <div className="mt-4 flex flex-wrap gap-1.5" role="group" aria-label="Modular scale ratio">
+        <div dir="ltr" className="mt-4 flex flex-wrap gap-1.5" role="group" aria-label="Modular scale ratio">
           {scalePresets.map((preset) => (
             <button
               key={preset.id}
@@ -425,7 +454,7 @@ export function EditorialHierarchySection() {
           ))}
         </div>
 
-        <div className="mt-3 border border-border bg-card">
+        <div dir="ltr" className="mt-3 border border-border bg-card">
           {scaleSteps.map((step) => {
             const rawPx = BASE_FONT_PX * Math.pow(activeScale.ratio, step.power);
             const displayPx = Math.round(rawPx * 10) / 10;
@@ -470,9 +499,9 @@ export function EditorialHierarchySection() {
       <section className="portfolio-note-block" aria-labelledby="hierarchy-spacing">
         <div className="portfolio-note-block-heading-row">
           <h2 id="hierarchy-spacing" className="portfolio-note-block-heading text-balance">
-            4. Asymmetric heading spacing
+            {isFa ? "۴. فاصله‌گذاری نامتقارن تیترها" : "4. Asymmetric heading spacing"}
           </h2>
-          <div className="inline-flex flex-wrap gap-1.5" role="group" aria-label="Heading spacing ratio">
+          <div dir="ltr" className="inline-flex flex-wrap gap-1.5" role="group" aria-label="Heading spacing ratio">
             {spacingPresets.map((preset) => (
               <button
                 key={preset.id}
@@ -487,10 +516,12 @@ export function EditorialHierarchySection() {
           </div>
         </div>
         <p className="portfolio-note-prose">
-          Give subheads 1.5×–2× more space above than below. Proximity tells the reader which paragraph a heading owns before they read a word.
+          {isFa
+            ? "به زیرتیترها ۱٫۵ تا ۲ برابر فضای بیشتری در بالا نسبت به پایین بده. مجاورت پیش از خواندن حتی یک کلمه به خواننده می‌گوید تیتر متعلق به کدام پاراگراف است."
+            : "Give subheads 1.5×–2× more space above than below. Proximity tells the reader which paragraph a heading owns before they read a word."}
         </p>
 
-        <div className="mt-4 border border-border bg-card p-5">
+        <div dir="ltr" className="mt-4 border border-border bg-card p-5">
           <p className="max-w-[60ch] text-[15px] font-normal leading-[1.6] text-muted-foreground text-pretty">
             Body paragraphs establish a steady baseline cadence. When a section ends, the reader needs a clear visual pause before the next topic begins.
           </p>
@@ -523,21 +554,30 @@ export function EditorialHierarchySection() {
             Pulling the subhead close to its opening paragraph binds the pair into one scannable unit. The wider gap above cleanly separates it from the previous thought.
           </p>
 
-          <p className="mt-4 border-t border-dashed border-border pt-3 font-mono text-[11px] leading-[1.45] text-foreground tabular-nums">
-            {activeSpacing.diagnosis}
+          <p
+            dir={isFa ? "rtl" : "ltr"}
+            className={
+              isFa
+                ? "mt-4 border-t border-dashed border-border pt-3 text-[13px] leading-[1.7] text-foreground"
+                : "mt-4 border-t border-dashed border-border pt-3 font-mono text-[11px] leading-[1.45] text-foreground tabular-nums"
+            }
+          >
+            {isFa ? spacingDiagnosisFa[activeSpacing.id] : activeSpacing.diagnosis}
           </p>
         </div>
       </section>
 
       <section className="portfolio-note-block" aria-labelledby="hierarchy-measure">
         <h2 id="hierarchy-measure" className="portfolio-note-block-heading text-balance">
-          5. Measure and leading protect the body
+          {isFa ? "۵. طول خط و فاصله‌ی خطوط از بدنه محافظت می‌کنند" : "5. Measure and leading protect the body"}
         </h2>
         <p className="portfolio-note-prose">
-          Keep body copy between 45–75 characters per line (66ch ideal) with unitless line-height between 1.5–1.6. Wide columns and tight leading fatigue the eye even when headings are sharp.
+          {isFa
+            ? "طول خط متن بدنه را بین ۴۵ تا ۷۵ کاراکتر (ایده‌آل ۶۶ کاراکتر) و فاصله‌ی خطوط بدون واحد را در لاتین ۱٫۵ تا ۱٫۶ (و در فارسی ۱٫۸ تا ۱٫۹) نگه دار. ستون‌های پهن و خطوط فشرده چشم را خسته می‌کنند، حتی اگر تیترها دقیق باشند."
+            : "Keep body copy between 45–75 characters per line (66ch ideal) with unitless line-height between 1.5–1.6. Wide columns and tight leading fatigue the eye even when headings are sharp."}
         </p>
 
-        <div className="mt-4 flex flex-wrap gap-1.5" role="group" aria-label="Measure and leading presets">
+        <div dir="ltr" className="mt-4 flex flex-wrap gap-1.5" role="group" aria-label="Measure and leading presets">
           {measurePresets.map((preset) => (
             <button
               key={preset.id}
@@ -551,7 +591,7 @@ export function EditorialHierarchySection() {
           ))}
         </div>
 
-        <div className="mt-3 border border-border bg-card">
+        <div dir="ltr" className="mt-3 border border-border bg-card">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-dashed border-border bg-background px-4 py-2 font-mono text-[11px] leading-[1.3] tabular-nums">
             <span className="text-foreground">
               max-width: {activeMeasure.measureCh}ch · line-height: {activeMeasure.lineHeight}
@@ -572,25 +612,34 @@ export function EditorialHierarchySection() {
             </p>
           </div>
 
-          <div className="border-t border-dashed border-border px-4 py-2.5 font-mono text-[11px] leading-[1.45] text-muted-foreground">
-            {activeMeasure.diagnosis}
+          <div
+            dir={isFa ? "rtl" : "ltr"}
+            className={
+              isFa
+                ? "border-t border-dashed border-border px-4 py-2.5 text-[13px] leading-[1.7] text-muted-foreground"
+                : "border-t border-dashed border-border px-4 py-2.5 font-mono text-[11px] leading-[1.45] text-muted-foreground"
+            }
+          >
+            {isFa ? measureDiagnosisFa[activeMeasure.id] : activeMeasure.diagnosis}
           </div>
         </div>
       </section>
 
       <section className="portfolio-note-block" aria-labelledby="hierarchy-spec-sheet">
         <h2 id="hierarchy-spec-sheet" className="portfolio-note-block-heading text-balance">
-          6. Editorial tier cheat sheet
+          {isFa ? "۶. برگه‌ی تقلب لایه‌های تحریریه" : "6. Editorial tier cheat sheet"}
         </h2>
         <p className="portfolio-note-prose">
-          Starting values for a single-sans editorial column on the web. Adjust the base size first, then keep the ratios steady.
+          {isFa
+            ? "مقادیر شروع برای یک ستون تحریریه با یک فونت در وب. اول اندازه‌ی پایه را تنظیم کن و بعد نسبت‌ها را ثابت نگه دار."
+            : "Starting values for a single-sans editorial column on the web. Adjust the base size first, then keep the ratios steady."}
         </p>
 
         <dl className="portfolio-note-rules">
           {tierSpecs.map((item) => (
             <div key={item.tier} className="portfolio-note-rule">
-              <dt>{item.tier}</dt>
-              <dd className="font-mono text-[12px] tabular-nums">{item.spec}</dd>
+              <dt>{isFa ? (tierNamesFa[item.tier] ?? item.tier) : item.tier}</dt>
+              <dd dir="ltr" className="font-mono text-[12px] tabular-nums">{item.spec}</dd>
             </div>
           ))}
         </dl>

@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 
+import { useNoteLocale } from "@/components/note-locale-provider";
+
 type HsbColor = {
   h: number;
   s: number;
@@ -98,6 +100,37 @@ const colorRules: RuleSpec[] = [
   {
     term: "Luminosity",
     spec: "Perceived lightness of a hue at full S & B. Peaks at Yellow (60°), Cyan (180°), Magenta (300°); valleys at Red (0°), Green (120°), Blue (240°).",
+  },
+];
+
+const colorRulesFa: typeof colorRules = [
+  {
+    term: "رنگ پایه",
+    spec: "با یک رنگ اصلی شروع کن. به‌جای انتخاب پنج رنگ بی‌ربط، سایه‌ها، پس‌زمینه‌های روشن، کادرها و وضعیت‌ها را از همان بساز.",
+  },
+  {
+    term: "مدل HSB",
+    spec: "فام (۰ تا ۳۶۰ درجه)، اشباع (۰ تا ۱۰۰ درصد غلظت) و روشنایی (۰ تا ۱۰۰ درصد نور). تنظیمش بسیار قابل‌پیش‌بینی‌تر از RGB و Hex است.",
+  },
+  {
+    term: "نسخه‌ی تیره‌تر",
+    spec: "روشنایی پایین + اشباع بالا (و در صورت نیاز حرکت فام به سمت نزدیک‌ترین کمینه‌ی RGB یعنی ۰، ۱۲۰ یا ۲۴۰ درجه).",
+  },
+  {
+    term: "نسخه‌ی روشن‌تر",
+    spec: "روشنایی بالا + اشباع پایین (به سمت سفید: اشباع ۰٪ و روشنایی ۱۰۰٪؛ و در صورت نیاز حرکت فام به سمت ۶۰، ۱۸۰ یا ۳۰۰ درجه).",
+  },
+  {
+    term: "میان‌بر روشن‌تر کردن",
+    spec: "در فیگما یا CSS، شفافیت رنگ را روی پس‌زمینه‌ی سفید کم کن یا یک لایه‌ی سفید نیمه‌شفاف روی رنگ پایه بگذار.",
+  },
+  {
+    term: "چرا نه لایه‌ی مشکی؟",
+    spec: "اضافه کردن لایه‌ی مشکی فقط روشنایی را کم می‌کند و اشباع را بالا نمی‌برد؛ نتیجه تخت و کدر می‌شود.",
+  },
+  {
+    term: "درخشندگی (Luminosity)",
+    spec: "میزان روشنایی ادراکی هر فام در اشباع و روشنایی کامل. قله‌ها در زرد (۶۰°)، فیروزه‌ای (۱۸۰°) و سرخابی (۳۰۰°) و دره‌ها در قرمز (۰°)، سبز (۱۲۰°) و آبی (۲۴۰°) هستند.",
   },
 ];
 
@@ -217,6 +250,7 @@ const luminosityPoints: Array<{ deg: number; lum: number; label?: string; kind?:
 ];
 
 export function ColorInUiSection() {
+  const { isFa } = useNoteLocale();
   const [themeId, setThemeId] = useState<ThemePresetId>("blue");
   const [hsb, setHsb] = useState<HsbColor>({ h: 217, s: 78, b: 88 });
   const [shadowId, setShadowId] = useState<ShadowExampleId>("blue");
@@ -246,17 +280,26 @@ export function ColorInUiSection() {
       <section className="portfolio-note-block" aria-labelledby="color-variations">
         <div className="portfolio-note-block-heading-row">
           <h2 id="color-variations" className="portfolio-note-block-heading text-balance">
-            1. One base color, many variations
+            {isFa ? "۱. یک رنگ پایه، چندین تنوع" : "1. One base color, many variations"}
           </h2>
-          <span className="font-mono text-[11px] text-muted-foreground tabular-nums">
+          <span dir="ltr" className="font-mono text-[11px] text-muted-foreground tabular-nums">
             {formatHsb(activeTheme.base)}
           </span>
         </div>
         <p className="portfolio-note-prose">
-          Traditional color wheels (&ldquo;split-complementary palettes&rdquo;) rarely help in UI design. Most clean interfaces start with <strong>one theme color</strong> and build surfaces, borders, inputs, and states from lighter and darker variations of it.
+          {isFa ? (
+            <>
+              چرخه‌های رنگ سنتی (مثل پالت‌های مکمل جداشده) به‌ندرت در طراحی رابط کاربری به کار می‌آیند. بیشتر رابط‌های تمیز با{" "}
+              <strong>یک رنگ اصلی</strong> شروع می‌شوند و سطح‌ها، کادرها، ورودی‌ها و وضعیت‌ها را از نسخه‌های روشن‌تر و تیره‌تر همان رنگ می‌سازند.
+            </>
+          ) : (
+            <>
+              Traditional color wheels (&ldquo;split-complementary palettes&rdquo;) rarely help in UI design. Most clean interfaces start with <strong>one theme color</strong> and build surfaces, borders, inputs, and states from lighter and darker variations of it.
+            </>
+          )}
         </p>
 
-        <div className="mt-4 flex flex-wrap gap-1.5" role="group" aria-label="Base theme color">
+        <div dir="ltr" className="mt-4 flex flex-wrap gap-1.5" role="group" aria-label="Base theme color">
           {themePresets.map((preset) => (
             <button
               key={preset.id}
@@ -373,17 +416,26 @@ export function ColorInUiSection() {
       <section className="portfolio-note-block" aria-labelledby="color-hsb">
         <div className="portfolio-note-block-heading-row">
           <h2 id="color-hsb" className="portfolio-note-block-heading text-balance">
-            2. Switch your picker to HSB
+            {isFa ? "۲. انتخاب‌گر رنگ را روی HSB بگذار" : "2. Switch your picker to HSB"}
           </h2>
-          <span className="font-mono text-[11px] text-muted-foreground tabular-nums">
+          <span dir="ltr" className="font-mono text-[11px] text-muted-foreground tabular-nums">
             {pickerHex}
           </span>
         </div>
         <p className="portfolio-note-prose">
-          RGB and Hex hide how colors relate. <strong>HSB (Hue, Saturation, Brightness)</strong> matches how humans actually think about tweaking a color—drag each axis to see what it changes.
+          {isFa ? (
+            <>
+              فرمت‌های RGB و Hex رابطه‌ی بین رنگ‌ها را پنهان می‌کنند. مدل{" "}
+              <strong>HSB (فام، اشباع، روشنایی)</strong> با نحوه‌ی فکر کردن ذهن انسان درباره‌ی تغییر رنگ هماهنگ است؛ هر محور را بکش تا ببینی چه تغییری می‌دهد.
+            </>
+          ) : (
+            <>
+              RGB and Hex hide how colors relate. <strong>HSB (Hue, Saturation, Brightness)</strong> matches how humans actually think about tweaking a color—drag each axis to see what it changes.
+            </>
+          )}
         </p>
 
-        <div className="mt-4 border border-border bg-card p-4 sm:p-5">
+        <div dir="ltr" className="mt-4 border border-border bg-card p-4 sm:p-5">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-[148px_minmax(0,1fr)]">
             <div
               className="flex min-h-[124px] flex-col justify-between border border-border p-3"
@@ -484,13 +536,21 @@ export function ColorInUiSection() {
       {/* 3. The Core Rule: Shadows & Lighter Variations */}
       <section className="portfolio-note-block" aria-labelledby="color-core-rule">
         <h2 id="color-core-rule" className="portfolio-note-block-heading text-balance">
-          3. The core rule: S and B move in opposite directions
+          {isFa ? "۳. قاعده‌ی اصلی: اشباع و روشنایی در خلاف جهت هم حرکت می‌کنند" : "3. The core rule: S and B move in opposite directions"}
         </h2>
         <p className="portfolio-note-prose">
-          Look at real-world shadows. When a shadow hits a colored wall, brightness drops <strong>and</strong> saturation goes up. Overlaying translucent black only drops brightness—it never adds saturation—so the color turns muddy.
+          {isFa ? (
+            <>
+              به سایه‌ها در دنیای واقعی نگاه کن. وقتی سایه روی یک دیوار رنگی می‌افتد، روشنایی پایین می‌آید <strong>و هم‌زمان</strong> اشباع بالا می‌رود. انداختن یک لایه‌ی مشکی نیمه‌شفاف فقط روشنایی را کم می‌کند و اشباعی اضافه نمی‌کند، پس رنگ کدر و خفه می‌شود.
+            </>
+          ) : (
+            <>
+              Look at real-world shadows. When a shadow hits a colored wall, brightness drops <strong>and</strong> saturation goes up. Overlaying translucent black only drops brightness—it never adds saturation—so the color turns muddy.
+            </>
+          )}
         </p>
 
-        <div className="mt-4 flex flex-wrap gap-1.5" role="group" aria-label="Shadow example">
+        <div dir="ltr" className="mt-4 flex flex-wrap gap-1.5" role="group" aria-label="Shadow example">
           {shadowExamples.map((example) => (
             <button
               key={example.id}
@@ -642,13 +702,15 @@ export function ColorInUiSection() {
       {/* 4. Element states are variations */}
       <section className="portfolio-note-block" aria-labelledby="color-states">
         <h2 id="color-states" className="portfolio-note-block-heading text-balance">
-          4. Element states are just variations
+          {isFa ? "۴. وضعیت‌های هر عنصر فقط تنوع‌های رنگی‌اند" : "4. Element states are just variations"}
         </h2>
         <p className="portfolio-note-prose">
-          A button&rsquo;s default, hover, active, and disabled states are not &ldquo;a palette of 4 greens&rdquo;. They are one base color shifted lighter or darker in HSB.
+          {isFa
+            ? "وضعیت‌های پیش‌فرض، هاور، فعال و غیرفعال یک دکمه «پالتی از چهار رنگ سبز» نیستند؛ همان یک رنگ پایه‌اند که در فضای HSB کمی روشن‌تر یا تیره‌تر شده است."
+            : "A button’s default, hover, active, and disabled states are not “a palette of 4 greens”. They are one base color shifted lighter or darker in HSB."}
         </p>
 
-        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div dir="ltr" className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
           {/* Button states */}
           <div className="border border-border bg-card p-4">
             <div className="mb-3 font-mono text-[10px] uppercase tracking-[0.08em] text-muted-foreground">
@@ -749,14 +811,22 @@ export function ColorInUiSection() {
       {/* 5. Hue & Luminosity */}
       <section className="portfolio-note-block" aria-labelledby="color-hue-luminosity">
         <h2 id="color-hue-luminosity" className="portfolio-note-block-heading text-balance">
-          5. What about Hue? Follow luminosity
+          {isFa ? "۵. تکلیف فام (Hue) چیست؟ از درخشندگی پیروی کن" : "5. What about Hue? Follow luminosity"}
         </h2>
         <p className="portfolio-note-prose">
-          Hue is secondary—you can often ignore it—but every hue has its own <strong>luminosity</strong> (perceived lightness) even at 100% S and 100% B. Yellow looks bright; Blue looks dark.
+          {isFa ? (
+            <>
+              فام در درجه‌ی دوم اهمیت است و خیلی وقت‌ها می‌شود نادیده‌اش گرفت، اما هر فام حتی در اشباع ۱۰۰٪ و روشنایی ۱۰۰٪، <strong>درخشندگی</strong> ادراکی خودش را دارد: زرد روشن دیده می‌شود و آبی تیره.
+            </>
+          ) : (
+            <>
+              Hue is secondary—you can often ignore it—but every hue has its own <strong>luminosity</strong> (perceived lightness) even at 100% S and 100% B. Yellow looks bright; Blue looks dark.
+            </>
+          )}
         </p>
 
         {/* Visual luminosity wave chart */}
-        <div className="mt-4 border border-border bg-card p-4">
+        <div dir="ltr" className="mt-4 border border-border bg-card p-4">
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.06em] text-muted-foreground">
             <span>Perceived lightness across 0°–360° (at S 100%, B 100%)</span>
             <span>Peaks = CMY · Valleys = RGB</span>
@@ -889,17 +959,19 @@ export function ColorInUiSection() {
       {/* 6. Cheat sheet */}
       <section className="portfolio-note-block" aria-labelledby="color-cheat-sheet">
         <h2 id="color-cheat-sheet" className="portfolio-note-block-heading text-balance">
-          6. Practical color cheat sheet
+          {isFa ? "۶. برگه‌ی تقلب عملی رنگ" : "6. Practical color cheat sheet"}
         </h2>
         <p className="portfolio-note-prose">
-          Everything to remember when adjusting color in Figma or CSS.
+          {isFa
+            ? "همه‌ی چیزهایی که هنگام تنظیم رنگ در فیگما یا CSS باید یادت بماند."
+            : "Everything to remember when adjusting color in Figma or CSS."}
         </p>
 
         <dl className="portfolio-note-rules">
-          {colorRules.map((item) => (
+          {(isFa ? colorRulesFa : colorRules).map((item) => (
             <div key={item.term} className="portfolio-note-rule">
               <dt>{item.term}</dt>
-              <dd className="font-mono text-[12px] tabular-nums">{item.spec}</dd>
+              <dd className={isFa ? "" : "font-mono text-[12px] tabular-nums"}>{item.spec}</dd>
             </div>
           ))}
         </dl>

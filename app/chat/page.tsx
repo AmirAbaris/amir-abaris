@@ -22,10 +22,10 @@ export default function ChatPage() {
           </Link>
         </nav>
         <div className="text-right">
-          <Link href="/" className="font-pixel text-type-body leading-[1.2] text-foreground hover:underline">
+          <Link href="/" className="font-heading text-type-body font-semibold tracking-[-0.015em] leading-[1.2] text-foreground hover:underline">
             {profile.name}
           </Link>
-          <p className="mt-1 font-mono text-type-caption leading-[1.4] text-muted-foreground">{profile.noun}</p>
+          <p className="mt-1 font-sans text-type-caption leading-[1.4] text-muted-foreground">{profile.noun}</p>
         </div>
       </header>
       <h1 className="sr-only">Ask Amir’s AI</h1>

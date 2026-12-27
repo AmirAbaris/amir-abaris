@@ -319,7 +319,7 @@ export function ColorInUiSection() {
         </div>
 
         {/* 5-step swatch ramp */}
-        <div className="mt-3 grid grid-cols-2 border border-border bg-card sm:grid-cols-5">
+        <div className="mt-3 grid grid-cols-2 overflow-hidden rounded-[var(--radius-surface)] border border-border bg-card shadow-[var(--shadow-sm)] sm:grid-cols-5">
           {ramp.map((step) => {
             const hex = hsbToHex(step.color);
             const textColor = getReadableTextColor(step.color);
@@ -352,7 +352,7 @@ export function ColorInUiSection() {
         </div>
 
         {/* Live mini UI built from those exact 5 variations */}
-        <div className="mt-3 border border-border bg-card p-4">
+        <div className="mt-3 overflow-hidden rounded-[var(--radius-surface)] border border-border bg-card shadow-[var(--shadow-sm)] p-4">
           <div className="mb-2.5 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.06em] text-muted-foreground">
             <span>Mini UI from 1 base color</span>
             <span>5 variations · 0 extra hues</span>
@@ -435,7 +435,7 @@ export function ColorInUiSection() {
           )}
         </p>
 
-        <div dir="ltr" className="mt-4 border border-border bg-card p-4 sm:p-5">
+        <div dir="ltr" className="mt-4 overflow-hidden rounded-[var(--radius-surface)] border border-border bg-card shadow-[var(--shadow-sm)] p-4 sm:p-5">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-[148px_minmax(0,1fr)]">
             <div
               className="flex min-h-[124px] flex-col justify-between border border-border p-3"
@@ -566,8 +566,8 @@ export function ColorInUiSection() {
 
         {/* Darker comparison: Black overlay vs HSB rule */}
         <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div className="flex flex-col border border-border bg-card">
-            <div className="flex items-center justify-between border-b border-dashed border-border bg-background px-3.5 py-2 font-mono text-[11px] tabular-nums">
+          <div className="flex flex-col overflow-hidden rounded-[var(--radius-surface)] border border-border bg-card shadow-[var(--shadow-sm)]">
+            <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--band-warm)] px-3.5 py-2 font-mono text-[11px] tabular-nums">
               <span className="text-foreground">Black overlay (B ↓ only)</span>
               <span className="text-muted-foreground">Muddy</span>
             </div>
@@ -605,7 +605,7 @@ export function ColorInUiSection() {
           </div>
 
           <div className="flex flex-col border border-[var(--border-strong)] bg-card">
-            <div className="flex items-center justify-between border-b border-dashed border-border bg-background px-3.5 py-2 font-mono text-[11px] tabular-nums">
+            <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--band-warm)] px-3.5 py-2 font-mono text-[11px] tabular-nums">
               <span className="text-foreground">HSB shadow rule (S ↑ + B ↓)</span>
               <span className="text-muted-foreground">Rich</span>
             </div>
@@ -644,7 +644,7 @@ export function ColorInUiSection() {
         </div>
 
         {/* Lighter variation strip heading to white */}
-        <div className="mt-4 border border-border bg-card p-4">
+        <div className="mt-4 overflow-hidden rounded-[var(--radius-surface)] border border-border bg-card shadow-[var(--shadow-sm)] p-4">
           <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] tabular-nums">
             <span className="text-foreground">Lighter variation = S ↓ + B ↑ → ends at white</span>
             <span className="text-muted-foreground">Shortcut: lower opacity on white</span>
@@ -712,7 +712,7 @@ export function ColorInUiSection() {
 
         <div dir="ltr" className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
           {/* Button states */}
-          <div className="border border-border bg-card p-4">
+          <div className="overflow-hidden rounded-[var(--radius-surface)] border border-border bg-card shadow-[var(--shadow-sm)] p-4">
             <div className="mb-3 font-mono text-[10px] uppercase tracking-[0.08em] text-muted-foreground">
               Action button · Green (H 122°)
             </div>
@@ -761,7 +761,7 @@ export function ColorInUiSection() {
           </div>
 
           {/* Nav tab states */}
-          <div className="border border-border bg-card p-4">
+          <div className="overflow-hidden rounded-[var(--radius-surface)] border border-border bg-card shadow-[var(--shadow-sm)] p-4">
             <div className="mb-3 font-mono text-[10px] uppercase tracking-[0.08em] text-muted-foreground">
               Header nav · Orange (H 24°)
             </div>
@@ -826,7 +826,7 @@ export function ColorInUiSection() {
         </p>
 
         {/* Visual luminosity wave chart */}
-        <div dir="ltr" className="mt-4 border border-border bg-card p-4">
+        <div dir="ltr" className="mt-4 overflow-hidden rounded-[var(--radius-surface)] border border-border bg-card shadow-[var(--shadow-sm)] p-4">
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.06em] text-muted-foreground">
             <span>Perceived lightness across 0°–360° (at S 100%, B 100%)</span>
             <span>Peaks = CMY · Valleys = RGB</span>
@@ -933,7 +933,7 @@ export function ColorInUiSection() {
           </svg>
 
           {/* Two direction cards */}
-          <div className="mt-3 grid grid-cols-1 gap-3 border-t border-dashed border-border pt-3 sm:grid-cols-2">
+          <div className="mt-3 grid grid-cols-1 gap-3 border-t border-[var(--border-subtle)] pt-3 sm:grid-cols-2">
             <div className="border border-border bg-background p-3">
               <div className="font-mono text-[11px] font-medium text-foreground">
                 Darker → shift Hue toward RGB

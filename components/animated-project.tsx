@@ -61,7 +61,7 @@ export function AnimatedProject({
         >
           <span className="portfolio-project-icon"><Icon aria-hidden="true" className="size-[17px]" strokeWidth={1.7} /></span>
           <span className="min-w-0 flex-1">
-            <span className="portfolio-project-title block font-sans text-type-body font-medium leading-[1.35] text-foreground">{project.title}</span>
+            <span className="portfolio-project-title block font-sans text-type-body font-medium tracking-[-0.01em] leading-[1.35] text-foreground">{project.title}</span>
             <span className="mt-0.5 block text-type-ui leading-[1.5] text-muted-foreground">{project.tagline}</span>
           </span>
           {stars !== null && stars > 0 ? (

@@ -10,6 +10,12 @@ type DesignNoteCoverProps = {
   priority?: boolean;
 };
 
+const COVER_ASSET_VERSION = "v2";
+
+function versionedCoverSrc(src: string) {
+  return src.includes("?") ? `${src}&v=${COVER_ASSET_VERSION}` : `${src}?v=${COVER_ASSET_VERSION}`;
+}
+
 export function DesignNoteCover({
   note,
   className,
@@ -19,7 +25,7 @@ export function DesignNoteCover({
   if (!note.coverLightSrc) {
     return (
       <Image
-        src={note.coverSrc}
+        src={versionedCoverSrc(note.coverSrc)}
         alt={note.coverAlt}
         fill
         className={cn("portfolio-note-cover-image object-cover", className)}
@@ -32,7 +38,7 @@ export function DesignNoteCover({
   return (
     <>
       <Image
-        src={note.coverLightSrc}
+        src={versionedCoverSrc(note.coverLightSrc)}
         alt={note.coverAlt}
         fill
         className={cn("portfolio-note-cover-image object-cover dark:hidden", className)}
@@ -40,7 +46,7 @@ export function DesignNoteCover({
         priority={priority}
       />
       <Image
-        src={note.coverSrc}
+        src={versionedCoverSrc(note.coverSrc)}
         alt={note.coverAlt}
         fill
         className={cn("portfolio-note-cover-image hidden object-cover dark:block", className)}

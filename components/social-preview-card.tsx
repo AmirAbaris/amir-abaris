@@ -130,7 +130,7 @@ function GithubPreviewCard({ githubPreview }: { githubPreview?: GithubHoverData 
             />
           </div>
           <div className="min-w-0">
-            <p className="truncate font-pixel text-type-ui leading-[1.2] text-foreground">
+            <p className="truncate font-sans font-semibold tracking-[-0.01em] text-type-ui leading-[1.25] text-foreground">
               {profile.name}
             </p>
             <p className="truncate font-mono text-[11px] leading-[1.35] text-muted-foreground">
@@ -223,7 +223,7 @@ function XPreviewCard() {
         </div>
 
         <div className="mt-2.5">
-          <p className="font-pixel text-type-ui leading-[1.25] text-foreground">{profile.name}</p>
+          <p className="font-sans font-semibold tracking-[-0.01em] text-type-ui leading-[1.25] text-foreground">{profile.name}</p>
           <p className="mt-0.5 font-mono text-type-caption leading-[1.35] text-muted-foreground">
             {profile.handle}
           </p>
@@ -272,7 +272,7 @@ function LinkedInPreviewCard() {
         </div>
 
         <div className="mt-2.5">
-          <p className="font-pixel text-type-ui leading-[1.25] text-foreground">{profile.name}</p>
+          <p className="font-sans font-semibold tracking-[-0.01em] text-type-ui leading-[1.25] text-foreground">{profile.name}</p>
           <p className="mt-1 text-pretty font-sans text-[13px] leading-[1.4] text-foreground/90">
             {profile.headline}
           </p>
@@ -320,7 +320,7 @@ function YouTubePreviewCard() {
         </div>
 
         <div className="mt-2.5">
-          <p className="font-pixel text-type-ui leading-[1.25] text-foreground">{profile.name}</p>
+          <p className="font-sans font-semibold tracking-[-0.01em] text-type-ui leading-[1.25] text-foreground">{profile.name}</p>
           <p className="mt-0.5 font-mono text-type-caption leading-[1.35] text-muted-foreground">
             {profile.handle} · {profile.subscribers}
           </p>

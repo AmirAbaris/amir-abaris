@@ -23,17 +23,17 @@ export async function HomeView() {
   return (
     <main id="main" className="portfolio-shell">
       <header id="top" className="portfolio-header">
-        <div>
-          <h1 className="font-pixel text-balance text-type-title leading-[1.2] text-foreground">
+        <div className="min-w-0">
+          <h1 className="font-display text-balance text-type-title font-semibold tracking-[-0.025em] leading-[1.15] text-foreground">
             {profile.name}
           </h1>
-          <p className="mt-1 font-mono text-type-ui leading-[1.45] text-muted-foreground">{profile.noun}</p>
+          <p className="mt-1.5 font-mono text-type-ui leading-[1.4] text-muted-foreground">{profile.noun}</p>
         </div>
 
         <SocialLinks />
       </header>
 
-      <div className="mt-8 flex max-w-[65ch] flex-col gap-3 text-pretty text-type-body leading-[1.6] text-foreground sm:mt-9">
+      <div className="mt-7 flex max-w-[60ch] flex-col gap-3 text-pretty text-type-body leading-[1.6] text-foreground sm:mt-8">
         <p>{profile.summary}</p>
         <SocialInlineLinks githubPreview={githubPreview} />
       </div>
@@ -56,7 +56,7 @@ export async function HomeView() {
 
       <footer id="contact" className="portfolio-footer">
         <div>
-          <h2 className="font-pixel text-type-heading leading-[1.3] text-foreground">Let’s talk</h2>
+          <h2 className="font-heading text-type-heading font-semibold tracking-[-0.015em] leading-[1.25] text-foreground">Let’s talk</h2>
           <p className="mt-1 text-pretty text-type-ui leading-[1.5] text-muted-foreground">
             {profile.availability.open
               ? profile.availability.label

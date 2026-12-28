@@ -132,7 +132,7 @@ export const projects: Project[] = [
     liveUrl: "https://diffly-sigma.vercel.app",
     proof: "41 challenges · 6 langs",
     demo: {
-      src: "https://ytl5th3czs2wdcnx.public.blob.vercel-storage.com/videos/diffly-demo.mp4",
+      src: "https://ytl5th3czs2wdcnx.public.blob.vercel-storage.com/videos/diffly-demo.mp4?v=2",
       poster: "/videos/diffly-poster.jpg",
       width: 1280,
       height: 800,

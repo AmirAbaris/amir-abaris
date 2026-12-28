@@ -193,12 +193,6 @@ export function FeaturedProjectCard({
 
   return (
     <ProjectShowcaseRoot variant={isFlagship ? "flagship" : "compact"}>
-      {project.demo ? (
-        <ProjectShowcaseStage>
-          <ProjectVideoStage demo={project.demo} />
-        </ProjectShowcaseStage>
-      ) : null}
-
       <ProjectShowcaseBody>
         <div className="portfolio-showcase-header">
           <div className="portfolio-showcase-title-group">
@@ -218,32 +212,69 @@ export function FeaturedProjectCard({
           <ProjectShowcaseInstall command={project.installCommand} />
         ) : null}
 
-        <div className="portfolio-showcase-actions">
-          <div className="portfolio-showcase-links">
-            {project.liveUrl ? (
+        {!project.demo ? (
+          <div className="portfolio-showcase-actions">
+            <div className="portfolio-showcase-links">
+              {project.liveUrl ? (
+                <Link
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="portfolio-showcase-primary"
+                >
+                  {primaryLabel}
+                  <ArrowUpRightIcon aria-hidden="true" className="size-3.5" strokeWidth={1.85} />
+                </Link>
+              ) : null}
               <Link
-                href={project.liveUrl}
+                href={project.repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="portfolio-showcase-primary"
+                className="portfolio-project-source"
               >
-                {primaryLabel}
-                <ArrowUpRightIcon aria-hidden="true" className="size-3.5" strokeWidth={1.85} />
+                View source
+                <ArrowUpRightIcon aria-hidden="true" className="size-3.5" />
               </Link>
-            ) : null}
-            <Link
-              href={project.repoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="portfolio-project-source"
-            >
-              View source
-              <ArrowUpRightIcon aria-hidden="true" className="size-3.5" />
-            </Link>
+            </div>
+            <ProjectShowcaseNotesTrigger />
           </div>
-          <ProjectShowcaseNotesTrigger />
-        </div>
+        ) : null}
       </ProjectShowcaseBody>
+
+      {project.demo ? (
+        <>
+          <ProjectShowcaseStage>
+            <ProjectVideoStage demo={project.demo} />
+          </ProjectShowcaseStage>
+          <div className="portfolio-showcase-footer">
+            <div className="portfolio-showcase-actions portfolio-showcase-actions--flush">
+              <div className="portfolio-showcase-links">
+                {project.liveUrl ? (
+                  <Link
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="portfolio-showcase-primary"
+                  >
+                    {primaryLabel}
+                    <ArrowUpRightIcon aria-hidden="true" className="size-3.5" strokeWidth={1.85} />
+                  </Link>
+                ) : null}
+                <Link
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="portfolio-project-source"
+                >
+                  View source
+                  <ArrowUpRightIcon aria-hidden="true" className="size-3.5" />
+                </Link>
+              </div>
+              <ProjectShowcaseNotesTrigger />
+            </div>
+          </div>
+        </>
+      ) : null}
 
       <ProjectShowcaseNotesContent>
         <div className="portfolio-project-meta">

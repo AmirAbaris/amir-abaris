@@ -1089,7 +1089,8 @@
   }
 
   .portfolio-showcase-stage {
-    padding: 8px;
+    padding: 0;
+    border-top: 1px solid var(--border-subtle);
     border-bottom: 1px solid var(--border-subtle);
     background: var(--band-warm);
   }
@@ -1098,8 +1099,6 @@
     position: relative;
     width: 100%;
     overflow: hidden;
-    border: 1px solid var(--border-subtle);
-    border-radius: calc(var(--radius-surface) - 4px);
     background: var(--secondary);
   }
 
@@ -1303,6 +1302,10 @@
     transform: scale(0.97);
   }
 
+  .portfolio-showcase-footer {
+    padding: 12px 20px;
+  }
+
   .portfolio-showcase-actions {
     display: flex;
     flex-wrap: wrap;
@@ -1310,6 +1313,10 @@
     justify-content: space-between;
     gap: 10px 14px;
     margin-top: 14px;
+  }
+
+  .portfolio-showcase-actions--flush {
+    margin-top: 0;
   }
 
   .portfolio-showcase-links {

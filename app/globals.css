@@ -1434,11 +1434,11 @@
   .portfolio-other-project-stars {
     display: inline-flex;
     align-items: center;
-    gap: 2px;
-    margin-left: 5px;
+    gap: 3px;
     color: var(--muted-foreground);
     font-family: var(--font-geist-mono), monospace;
     font-size: 11px;
+    line-height: 1;
     font-variant-numeric: tabular-nums;
   }
 
@@ -1449,7 +1449,7 @@
   .portfolio-other-projects-row {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
     gap: 6px 12px;
   }
 
@@ -1463,16 +1463,20 @@
   .portfolio-other-projects-list {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
     gap: 4px 8px;
   }
 
   .portfolio-other-projects-sep {
     color: var(--border);
+    line-height: 1;
     user-select: none;
   }
 
   .portfolio-other-project-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
     padding: 3px 10px;
     border: 1px solid transparent;
     border-radius: var(--radius-pill);

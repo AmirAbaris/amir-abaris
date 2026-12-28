@@ -130,7 +130,6 @@ export const projects: Project[] = [
     },
     repoUrl: "https://github.com/AmirAbaris/diffly",
     liveUrl: "https://diffly-sigma.vercel.app",
-    proof: "41 challenges · 6 langs",
     demo: {
       src: "https://ytl5th3czs2wdcnx.public.blob.vercel-storage.com/videos/diffly-demo.mp4?v=2",
       poster: "/videos/diffly-poster.jpg",
@@ -156,7 +155,6 @@ export const projects: Project[] = [
     },
     repoUrl: "https://github.com/AmirAbaris/webhook-kit",
     liveUrl: "https://webhook-kit.vercel.app",
-    proof: "0 deps · npm",
     installCommand: "npm i @amirabaris/webhook-kit",
   },
   {

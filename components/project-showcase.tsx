@@ -11,7 +11,6 @@ import {
   ChevronDownIcon,
   Code2Icon,
   CopyIcon,
-  GitPullRequestIcon,
   SearchCodeIcon,
   TerminalIcon,
   WandSparklesIcon,
@@ -19,6 +18,7 @@ import {
 } from "lucide-react";
 
 import { ClarityLadderList } from "@/components/clarity-ladder";
+import { DifflyIcon } from "@/components/diffly-icon";
 import { MetricText } from "@/components/metric-text";
 import { ProjectStackIcons } from "@/components/project-stack-icons";
 import { ProjectVideoStage } from "@/components/project-video-stage";
@@ -44,7 +44,7 @@ const fallbackIcons = [Code2Icon, CalendarDaysIcon, WandSparklesIcon, BotIcon];
 
 function getProjectIcon(title: string, index: number) {
   const normalized = title.toLowerCase();
-  if (normalized.includes("diffly")) return GitPullRequestIcon;
+  if (normalized.includes("diffly")) return DifflyIcon;
   if (normalized.includes("webhook")) return WebhookIcon;
   if (normalized.includes("rag")) return SearchCodeIcon;
   if (normalized.includes("parked")) return CarFrontIcon;

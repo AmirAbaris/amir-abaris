@@ -322,7 +322,7 @@ function YouTubePreviewCard() {
         <div className="mt-2.5">
           <p className="font-sans font-semibold tracking-[-0.01em] text-type-ui leading-[1.25] text-foreground">{profile.name}</p>
           <p className="mt-0.5 font-mono text-type-caption leading-[1.35] text-muted-foreground">
-            {profile.handle} · {profile.subscribers}
+            {profile.handle}
           </p>
         </div>
       </div>

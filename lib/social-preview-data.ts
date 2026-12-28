@@ -59,7 +59,6 @@ export type YouTubePreviewProfile = {
   href: string;
   name: string;
   handle: string;
-  subscribers: string;
   avatar: StaticImageData;
   banner: StaticImageData;
 };
@@ -112,7 +111,6 @@ export const socialPreviewProfiles: {
     href: profile.links.youtube,
     name: "Amir Abaris",
     handle: "@abaris-aa",
-    subscribers: "66 subscribers",
     avatar: youtubeAvatarImage,
     banner: sharedBannerImage,
   },

@@ -2,13 +2,19 @@
 
 import { Fragment, useId, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRightIcon } from "lucide-react";
+import { ArrowUpRightIcon, StarIcon } from "lucide-react";
 
 import { ClarityLadderList } from "@/components/clarity-ladder";
 import { ProjectStackIcons } from "@/components/project-stack-icons";
 import type { Project } from "@/lib/site-data";
 
-export function OtherProjectsStrip({ projects }: { projects: Project[] }) {
+export function OtherProjectsStrip({
+  projects,
+  endpointStars = null,
+}: {
+  projects: Project[];
+  endpointStars?: number | null;
+}) {
   const [selectedTitle, setSelectedTitle] = useState<string | null>(null);
   const drawerId = useId();
 
@@ -40,6 +46,12 @@ export function OtherProjectsStrip({ projects }: { projects: Project[] }) {
                   }
                 >
                   {project.title}
+                  {project.showGitHubStars && endpointStars ? (
+                    <span className="portfolio-other-project-stars" aria-label={`${endpointStars} GitHub stars`}>
+                      <StarIcon aria-hidden="true" className="size-3" />
+                      {endpointStars}
+                    </span>
+                  ) : null}
                 </button>
               </Fragment>
             );

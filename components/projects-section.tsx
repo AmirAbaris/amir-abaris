@@ -1,4 +1,4 @@
-import { AnimatedProject } from "@/components/animated-project";
+import { FeaturedProjectCard } from "@/components/project-showcase";
 import { OtherProjectsStrip } from "@/components/other-projects-strip";
 import { projects } from "@/lib/site-data";
 
@@ -9,11 +9,11 @@ async function getEndpointStars() {
       signal: AbortSignal.timeout(4000),
       next: { revalidate: 900 },
     });
-    if (!response.ok) return 21;
+    if (!response.ok) return 23;
     const repository: { stargazers_count?: number } = await response.json();
-    return Math.max(repository.stargazers_count ?? 21, 21);
+    return Math.max(repository.stargazers_count ?? 23, 23);
   } catch {
-    return 21;
+    return 23;
   }
 }
 
@@ -27,18 +27,12 @@ export async function ProjectsSection() {
       <div className="portfolio-section-heading">
         <h2 id="projects-heading">Featured work</h2>
       </div>
-      <div className="flex flex-col gap-1">
+      <div className="flex flex-col gap-4">
         {featuredProjects.map((project, index) => (
-          <AnimatedProject
-            key={project.title}
-            project={project}
-            index={index}
-            stars={project.showGitHubStars ? endpointStars : null}
-            defaultOpen={index === 0}
-          />
+          <FeaturedProjectCard key={project.title} project={project} index={index} />
         ))}
       </div>
-      <OtherProjectsStrip projects={otherProjects} />
+      <OtherProjectsStrip projects={otherProjects} endpointStars={endpointStars} />
     </section>
   );
 }

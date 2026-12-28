@@ -14,6 +14,14 @@ export type Experience = {
   achievements: string[];
 };
 
+export type ProjectDemo = {
+  src: string;
+  poster: string;
+  width: number;
+  height: number;
+  label: string;
+};
+
 export type Project = {
   title: string;
   tagline: string;
@@ -25,6 +33,12 @@ export type Project = {
   repoUrl: string;
   /** Optional link to a live site or app store listing for the project. */
   liveUrl?: string;
+  /** Single high-signal metric or status badge shown in the card header. */
+  proof?: string;
+  /** Optional copyable install command for developer libraries. */
+  installCommand?: string;
+  /** Optional muted product walkthrough video shown as the flagship stage. */
+  demo?: ProjectDemo;
   /** Show the public repository star count only when it adds useful context. */
   showGitHubStars?: boolean;
   previewImage?: string;
@@ -116,10 +130,18 @@ export const projects: Project[] = [
     },
     repoUrl: "https://github.com/AmirAbaris/diffly",
     liveUrl: "https://diffly-sigma.vercel.app",
+    proof: "41 challenges · 6 langs",
+    demo: {
+      src: "https://ytl5th3czs2wdcnx.public.blob.vercel-storage.com/videos/diffly-demo.mp4?v=2",
+      poster: "/videos/diffly-poster.jpg",
+      width: 1280,
+      height: 800,
+      label: "Diffly walkthrough showing code-review diff flagging, deterministic scoring, and Agent Coach",
+    },
   },
   {
     title: "webhook-kit",
-    tagline: "Edge-safe webhook verification that prevents raw-body HMAC failures",
+    tagline: "Edge-safe webhook verification with zero stream lock and AGENTS.md guardrails",
     year: "2026",
     role: "Open-source build · Published on npm",
     tier: "featured",
@@ -134,13 +156,15 @@ export const projects: Project[] = [
     },
     repoUrl: "https://github.com/AmirAbaris/webhook-kit",
     liveUrl: "https://webhook-kit.vercel.app",
+    proof: "0 deps · npm",
+    installCommand: "npm i @amirabaris/webhook-kit",
   },
   {
     title: "Endpoint Forge",
     tagline: "Mock API workbench for shipping frontend flows before backend endpoints exist",
     year: "2026",
     role: "**3-person collaboration** · End-to-end build",
-    tier: "featured",
+    tier: "other",
     stack: [
       "React",
       "TypeScript",
@@ -160,7 +184,6 @@ export const projects: Project[] = [
         "Open-source at **23+ GitHub stars**, letting frontend and QA teams call live mock endpoints without backend code.",
     },
     repoUrl: "https://github.com/Bytepute/endpointForge",
-    liveUrl: "https://www.endpointforge.ir",
     showGitHubStars: true,
     previewImage: "/images/endpoint-forge.jpg",
   },

@@ -1,6 +1,8 @@
 "use client";
 
 import { useNoteLocale } from "@/components/note-locale-provider";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { cn } from "@/lib/utils";
 
 type NoteLanguageSwitcherProps = {
   className?: string;
@@ -10,30 +12,34 @@ export function NoteLanguageSwitcher({ className }: NoteLanguageSwitcherProps) {
   const { locale, setLocale } = useNoteLocale();
 
   return (
-    <div
-      role="group"
+    <ToggleGroup
+      type="single"
+      size="sm"
+      spacing={0}
+      value={locale}
+      onValueChange={(value) => {
+        if (value === "en" || value === "fa") {
+          setLocale(value);
+        }
+      }}
       aria-label="Note language"
-      className={className ? `portfolio-lang-switch ${className}` : "portfolio-lang-switch"}
+      className={cn("portfolio-lang-switch", className)}
     >
-      <button
-        type="button"
+      <ToggleGroupItem
+        value="en"
         data-lang="en"
-        aria-pressed={locale === "en"}
-        onClick={() => setLocale("en")}
-        className="portfolio-lang-switch-btn"
+        className="portfolio-lang-switch-btn h-6.5 min-w-9 rounded-full px-2.5 data-[state=on]:bg-primary data-[state=on]:text-primary-foreground"
       >
         EN
-      </button>
-      <button
-        type="button"
+      </ToggleGroupItem>
+      <ToggleGroupItem
+        value="fa"
         data-lang="fa"
         lang="fa"
-        aria-pressed={locale === "fa"}
-        onClick={() => setLocale("fa")}
-        className="portfolio-lang-switch-btn"
+        className="portfolio-lang-switch-btn h-6.5 min-w-9 rounded-full px-2.5 data-[state=on]:bg-primary data-[state=on]:text-primary-foreground"
       >
         فا
-      </button>
-    </div>
+      </ToggleGroupItem>
+    </ToggleGroup>
   );
 }

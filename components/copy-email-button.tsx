@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { CheckIcon } from "lucide-react";
 
+import { Button } from "@/components/ui/button";
+
 type CopyEmailButtonProps = {
   email: string;
   label?: string;
@@ -72,8 +74,9 @@ export function CopyEmailButton({ email, label = "Get in touch" }: CopyEmailButt
 
   return (
     <>
-      <button
+      <Button
         type="button"
+        variant="outline"
         onClick={handleCopy}
         data-copied={copied ? "true" : "false"}
         title={`Copy ${email}`}
@@ -89,7 +92,7 @@ export function CopyEmailButton({ email, label = "Get in touch" }: CopyEmailButt
             <span>Email copied</span>
           </span>
         </span>
-      </button>
+      </Button>
       <span className="sr-only" role="status" aria-live="polite">
         {copied ? `Copied ${email} to clipboard.` : ""}
       </span>

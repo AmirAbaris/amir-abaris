@@ -1393,30 +1393,51 @@
   }
 
   .portfolio-showcase-notes-chevron {
-    transition: transform 180ms var(--ease-out);
+    transition: transform 200ms var(--ease-out);
   }
 
   .portfolio-showcase-notes-trigger[data-state="open"] .portfolio-showcase-notes-chevron {
     transform: rotate(180deg);
   }
 
-  .portfolio-showcase-notes {
+  .shadcn-collapse-content {
     display: grid;
     grid-template-rows: 0fr;
     opacity: 0;
+    visibility: hidden;
     transition:
-      grid-template-rows 240ms var(--ease-out),
-      opacity 180ms var(--ease-out);
+      grid-template-rows 180ms var(--ease-out),
+      opacity 140ms var(--ease-out),
+      visibility 180ms;
   }
 
-  .portfolio-showcase-notes[data-state="open"] {
+  [data-state="open"] > .shadcn-collapse-content {
     grid-template-rows: 1fr;
     opacity: 1;
+    visibility: visible;
+    transition:
+      grid-template-rows 220ms var(--ease-out),
+      opacity 180ms var(--ease-out),
+      visibility 220ms;
   }
 
-  .portfolio-showcase-notes-inner {
+  .shadcn-collapse-inner {
     min-height: 0;
     overflow: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .shadcn-collapse-content,
+    [data-state="open"] > .shadcn-collapse-content {
+      transition:
+        grid-template-rows 0ms,
+        opacity 120ms ease,
+        visibility 120ms;
+    }
+
+    .portfolio-showcase-notes-chevron {
+      transition: none;
+    }
   }
 
   .portfolio-showcase-notes-panel {
@@ -1832,7 +1853,8 @@
     }
   }
 
-  .portfolio-lang-switch-btn[aria-pressed="true"] {
+  .portfolio-lang-switch-btn[aria-pressed="true"],
+  .portfolio-lang-switch-btn[data-state="on"] {
     background: var(--primary);
     color: var(--primary-foreground);
   }

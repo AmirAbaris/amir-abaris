@@ -8,11 +8,13 @@ import { EditorialHierarchySection } from "@/components/editorial-hierarchy-sect
 import { InterfaceDetailsSection } from "@/components/interface-details-section";
 import { LawsOfUxSection } from "@/components/laws-of-ux-section";
 import { NoteLocaleProvider } from "@/components/note-locale-provider";
+import { PortfolioRedesignSection } from "@/components/portfolio-redesign-section";
 import { getAllDesignNoteSlugs, getDesignNote } from "@/lib/design-notes-data";
 import { createPageMetadata } from "@/lib/seo";
 import { buildDesignNoteJsonLd } from "@/lib/seo/json-ld";
 
 const noteCustomSections: Partial<Record<string, ComponentType>> = {
+  "portfolio-ui-evolution": PortfolioRedesignSection,
   "interface-details": InterfaceDetailsSection,
   "color-in-ui-design": ColorInUiSection,
   "laws-of-ux": LawsOfUxSection,

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <clipPath id="split-frame-light">
+      <rect x="96" y="144" width="608" height="254" rx="10"/>
+    </clipPath>
+  </defs>
+
+  <rect width="800" height="500" fill="#faf9f6"/>
+  <text x="96" y="108" fill="#615d59" font-family="ui-monospace, monospace" font-size="10" letter-spacing="0.12em">UI EVOLUTION · BEFORE &amp; AFTER</text>
+  <rect x="96" y="120" width="608" height="1" fill="#e2dfd8"/>
+
+  <g clip-path="url(#split-frame-light)">
+    <rect x="96" y="144" width="304" height="254" fill="#181716"/>
+    <rect x="114" y="160" width="124" height="20" rx="10" fill="#262523" stroke="#3d3a37" stroke-width="1"/>
+    <text x="126" y="173" fill="#a6a29c" font-family="ui-monospace, monospace" font-size="8.5" letter-spacing="0.08em">BEFORE · PRE-PR #7</text>
+
+    <rect x="116" y="198" width="84" height="8" rx="2" fill="#5a5753"/>
+    <rect x="268" y="196" width="14" height="14" rx="2" fill="#262523" stroke="#3d3a37" stroke-width="1"/>
+    <rect x="288" y="196" width="14" height="14" rx="2" fill="#262523" stroke="#3d3a37" stroke-width="1"/>
+    <rect x="308" y="196" width="14" height="14" rx="2" fill="#262523" stroke="#3d3a37" stroke-width="1"/>
+    <rect x="328" y="196" width="14" height="14" rx="2" fill="#262523" stroke="#3d3a37" stroke-width="1"/>
+    <rect x="348" y="196" width="14" height="14" rx="2" fill="#262523" stroke="#3d3a37" stroke-width="1"/>
+
+    <rect x="116" y="220" width="254" height="5" rx="2" fill="#32302e"/>
+    <rect x="116" y="231" width="236" height="5" rx="2" fill="#32302e"/>
+    <rect x="116" y="242" width="208" height="5" rx="2" fill="#2c2a28"/>
+
+    <rect x="116" y="262" width="260" height="40" rx="4" fill="#21201f" stroke="#32302e" stroke-width="1"/>
+    <g fill="#32302e">
+      <rect x="124" y="270" width="7" height="7" rx="1"/>
+      <rect x="135" y="270" width="7" height="7" rx="1"/>
+      <rect x="146" y="270" width="7" height="7" rx="1"/>
+      <rect x="157" y="270" width="7" height="7" rx="1"/>
+      <rect x="168" y="270" width="7" height="7" rx="1"/>
+      <rect x="179" y="270" width="7" height="7" rx="1"/>
+      <rect x="190" y="270" width="7" height="7" rx="1"/>
+      <rect x="201" y="270" width="7" height="7" rx="1"/>
+      <rect x="212" y="270" width="7" height="7" rx="1"/>
+      <rect x="223" y="270" width="7" height="7" rx="1"/>
+      <rect x="234" y="270" width="7" height="7" rx="1"/>
+      <rect x="245" y="270" width="7" height="7" rx="1"/>
+      <rect x="124" y="281" width="7" height="7" rx="1"/>
+      <rect x="135" y="281" width="7" height="7" rx="1"/>
+      <rect x="146" y="281" width="7" height="7" rx="1"/>
+      <rect x="157" y="281" width="7" height="7" rx="1"/>
+      <rect x="168" y="281" width="7" height="7" rx="1"/>
+      <rect x="179" y="281" width="7" height="7" rx="1"/>
+      <rect x="190" y="281" width="7" height="7" rx="1"/>
+      <rect x="201" y="281" width="7" height="7" rx="1"/>
+      <rect x="212" y="281" width="7" height="7" rx="1"/>
+      <rect x="223" y="281" width="7" height="7" rx="1"/>
+      <rect x="234" y="281" width="7" height="7" rx="1"/>
+      <rect x="245" y="281" width="7" height="7" rx="1"/>
+    </g>
+
+    <line x1="116" y1="322" x2="376" y2="322" stroke="#2c2a28" stroke-width="1"/>
+    <rect x="116" y="332" width="124" height="6" rx="2" fill="#3d3a37"/>
+    <line x1="116" y1="348" x2="376" y2="348" stroke="#2c2a28" stroke-width="1"/>
+    <rect x="116" y="358" width="146" height="6" rx="2" fill="#3d3a37"/>
+    <line x1="116" y1="374" x2="376" y2="374" stroke="#2c2a28" stroke-width="1"/>
+
+    <rect x="400" y="144" width="304" height="254" fill="#ffffff"/>
+    <rect x="576" y="160" width="108" height="20" rx="10" fill="#fbeae5" stroke="#c43d1d" stroke-width="1"/>
+    <text x="590" y="173" fill="#c43d1d" font-family="ui-monospace, monospace" font-size="8.5" letter-spacing="0.08em">AFTER · PR #43</text>
+
+    <rect x="424" y="196" width="138" height="13" rx="3" fill="#111111"/>
+    <rect x="630" y="195" width="54" height="16" rx="8" fill="#faf9f6" stroke="#e2dfd8" stroke-width="1"/>
+
+    <rect x="424" y="220" width="242" height="5" rx="2" fill="#615d59"/>
+    <rect x="424" y="231" width="186" height="5" rx="2" fill="#a6a29c"/>
+
+    <rect x="424" y="248" width="92" height="22" rx="11" fill="#111111"/>
+    <rect x="441" y="256" width="58" height="5" rx="2" fill="#ffffff"/>
+    <rect x="524" y="248" width="74" height="22" rx="11" fill="#dfdcd9"/>
+    <rect x="539" y="256" width="44" height="5" rx="2" fill="#111111"/>
+
+    <rect x="424" y="286" width="260" height="92" rx="10" fill="#faf9f6" stroke="#e2dfd8" stroke-width="1"/>
+    <rect x="438" y="300" width="76" height="8" rx="2" fill="#111111"/>
+    <rect x="626" y="298" width="44" height="12" rx="6" fill="#fbeae5" stroke="#c43d1d" stroke-width="1"/>
+    <rect x="438" y="318" width="232" height="46" rx="6" fill="#ffffff" stroke="#e2dfd8" stroke-width="1"/>
+    <circle cx="554" cy="341" r="11" fill="#fbeae5" stroke="#c43d1d" stroke-width="1.25"/>
+    <path d="M551 337 L559 341 L551 345 Z" fill="#c43d1d"/>
+  </g>
+
+  <rect x="96" y="144" width="608" height="254" rx="10" stroke="#e2dfd8" stroke-width="1"/>
+
+  <line x1="400" y1="144" x2="400" y2="398" stroke="#c43d1d" stroke-width="2"/>
+  <circle cx="400" cy="271" r="16" fill="#ffffff" stroke="#c43d1d" stroke-width="1.5"/>
+  <path d="M396 266 L391 271 L396 276" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M404 266 L409 271 L404 276" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <line x1="80" y1="436" x2="720" y2="436" stroke="#e2dfd8" stroke-width="1"/>
+  <text x="80" y="462" fill="#615d59" font-family="ui-monospace, monospace" font-size="12" letter-spacing="0.02em">EDITORIAL · SUBTRACTION · PROOF</text>
+</svg>

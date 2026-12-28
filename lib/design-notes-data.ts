@@ -90,15 +90,15 @@ export const designNotes: DesignNote[] = [
   {
     slug: "portfolio-ui-evolution",
     title: "How this portfolio evolved from v1 to now",
-    subtitle: "Interactive before/after comparison of typography, layout subtraction, and visual hierarchy",
+    subtitle: "Interactive before/after comparison of warm alabaster paper, serif typography, and the flagship video showcase",
     date: "2026-12-27",
     category: "ux",
     coverSrc: "/notes/covers/portfolio-ui-evolution.svg",
     coverLightSrc: "/notes/covers/portfolio-ui-evolution-light.svg",
     coverAlt:
-      "Split-frame UI comparison cover with a vertical draggable divider between a cluttered v1 wireframe on the left and a structured pixel-grid redesign on the right",
+      "Split-frame UI comparison cover with a vermilion vertical divider between a dark pre-PR #7 wireframe on the left and a warm editorial card redesign on the right",
     summary:
-      "A direct before/after breakdown of how this site moved from a flat pre-PR #7 draft to its current design system. Drag each divider to inspect what changed in the hero, projects, and visual hierarchy.",
+      "A direct before/after breakdown of how this site moved from a flat pre-PR #7 dark draft to its current editorial design system with warm alabaster paper, serif typography, and a flagship video showcase.",
     sections: [],
     sources: [],
   },

@@ -11,29 +11,26 @@ type PlaybackIntent = "auto" | "playing" | "paused";
 
 type PlaybackPolicyInput = {
   intent: PlaybackIntent;
-  hasScrolled: boolean;
-  inRange: boolean;
+  inView: boolean;
   prefersReducedMotion: boolean;
 };
 
 function shouldPlayVideo({
   intent,
-  hasScrolled,
-  inRange,
+  inView,
   prefersReducedMotion,
 }: PlaybackPolicyInput): boolean {
-  if (!inRange) return false;
+  if (!inView) return false;
   if (intent === "paused") return false;
   if (intent === "playing") return true;
-  return hasScrolled && !prefersReducedMotion;
+  return !prefersReducedMotion;
 }
 
 export function ProjectVideoStage({ demo }: { demo: ProjectDemo }) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const intentRef = useRef<PlaybackIntent>("auto");
-  const hasScrolledRef = useRef(false);
-  const inRangeRef = useRef(false);
+  const inViewRef = useRef(false);
   const prefersReducedMotionRef = useRef(false);
 
   const [isPlaying, setIsPlaying] = useState(false);
@@ -46,8 +43,7 @@ export function ProjectVideoStage({ demo }: { demo: ProjectDemo }) {
     if (
       shouldPlayVideo({
         intent: intentRef.current,
-        hasScrolled: hasScrolledRef.current,
-        inRange: inRangeRef.current,
+        inView: inViewRef.current,
         prefersReducedMotion: prefersReducedMotionRef.current,
       })
     ) {
@@ -69,33 +65,20 @@ export function ProjectVideoStage({ demo }: { demo: ProjectDemo }) {
     updatePreference();
     mediaQuery.addEventListener("change", updatePreference);
 
-    const handleScroll = () => {
-      if (window.scrollY <= 0) return;
-      hasScrolledRef.current = true;
-      window.removeEventListener("scroll", handleScroll);
-      syncPlayback();
-    };
-
-    hasScrolledRef.current = window.scrollY > 0;
-    if (!hasScrolledRef.current) {
-      window.addEventListener("scroll", handleScroll, { passive: true });
-    }
-
     const observer = new IntersectionObserver(
       (entries) => {
         const entry = entries[0];
         if (!entry) return;
-        inRangeRef.current = entry.isIntersecting;
+        inViewRef.current = entry.isIntersecting;
         syncPlayback();
       },
-      { rootMargin: "0px 0px 100% 0px", threshold: 0 },
+      { threshold: 0.15 },
     );
 
     observer.observe(container);
 
     return () => {
       mediaQuery.removeEventListener("change", updatePreference);
-      window.removeEventListener("scroll", handleScroll);
       observer.disconnect();
     };
   }, [syncPlayback]);
@@ -130,7 +113,7 @@ export function ProjectVideoStage({ demo }: { demo: ProjectDemo }) {
           muted
           loop
           playsInline
-          preload="auto"
+          preload="metadata"
           aria-label={demo.label}
           className="portfolio-showcase-video"
           onClick={togglePlayback}

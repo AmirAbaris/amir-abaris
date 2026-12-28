@@ -15,7 +15,7 @@ export function MetricText({ children }: { children: string }) {
     <>
       {parts.map((part, index) =>
         index % 2 === 1 ? (
-          <strong key={index} className="font-medium text-foreground">
+          <strong key={index} className="portfolio-metric-mark">
             {part}
           </strong>
         ) : (

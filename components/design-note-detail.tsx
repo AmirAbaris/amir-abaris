@@ -8,6 +8,12 @@ import { ArrowLeftIcon, ArrowUpRightIcon } from "lucide-react";
 import { DesignNoteCover } from "@/components/design-note-cover";
 import { NoteLanguageSwitcher } from "@/components/note-language-switcher";
 import { useNoteLocale } from "@/components/note-locale-provider";
+import { SectionReveal } from "@/components/section-reveal";
+import { ThemeToggle } from "@/components/theme-toggle";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { cn } from "@/lib/utils";
 import {
   type DesignNote,
   getCategoryLabel,
@@ -30,30 +36,40 @@ export function DesignNoteDetail({ note, children }: DesignNoteDetailProps) {
       id="main"
       dir={isFa ? "rtl" : "ltr"}
       lang={locale}
-      className={
-        isFa
-          ? "portfolio-shell portfolio-note-detail note-locale-fa"
-          : "portfolio-shell portfolio-note-detail"
-      }
+      className={cn(
+        "portfolio-shell portfolio-note-detail",
+        isFa && "note-locale-fa"
+      )}
     >
       <header className="portfolio-note-detail-header">
-        <Link href="/#notes" className="portfolio-quiet-link portfolio-clickable">
-          <ArrowLeftIcon
-            aria-hidden="true"
-            className={isFa ? "portfolio-rtl-flip size-3.5" : "size-3.5"}
-          />
-          {isFa ? "یادداشت‌ها" : "Notes"}
-        </Link>
-        <NoteLanguageSwitcher />
+        <Button variant="ghost" size="sm" asChild className="-ms-2.5 text-muted-foreground">
+          <Link href="/#notes">
+            <ArrowLeftIcon
+              aria-hidden="true"
+              data-icon="inline-start"
+              className={cn(isFa && "portfolio-rtl-flip")}
+            />
+            {isFa ? "یادداشت‌ها" : "Notes"}
+          </Link>
+        </Button>
+        <div className="flex items-center gap-2">
+          <NoteLanguageSwitcher />
+          <TooltipProvider delayDuration={200}>
+            <ThemeToggle />
+          </TooltipProvider>
+        </div>
       </header>
 
-      <div className="portfolio-note-cover-wrap portfolio-note-cover-wrap-hero mt-8">
+      <SectionReveal immediate y={8} className="portfolio-note-cover-wrap portfolio-note-cover-wrap-hero mt-8">
         <DesignNoteCover note={note} priority />
-      </div>
+      </SectionReveal>
 
+      <SectionReveal immediate y={10} delay={0.07}>
       <article className="portfolio-note-article">
         <div className="portfolio-note-article-meta">
-          <span className="portfolio-note-tag">{getCategoryLabel(note.category, locale)}</span>
+          <Badge variant="secondary" className="portfolio-note-tag">
+            {getCategoryLabel(note.category, locale)}
+          </Badge>
           <span className="portfolio-note-dot" aria-hidden="true" />
           <time
             dateTime={note.date}
@@ -147,6 +163,7 @@ export function DesignNoteDetail({ note, children }: DesignNoteDetailProps) {
           </section>
         ) : null}
       </article>
+      </SectionReveal>
     </main>
   );
 }

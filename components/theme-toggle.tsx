@@ -3,10 +3,11 @@
 import { useEffect, useState } from "react";
 import { MoonIcon, SunIcon } from "lucide-react";
 
+import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const [theme, setTheme] = useState<"dark" | "light">("light");
 
   useEffect(() => {
     const isDark = document.documentElement.classList.contains("dark");
@@ -27,19 +28,21 @@ export function ThemeToggle() {
   return (
     <Tooltip>
       <TooltipTrigger asChild>
-        <button
+        <Button
           type="button"
+          variant="ghost"
+          size="icon-sm"
           onClick={toggle}
           aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
           aria-pressed={theme === "light"}
           className="portfolio-icon-link"
         >
           {theme === "dark" ? (
-            <SunIcon aria-hidden="true" className="size-[15px]" strokeWidth={1.8} />
+            <SunIcon aria-hidden="true" strokeWidth={1.8} />
           ) : (
-            <MoonIcon aria-hidden="true" className="size-[15px]" strokeWidth={1.8} />
+            <MoonIcon aria-hidden="true" strokeWidth={1.8} />
           )}
-        </button>
+        </Button>
       </TooltipTrigger>
       <TooltipContent side="bottom" sideOffset={8} className="px-2 py-1 text-type-caption">
         {theme === "dark" ? "Light mode" : "Dark mode"}

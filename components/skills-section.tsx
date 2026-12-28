@@ -1,7 +1,9 @@
 import Image from "next/image";
 import { CircleHelpIcon } from "lucide-react";
 
+import { Badge } from "@/components/ui/badge";
 import { skillGroups, skillIcons } from "@/lib/skills-data";
+import { cn } from "@/lib/utils";
 
 const coloredSkillIcons = new Set(["docker"]);
 
@@ -17,21 +19,28 @@ export function SkillsSection() {
             <dt>{group.label}</dt>
             <dd>
               {group.skills.map((skill) => (
-                <span key={skill} className="portfolio-skill-chip">
+                <Badge
+                  key={skill}
+                  variant="outline"
+                  className="portfolio-skill-chip h-auto"
+                >
                   {skillIcons[skill] ? (
                     <Image
                       src={`/icons/skills/${skillIcons[skill]}.svg`}
                       alt=""
                       aria-hidden="true"
-                      width={16}
-                      height={16}
-                      className={`portfolio-skill-icon ${coloredSkillIcons.has(skillIcons[skill]) ? "" : "dark:invert"}`}
+                      width={15}
+                      height={15}
+                      className={cn(
+                        "portfolio-skill-icon",
+                        !coloredSkillIcons.has(skillIcons[skill]) && "dark:invert"
+                      )}
                     />
                   ) : (
                     <CircleHelpIcon aria-hidden="true" className="portfolio-skill-icon-fallback" />
                   )}
                   {skill}
-                </span>
+                </Badge>
               ))}
             </dd>
           </div>

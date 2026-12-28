@@ -1,63 +1,97 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { PauseIcon, PlayIcon } from "lucide-react";
 
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Button } from "@/components/ui/button";
 import type { ProjectDemo } from "@/lib/site-data";
 
+type PlaybackIntent = "auto" | "playing" | "paused";
+
+type PlaybackPolicyInput = {
+  intent: PlaybackIntent;
+  inView: boolean;
+  prefersReducedMotion: boolean;
+};
+
+function shouldPlayVideo({
+  intent,
+  inView,
+  prefersReducedMotion,
+}: PlaybackPolicyInput): boolean {
+  if (!inView) return false;
+  if (intent === "paused") return false;
+  if (intent === "playing") return true;
+  return !prefersReducedMotion;
+}
+
 export function ProjectVideoStage({ demo }: { demo: ProjectDemo }) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const userPausedRef = useRef(false);
+  const intentRef = useRef<PlaybackIntent>("auto");
+  const inViewRef = useRef(false);
+  const prefersReducedMotionRef = useRef(false);
 
   const [isPlaying, setIsPlaying] = useState(false);
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const [progress, setProgress] = useState(0);
 
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const updatePreference = () => setPrefersReducedMotion(mediaQuery.matches);
-    updatePreference();
-    mediaQuery.addEventListener("change", updatePreference);
-    return () => mediaQuery.removeEventListener("change", updatePreference);
+  const syncPlayback = useCallback(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    if (
+      shouldPlayVideo({
+        intent: intentRef.current,
+        inView: inViewRef.current,
+        prefersReducedMotion: prefersReducedMotionRef.current,
+      })
+    ) {
+      void video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
   }, []);
 
   useEffect(() => {
-    const video = videoRef.current;
     const container = containerRef.current;
-    if (!video || !container) return;
+    if (!container) return;
+
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updatePreference = () => {
+      prefersReducedMotionRef.current = mediaQuery.matches;
+      syncPlayback();
+    };
+    updatePreference();
+    mediaQuery.addEventListener("change", updatePreference);
 
     const observer = new IntersectionObserver(
       (entries) => {
         const entry = entries[0];
         if (!entry) return;
-
-        if (entry.isIntersecting) {
-          if (!prefersReducedMotion && !userPausedRef.current) {
-            void video.play().catch(() => {});
-          }
-        } else {
-          video.pause();
-        }
+        inViewRef.current = entry.isIntersecting;
+        syncPlayback();
       },
-      { threshold: 0.35 },
+      { threshold: 0.15 },
     );
 
     observer.observe(container);
-    return () => observer.disconnect();
-  }, [prefersReducedMotion]);
+
+    return () => {
+      mediaQuery.removeEventListener("change", updatePreference);
+      observer.disconnect();
+    };
+  }, [syncPlayback]);
 
   const togglePlayback = () => {
     const video = videoRef.current;
     if (!video) return;
 
     if (video.paused) {
-      userPausedRef.current = false;
+      intentRef.current = "playing";
       void video.play().catch(() => {});
     } else {
-      userPausedRef.current = true;
+      intentRef.current = "paused";
       video.pause();
     }
   };

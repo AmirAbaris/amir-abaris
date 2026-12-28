@@ -14,7 +14,6 @@ import { cn } from "@/lib/utils";
 
 const sourceSerif = Source_Serif_4({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
   style: ["normal", "italic"],
   variable: "--font-editorial",
   display: "swap",
@@ -46,7 +45,6 @@ const vazirmatn = Vazirmatn({
 
 const caveat = Caveat({
   subsets: ["latin"],
-  weight: ["500"],
   variable: "--font-handwriting",
 });
 

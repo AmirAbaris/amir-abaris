@@ -5,6 +5,7 @@ import { ArrowLeftIcon } from "lucide-react";
 import { DesignNoteCard } from "@/components/design-note-card";
 import { SectionReveal } from "@/components/section-reveal";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { Button } from "@/components/ui/button";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { designNotes } from "@/lib/design-notes-data";
 import { createPageMetadata } from "@/lib/seo";
@@ -20,10 +21,12 @@ export default function DesignNotesIndexPage() {
   return (
     <main id="main" className="portfolio-shell">
       <header className="portfolio-note-detail-header">
-        <Link href="/" className="portfolio-quiet-link portfolio-clickable">
-          <ArrowLeftIcon aria-hidden="true" className="size-3.5" />
-          Portfolio
-        </Link>
+        <Button variant="ghost" size="sm" asChild className="-ms-2.5 text-muted-foreground">
+          <Link href="/">
+            <ArrowLeftIcon aria-hidden="true" data-icon="inline-start" />
+            Portfolio
+          </Link>
+        </Button>
         <TooltipProvider delayDuration={200}>
           <ThemeToggle />
         </TooltipProvider>

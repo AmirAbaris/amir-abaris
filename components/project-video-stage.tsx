@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { PauseIcon, PlayIcon } from "lucide-react";
 
+import { AspectRatio } from "@/components/ui/aspect-ratio";
+import { Button } from "@/components/ui/button";
 import type { ProjectDemo } from "@/lib/site-data";
 
 type PlaybackIntent = "auto" | "playing" | "paused";
@@ -117,45 +119,48 @@ export function ProjectVideoStage({ demo }: { demo: ProjectDemo }) {
       data-slot="project-video-stage"
       data-state={isPlaying ? "playing" : "paused"}
       className="portfolio-showcase-video-frame"
-      style={{ aspectRatio: `${demo.width} / ${demo.height}` }}
     >
-      <video
-        ref={videoRef}
-        src={demo.src}
-        poster={demo.poster}
-        width={demo.width}
-        height={demo.height}
-        muted
-        loop
-        playsInline
-        preload="auto"
-        aria-label={demo.label}
-        className="portfolio-showcase-video"
-        onClick={togglePlayback}
-        onPlay={() => setIsPlaying(true)}
-        onPause={() => setIsPlaying(false)}
-        onTimeUpdate={(event) => {
-          const el = event.currentTarget;
-          if (el.duration > 0) {
-            setProgress(el.currentTime / el.duration);
-          }
-        }}
-      />
+      <AspectRatio ratio={demo.width / demo.height}>
+        <video
+          ref={videoRef}
+          src={demo.src}
+          poster={demo.poster}
+          width={demo.width}
+          height={demo.height}
+          muted
+          loop
+          playsInline
+          preload="auto"
+          aria-label={demo.label}
+          className="portfolio-showcase-video"
+          onClick={togglePlayback}
+          onPlay={() => setIsPlaying(true)}
+          onPause={() => setIsPlaying(false)}
+          onTimeUpdate={(event) => {
+            const el = event.currentTarget;
+            if (el.duration > 0) {
+              setProgress(el.currentTime / el.duration);
+            }
+          }}
+        />
+      </AspectRatio>
 
-      <button
+      <Button
         type="button"
+        variant="secondary"
+        size="xs"
         className="portfolio-showcase-video-toggle"
         aria-label={isPlaying ? "Pause product demo" : "Play product demo"}
         aria-pressed={isPlaying}
         onClick={togglePlayback}
       >
         {isPlaying ? (
-          <PauseIcon aria-hidden="true" className="size-3.5" strokeWidth={2} />
+          <PauseIcon aria-hidden="true" data-icon="inline-start" />
         ) : (
-          <PlayIcon aria-hidden="true" className="size-3.5 translate-x-[0.5px]" strokeWidth={2} />
+          <PlayIcon aria-hidden="true" data-icon="inline-start" />
         )}
         <span>{isPlaying ? "Pause" : "Play demo"}</span>
-      </button>
+      </Button>
 
       <div className="portfolio-showcase-video-progress" aria-hidden="true">
         <span

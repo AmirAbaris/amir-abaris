@@ -11,6 +11,7 @@ import { SectionReveal } from "@/components/section-reveal";
 import { SkillsSection } from "@/components/skills-section";
 import { SocialLinks } from "@/components/social-links";
 import { SocialInlineLinks } from "@/components/social-preview-card";
+import { Button } from "@/components/ui/button";
 import {
   buildGithubHoverData,
   getGithubContributions,
@@ -42,10 +43,12 @@ export async function HomeView() {
       </SectionReveal>
 
       <SectionReveal immediate y={6} delay={0.07} className="mt-6 flex flex-wrap items-center gap-3">
-        <Link href="/chat" className="portfolio-button portfolio-button-ai">
-          <span>Ask my AI</span>
-          <ArrowRightIcon aria-hidden="true" className="portfolio-ai-arrow size-3.5" />
-        </Link>
+        <Button asChild className="portfolio-button portfolio-button-ai">
+          <Link href="/chat">
+            <span>Ask my AI</span>
+            <ArrowRightIcon aria-hidden="true" data-icon="inline-end" className="portfolio-ai-arrow" />
+          </Link>
+        </Button>
         <CopyEmailButton email={profile.email} />
       </SectionReveal>
 

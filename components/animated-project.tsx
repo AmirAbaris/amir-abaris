@@ -9,7 +9,6 @@ import {
   CarFrontIcon,
   ChevronDownIcon,
   Code2Icon,
-  GitPullRequestIcon,
   SearchCodeIcon,
   StarIcon,
   WandSparklesIcon,
@@ -17,6 +16,7 @@ import {
 } from "lucide-react";
 
 import { ClarityLadderList } from "@/components/clarity-ladder";
+import { DifflyIcon } from "@/components/diffly-icon";
 import { MetricText } from "@/components/metric-text";
 import { ProjectStackIcons } from "@/components/project-stack-icons";
 import type { Project } from "@/lib/site-data";
@@ -38,7 +38,7 @@ export function AnimatedProject({
   const contentId = useId();
   const getProjectIcon = (title: string, i: number) => {
     const t = title.toLowerCase();
-    if (t.includes("diffly")) return GitPullRequestIcon;
+    if (t.includes("diffly")) return DifflyIcon;
     if (t.includes("webhook")) return WebhookIcon;
     if (t.includes("rag")) return SearchCodeIcon;
     if (t.includes("parked")) return CarFrontIcon;

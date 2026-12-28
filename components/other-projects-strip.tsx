@@ -45,11 +45,11 @@ export function OtherProjectsStrip({
                     setSelectedTitle((current) => (current === project.title ? null : project.title))
                   }
                 >
-                  {project.title}
+                  <span>{project.title}</span>
                   {project.showGitHubStars && endpointStars ? (
                     <span className="portfolio-other-project-stars" aria-label={`${endpointStars} GitHub stars`}>
-                      <StarIcon aria-hidden="true" className="size-3" />
-                      {endpointStars}
+                      <StarIcon aria-hidden="true" className="size-3 shrink-0" />
+                      <span>{endpointStars}</span>
                     </span>
                   ) : null}
                 </button>

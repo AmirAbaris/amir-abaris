@@ -1207,12 +1207,6 @@
     color: var(--foreground);
   }
 
-  .portfolio-showcase-card[data-variant="flagship"] .portfolio-showcase-icon {
-    border-color: var(--brand-accent);
-    background: var(--brand-accent-soft);
-    color: var(--brand-accent);
-  }
-
   .portfolio-showcase-title {
     margin: 0;
     font-family: var(--font-sans);

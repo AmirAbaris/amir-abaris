@@ -2,6 +2,8 @@ import Link from "next/link";
 import { ArrowUpRightIcon } from "lucide-react";
 
 import { DesignNoteCover } from "@/components/design-note-cover";
+import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
 import { type DesignNote, getCategoryLabel } from "@/lib/design-notes-data";
 
 type DesignNoteCardProps = {
@@ -16,7 +18,7 @@ export function DesignNoteCard({ note }: DesignNoteCardProps) {
   }).format(new Date(note.date));
 
   return (
-    <article className="portfolio-note-card">
+    <Card className="portfolio-note-card gap-0 py-0">
       <Link href={`/notes/${note.slug}`} className="portfolio-note-card-link">
         <div className="portfolio-note-card-cover">
           <DesignNoteCover
@@ -28,9 +30,14 @@ export function DesignNoteCard({ note }: DesignNoteCardProps) {
         <div className="portfolio-note-card-body">
           <div className="portfolio-note-card-meta">
             <div className="portfolio-note-card-meta-group">
-              <span className="portfolio-note-tag">{getCategoryLabel(note.category)}</span>
+              <Badge variant="secondary" className="portfolio-note-tag">
+                {getCategoryLabel(note.category)}
+              </Badge>
               <span className="portfolio-note-dot" aria-hidden="true" />
-              <time dateTime={note.date} className="font-mono text-type-caption leading-[1.4] tabular-nums text-muted-foreground">
+              <time
+                dateTime={note.date}
+                className="font-mono text-type-caption leading-[1.4] tabular-nums text-muted-foreground"
+              >
                 {formattedDate}
               </time>
             </div>
@@ -40,6 +47,6 @@ export function DesignNoteCard({ note }: DesignNoteCardProps) {
           <p className="portfolio-note-card-summary">{note.subtitle}</p>
         </div>
       </Link>
-    </article>
+    </Card>
   );
 }

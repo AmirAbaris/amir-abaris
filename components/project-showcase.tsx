@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useId, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import {
   ArrowUpRightIcon,
@@ -22,23 +22,23 @@ import { DifflyIcon } from "@/components/diffly-icon";
 import { MetricText } from "@/components/metric-text";
 import { ProjectStackIcons } from "@/components/project-stack-icons";
 import { ProjectVideoStage } from "@/components/project-video-stage";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible";
 import type { Project } from "@/lib/site-data";
-
-type ProjectShowcaseContextValue = {
-  open: boolean;
-  setOpen: (updater: boolean | ((prev: boolean) => boolean)) => void;
-  notesId: string;
-};
-
-const ProjectShowcaseContext = createContext<ProjectShowcaseContextValue | null>(null);
-
-function useProjectShowcase() {
-  const ctx = useContext(ProjectShowcaseContext);
-  if (!ctx) {
-    throw new Error("ProjectShowcase subcomponents must be used within ProjectShowcaseRoot");
-  }
-  return ctx;
-}
 
 const fallbackIcons = [Code2Icon, CalendarDaysIcon, WandSparklesIcon, BotIcon];
 
@@ -54,49 +54,7 @@ function getProjectIcon(title: string, index: number) {
   return fallbackIcons[index % fallbackIcons.length] ?? Code2Icon;
 }
 
-export function ProjectShowcaseRoot({
-  variant = "compact",
-  defaultOpen = false,
-  children,
-}: {
-  variant?: "flagship" | "compact";
-  defaultOpen?: boolean;
-  children: React.ReactNode;
-}) {
-  const [open, setOpen] = useState(defaultOpen);
-  const notesId = useId();
-
-  return (
-    <ProjectShowcaseContext.Provider value={{ open, setOpen, notesId }}>
-      <article
-        data-slot="project-showcase"
-        data-variant={variant}
-        data-state={open ? "open" : "closed"}
-        className="portfolio-showcase-card"
-      >
-        {children}
-      </article>
-    </ProjectShowcaseContext.Provider>
-  );
-}
-
-export function ProjectShowcaseStage({ children }: { children: React.ReactNode }) {
-  return (
-    <div data-slot="project-showcase-stage" className="portfolio-showcase-stage">
-      {children}
-    </div>
-  );
-}
-
-export function ProjectShowcaseBody({ children }: { children: React.ReactNode }) {
-  return (
-    <div data-slot="project-showcase-body" className="portfolio-showcase-body">
-      {children}
-    </div>
-  );
-}
-
-export function ProjectShowcaseInstall({ command }: { command: string }) {
+function ProjectShowcaseInstall({ command }: { command: string }) {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {
@@ -111,26 +69,36 @@ export function ProjectShowcaseInstall({ command }: { command: string }) {
 
   return (
     <div data-slot="project-showcase-install" className="portfolio-showcase-install">
-      <TerminalIcon aria-hidden="true" className="size-3.5 shrink-0 text-muted-foreground" strokeWidth={1.75} />
+      <TerminalIcon
+        aria-hidden="true"
+        className="size-3.5 shrink-0 text-muted-foreground"
+        strokeWidth={1.75}
+      />
       <code className="portfolio-showcase-install-code">{command}</code>
-      <button
+      <Button
         type="button"
-        className="portfolio-showcase-install-copy"
+        variant="outline"
+        size="xs"
+        className="rounded-md"
         onClick={handleCopy}
         aria-label={copied ? "Copied install command" : `Copy ${command}`}
       >
         {copied ? (
           <>
-            <CheckIcon aria-hidden="true" className="size-3.5 text-[var(--brand-accent)]" strokeWidth={2} />
+            <CheckIcon
+              aria-hidden="true"
+              data-icon="inline-start"
+              className="text-[var(--brand-accent)]"
+            />
             <span>Copied</span>
           </>
         ) : (
           <>
-            <CopyIcon aria-hidden="true" className="size-3.5" strokeWidth={1.75} />
+            <CopyIcon aria-hidden="true" data-icon="inline-start" />
             <span>Copy</span>
           </>
         )}
-      </button>
+      </Button>
       <span className="sr-only" aria-live="polite">
         {copied ? "Install command copied to clipboard" : ""}
       </span>
@@ -138,44 +106,46 @@ export function ProjectShowcaseInstall({ command }: { command: string }) {
   );
 }
 
-export function ProjectShowcaseNotesTrigger({ label = "Engineering notes" }: { label?: string }) {
-  const { open, setOpen, notesId } = useProjectShowcase();
-
+function ProjectShowcaseActions({
+  project,
+  primaryLabel,
+}: {
+  project: Project;
+  primaryLabel: string;
+}) {
   return (
-    <button
-      type="button"
-      data-slot="project-showcase-notes-trigger"
-      data-state={open ? "open" : "closed"}
-      className="portfolio-showcase-notes-trigger"
-      aria-expanded={open}
-      aria-controls={notesId}
-      onClick={() => setOpen((value) => !value)}
-    >
-      <span>{label}</span>
-      <ChevronDownIcon
-        aria-hidden="true"
-        className="portfolio-showcase-notes-chevron size-3.5"
-        strokeWidth={1.8}
-      />
-    </button>
-  );
-}
-
-export function ProjectShowcaseNotesContent({ children }: { children: React.ReactNode }) {
-  const { open, notesId } = useProjectShowcase();
-
-  return (
-    <div
-      id={notesId}
-      data-slot="project-showcase-notes"
-      data-state={open ? "open" : "closed"}
-      className="portfolio-showcase-notes"
-      aria-hidden={!open}
-      inert={!open}
-    >
-      <div className="portfolio-showcase-notes-inner">
-        <div className="portfolio-showcase-notes-panel">{children}</div>
+    <div className="flex w-full flex-wrap items-center justify-between gap-2.5">
+      <div className="flex flex-wrap items-center gap-2">
+        {project.liveUrl ? (
+          <Button size="sm" asChild>
+            <Link href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+              {primaryLabel}
+              <ArrowUpRightIcon aria-hidden="true" data-icon="inline-end" />
+            </Link>
+          </Button>
+        ) : null}
+        <Button variant="ghost" size="sm" asChild>
+          <Link href={project.repoUrl} target="_blank" rel="noopener noreferrer">
+            View source
+            <ArrowUpRightIcon aria-hidden="true" data-icon="inline-end" />
+          </Link>
+        </Button>
       </div>
+      <CollapsibleTrigger asChild>
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          className="portfolio-showcase-notes-trigger text-muted-foreground hover:text-foreground aria-expanded:bg-[var(--brand-accent-soft)] aria-expanded:text-[var(--brand-accent)] hover:aria-expanded:bg-[var(--brand-accent-soft)] hover:aria-expanded:text-[var(--brand-accent)]"
+        >
+          <span>Engineering notes</span>
+          <ChevronDownIcon
+            aria-hidden="true"
+            data-icon="inline-end"
+            className="portfolio-showcase-notes-chevron"
+          />
+        </Button>
+      </CollapsibleTrigger>
     </div>
   );
 }
@@ -192,99 +162,61 @@ export function FeaturedProjectCard({
   const primaryLabel = project.installCommand ? "Read docs" : "Live site";
 
   return (
-    <ProjectShowcaseRoot variant={isFlagship ? "flagship" : "compact"}>
-      <ProjectShowcaseBody>
-        <div className="portfolio-showcase-header">
-          <div className="portfolio-showcase-title-group">
+    <Collapsible asChild>
+      <Card
+        data-variant={isFlagship ? "flagship" : "compact"}
+        className="portfolio-showcase-card gap-0 py-0"
+      >
+        <CardHeader className="gap-2 px-5 py-4.5">
+          <div className="flex items-center gap-2.5 min-w-0">
             <span className="portfolio-showcase-icon" aria-hidden="true">
               <Icon className="size-[17px]" strokeWidth={1.7} />
             </span>
-            <h3 className="portfolio-showcase-title">{project.title}</h3>
+            <CardTitle className="font-sans text-type-heading font-semibold tracking-[-0.015em] leading-[1.3]">
+              <h3>{project.title}</h3>
+            </CardTitle>
           </div>
           {project.proof ? (
-            <span className="portfolio-showcase-proof">{project.proof}</span>
+            <CardAction>
+              <Badge
+                variant="outline"
+                className="font-mono text-type-caption font-normal tabular-nums text-muted-foreground"
+              >
+                {project.proof}
+              </Badge>
+            </CardAction>
           ) : null}
-        </div>
-
-        <p className="portfolio-showcase-tagline">{project.tagline}</p>
+          <CardDescription className="max-w-[60ch] text-type-ui leading-[1.55]">
+            {project.tagline}
+          </CardDescription>
+        </CardHeader>
 
         {project.installCommand ? (
-          <ProjectShowcaseInstall command={project.installCommand} />
+          <CardContent className="px-5 pb-3 pt-0">
+            <ProjectShowcaseInstall command={project.installCommand} />
+          </CardContent>
         ) : null}
 
-        {!project.demo ? (
-          <div className="portfolio-showcase-actions">
-            <div className="portfolio-showcase-links">
-              {project.liveUrl ? (
-                <Link
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="portfolio-showcase-primary"
-                >
-                  {primaryLabel}
-                  <ArrowUpRightIcon aria-hidden="true" className="size-3.5" strokeWidth={1.85} />
-                </Link>
-              ) : null}
-              <Link
-                href={project.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="portfolio-project-source"
-              >
-                View source
-                <ArrowUpRightIcon aria-hidden="true" className="size-3.5" />
-              </Link>
-            </div>
-            <ProjectShowcaseNotesTrigger />
-          </div>
-        ) : null}
-      </ProjectShowcaseBody>
-
-      {project.demo ? (
-        <>
-          <ProjectShowcaseStage>
+        {project.demo ? (
+          <CardContent className="portfolio-showcase-stage px-0">
             <ProjectVideoStage demo={project.demo} />
-          </ProjectShowcaseStage>
-          <div className="portfolio-showcase-footer">
-            <div className="portfolio-showcase-actions portfolio-showcase-actions--flush">
-              <div className="portfolio-showcase-links">
-                {project.liveUrl ? (
-                  <Link
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="portfolio-showcase-primary"
-                  >
-                    {primaryLabel}
-                    <ArrowUpRightIcon aria-hidden="true" className="size-3.5" strokeWidth={1.85} />
-                  </Link>
-                ) : null}
-                <Link
-                  href={project.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="portfolio-project-source"
-                >
-                  View source
-                  <ArrowUpRightIcon aria-hidden="true" className="size-3.5" />
-                </Link>
-              </div>
-              <ProjectShowcaseNotesTrigger />
-            </div>
-          </div>
-        </>
-      ) : null}
+          </CardContent>
+        ) : null}
 
-      <ProjectShowcaseNotesContent>
-        <div className="portfolio-project-meta">
-          <p className="portfolio-project-role">
-            <MetricText>{project.role}</MetricText>
-          </p>
-          <ProjectStackIcons stack={project.stack} />
-        </div>
-        <ClarityLadderList ladder={project.ladder} />
-      </ProjectShowcaseNotesContent>
-    </ProjectShowcaseRoot>
+        <CardFooter className="px-5 py-3">
+          <ProjectShowcaseActions project={project} primaryLabel={primaryLabel} />
+        </CardFooter>
+
+        <CollapsibleContent className="portfolio-showcase-notes-panel">
+          <div className="portfolio-project-meta">
+            <p className="portfolio-project-role">
+              <MetricText>{project.role}</MetricText>
+            </p>
+            <ProjectStackIcons stack={project.stack} />
+          </div>
+          <ClarityLadderList ladder={project.ladder} />
+        </CollapsibleContent>
+      </Card>
+    </Collapsible>
   );
 }

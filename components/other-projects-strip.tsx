@@ -6,7 +6,11 @@ import { ArrowUpRightIcon, StarIcon } from "lucide-react";
 
 import { ClarityLadderList } from "@/components/clarity-ladder";
 import { ProjectStackIcons } from "@/components/project-stack-icons";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Collapsible, CollapsibleContent } from "@/components/ui/collapsible";
 import type { Project } from "@/lib/site-data";
+import { cn } from "@/lib/utils";
 
 export function OtherProjectsStrip({
   projects,
@@ -16,11 +20,22 @@ export function OtherProjectsStrip({
   endpointStars?: number | null;
 }) {
   const [selectedTitle, setSelectedTitle] = useState<string | null>(null);
+  const [lastActiveTitle, setLastActiveTitle] = useState<string | null>(null);
   const drawerId = useId();
 
   if (projects.length === 0) return null;
 
-  const activeProject = projects.find((project) => project.title === selectedTitle) ?? null;
+  const isOpen = selectedTitle !== null;
+  const displayedProject =
+    projects.find((project) => project.title === (selectedTitle ?? lastActiveTitle)) ?? null;
+
+  const handleSelect = (title: string) => {
+    setSelectedTitle((current) => {
+      if (current === title) return null;
+      setLastActiveTitle(title);
+      return title;
+    });
+  };
 
   return (
     <div className="portfolio-other-projects">
@@ -36,64 +51,81 @@ export function OtherProjectsStrip({
                     ·
                   </span>
                 ) : null}
-                <button
+                <Button
                   type="button"
-                  className={`portfolio-other-project-trigger ${isSelected ? "is-active" : ""}`}
+                  variant="ghost"
+                  size="xs"
+                  className={cn(
+                    "portfolio-other-project-trigger aria-expanded:bg-[var(--brand-accent-soft)] aria-expanded:text-[var(--brand-accent)] hover:aria-expanded:bg-[var(--brand-accent-soft)] hover:aria-expanded:text-[var(--brand-accent)]",
+                    isSelected && "is-active"
+                  )}
                   aria-expanded={isSelected}
                   aria-controls={drawerId}
-                  onClick={() =>
-                    setSelectedTitle((current) => (current === project.title ? null : project.title))
-                  }
+                  onClick={() => handleSelect(project.title)}
                 >
                   <span>{project.title}</span>
                   {project.showGitHubStars && endpointStars ? (
-                    <span className="portfolio-other-project-stars" aria-label={`${endpointStars} GitHub stars`}>
+                    <span
+                      className="portfolio-other-project-stars"
+                      aria-label={`${endpointStars} GitHub stars`}
+                    >
                       <StarIcon aria-hidden="true" className="size-3 shrink-0" />
                       <span>{endpointStars}</span>
                     </span>
                   ) : null}
-                </button>
+                </Button>
               </Fragment>
             );
           })}
         </div>
       </div>
 
-      {activeProject ? (
-        <div id={drawerId} className="portfolio-other-project-drawer">
-          <div className="flex w-full flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-            <p className="text-type-ui leading-[1.5] text-muted-foreground">
-              <strong className="font-medium text-foreground">{activeProject.title}.</strong>{" "}
-              {activeProject.tagline}
-            </p>
-            <div className="portfolio-other-project-links">
-              <Link
-                href={activeProject.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="portfolio-project-source"
-              >
-                Source <ArrowUpRightIcon aria-hidden="true" className="size-3.5" />
-              </Link>
-              {activeProject.liveUrl ? (
-                <Link
-                  href={activeProject.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="portfolio-project-source"
-                >
-                  {activeProject.liveUrl.includes("sibapp") ? "SibApp" : "Live"}{" "}
-                  <ArrowUpRightIcon aria-hidden="true" className="size-3.5" />
-                </Link>
-              ) : null}
-            </div>
-          </div>
-          <ClarityLadderList ladder={activeProject.ladder} compact />
-          <div className="w-full pt-1">
-            <ProjectStackIcons stack={activeProject.stack} />
-          </div>
-        </div>
-      ) : null}
+      <Collapsible open={isOpen}>
+        <CollapsibleContent id={drawerId}>
+          {displayedProject ? (
+            <Card size="sm" className="portfolio-other-project-drawer mt-3 py-0">
+              <CardContent className="flex flex-col gap-3 px-4 py-3.5">
+                <div className="flex w-full flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                  <p className="text-type-ui leading-[1.5] text-muted-foreground">
+                    <strong className="font-medium text-foreground">
+                      {displayedProject.title}.
+                    </strong>{" "}
+                    {displayedProject.tagline}
+                  </p>
+                  <div className="portfolio-other-project-links">
+                    <Button variant="ghost" size="xs" asChild>
+                      <Link
+                        href={displayedProject.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Source
+                        <ArrowUpRightIcon aria-hidden="true" data-icon="inline-end" />
+                      </Link>
+                    </Button>
+                    {displayedProject.liveUrl ? (
+                      <Button variant="ghost" size="xs" asChild>
+                        <Link
+                          href={displayedProject.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {displayedProject.liveUrl.includes("sibapp") ? "SibApp" : "Live"}
+                          <ArrowUpRightIcon aria-hidden="true" data-icon="inline-end" />
+                        </Link>
+                      </Button>
+                    ) : null}
+                  </div>
+                </div>
+                <ClarityLadderList ladder={displayedProject.ladder} compact />
+                <div className="w-full pt-1">
+                  <ProjectStackIcons stack={displayedProject.stack} />
+                </div>
+              </CardContent>
+            </Card>
+          ) : null}
+        </CollapsibleContent>
+      </Collapsible>
     </div>
   );
 }

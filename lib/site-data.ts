@@ -7,7 +7,7 @@ export type ClarityLadder = {
 
 export type Experience = {
   title: string;
-  company: string;
+  company?: string;
   location: string;
   duration: string;
   /** Outcome-first bullets; emphasize metrics and constraints with **double asterisks**. */
@@ -60,8 +60,7 @@ export const education: Education = {
 
 export const experiences: Experience[] = [
   {
-    title: "Independent Developer",
-    company: "Self-employed",
+    title: "Indie Developer",
     location: "Karaj, Iran",
     duration: "Apr 2026 – Present",
     achievements: [

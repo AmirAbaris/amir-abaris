@@ -32,7 +32,7 @@ const linksChunk: KnowledgeChunk = {
 const experienceChunks: KnowledgeChunk[] = experiences.map((exp, i) => ({
   id: `experience-${i}`,
   text: stripMarkers(
-    `${exp.title} at ${exp.company} (${exp.location}), ${exp.duration}. ${exp.achievements.join(" ")}`,
+    `${exp.title}${exp.company ? ` at ${exp.company}` : ""} (${exp.location}), ${exp.duration}. ${exp.achievements.join(" ")}`,
   ),
 }));
 

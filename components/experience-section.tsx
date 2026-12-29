@@ -10,8 +10,12 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
-import { experiences } from "@/lib/site-data";
+import { experiences, type Experience } from "@/lib/site-data";
 import { cn } from "@/lib/utils";
+
+function getExperienceId(experience: Experience) {
+  return experience.company ?? experience.title;
+}
 
 export function ExperienceSection() {
   const [openCompanies, setOpenCompanies] = useState<string[]>([]);
@@ -19,7 +23,7 @@ export function ExperienceSection() {
   const allExpanded = openCompanies.length === experiences.length;
 
   const toggleAll = () => {
-    setOpenCompanies(allExpanded ? [] : experiences.map((exp) => exp.company));
+    setOpenCompanies(allExpanded ? [] : experiences.map(getExperienceId));
   };
 
   return (
@@ -46,11 +50,12 @@ export function ExperienceSection() {
       >
         {experiences.map((experience, index) => {
           const isCurrent = index === 0;
+          const experienceId = getExperienceId(experience);
 
           return (
             <AccordionItem
-              key={experience.company}
-              value={experience.company}
+              key={experienceId}
+              value={experienceId}
               className="border-[var(--border-subtle)] data-[state=open]:bg-transparent"
             >
               <AccordionTrigger className="px-4 py-3.5 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--band-warm)]">
@@ -67,12 +72,16 @@ export function ExperienceSection() {
                       <span className="font-sans text-type-ui font-medium tracking-[-0.01em] text-foreground">
                         {experience.title}
                       </span>
-                      <span className="mx-1.5 text-muted-foreground/60" aria-hidden="true">
-                        ·
-                      </span>
-                      <span className="font-sans text-type-ui font-normal text-muted-foreground">
-                        {experience.company}
-                      </span>
+                      {experience.company ? (
+                        <>
+                          <span className="mx-1.5 text-muted-foreground/60" aria-hidden="true">
+                            ·
+                          </span>
+                          <span className="font-sans text-type-ui font-normal text-muted-foreground">
+                            {experience.company}
+                          </span>
+                        </>
+                      ) : null}
                     </span>
                     <span className="shrink-0 whitespace-nowrap font-mono text-type-caption tabular-nums text-muted-foreground">
                       {experience.duration}

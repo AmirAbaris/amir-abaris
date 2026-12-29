@@ -86,10 +86,14 @@ export function buildHomeJsonLd() {
         },
         sameAs,
         knowsAbout: [...seoConfig.skills],
-        worksFor: {
-          "@type": "Organization",
-          name: currentRole.company,
-        },
+        ...(currentRole.company
+          ? {
+              worksFor: {
+                "@type": "Organization",
+                name: currentRole.company,
+              },
+            }
+          : {}),
         hasOccupation: {
           "@type": "Occupation",
           name: currentRole.title,

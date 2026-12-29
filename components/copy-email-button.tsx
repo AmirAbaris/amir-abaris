@@ -76,12 +76,12 @@ export function CopyEmailButton({ email, label = "Get in touch" }: CopyEmailButt
     <>
       <Button
         type="button"
-        variant="outline"
+        variant={copied ? "default" : "outline"}
         onClick={handleCopy}
         data-copied={copied ? "true" : "false"}
         title={`Copy ${email}`}
         aria-label={copied ? `Email copied: ${email}` : `${label} — copy ${email}`}
-        className="portfolio-button portfolio-button-secondary portfolio-copy-button"
+        className="portfolio-button portfolio-button-secondary portfolio-copy-button data-[copied=true]:border-primary data-[copied=true]:bg-primary data-[copied=true]:text-primary-foreground data-[copied=true]:hover:bg-primary data-[copied=true]:hover:text-primary-foreground"
       >
         <span className="portfolio-copy-label-stack">
           <span className="portfolio-copy-layer portfolio-copy-layer-idle" aria-hidden={copied}>

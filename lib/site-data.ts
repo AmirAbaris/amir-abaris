@@ -60,7 +60,7 @@ export const education: Education = {
 
 export const experiences: Experience[] = [
   {
-    title: "Indie Developer",
+    title: "Product Engineer",
     location: "Karaj, Iran",
     duration: "Apr 2026 – Present",
     achievements: [

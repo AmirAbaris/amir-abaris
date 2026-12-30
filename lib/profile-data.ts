@@ -30,7 +30,7 @@ export const profile = {
     x: "https://x.com/abaris_aa",
     youtube: "https://www.youtube.com/@abaris-aa",
     resume:
-      "https://7lg03ct7vc.ufs.sh/f/PyyzXFE2HKsLgca6r15uEKZ7XsqaDJz6Sc4NY198rl2jtHUe",
+      "https://7lg03ct7vc.ufs.sh/f/PyyzXFE2HKsLCmlIsvXjNvAl2DRyo80sC76rPFXxKikgGaE5",
   },
 } as const;
 

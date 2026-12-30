@@ -39,7 +39,7 @@ const experienceChunks: KnowledgeChunk[] = experiences.map((exp, i) => ({
 const projectChunks: KnowledgeChunk[] = projects.map((project, i) => ({
   id: `project-${i}`,
   text: stripMarkers(
-    `Project "${project.title}" (${project.year}): ${project.tagline}. Role: ${project.role}. Stack: ${project.stack.join(", ")}. Problem: ${project.ladder.problem} Decision: ${project.ladder.decision} Result: ${project.ladder.result} Source: ${project.repoUrl}.${project.liveUrl ? ` Live: ${project.liveUrl}.` : ""}`,
+    `Project "${project.title}" (${project.year}): ${project.tagline}. Role: ${project.role}. Stack: ${project.stack.join(", ")}. Problem: ${project.ladder.problem} Decision: ${project.ladder.decision} Result: ${project.ladder.result}${project.repoUrl ? ` Source: ${project.repoUrl}.` : ""}${project.liveUrl ? ` Live: ${project.liveUrl}.` : ""}`,
   ),
 }));
 

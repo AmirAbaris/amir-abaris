@@ -3,6 +3,8 @@ import Image from "next/image";
 import { skillIcons } from "@/lib/skills-data";
 
 const extraTechIcons: Record<string, string> = {
+  "React Native": "reactnative",
+  Zustand: "zustand",
   "Vercel AI SDK": "vercel",
   "Vercel Eve": "vercel",
   "Drizzle ORM": "drizzle",

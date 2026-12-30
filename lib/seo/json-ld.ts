@@ -113,8 +113,10 @@ export function buildHomeJsonLd() {
             "@type": "SoftwareApplication",
             name: project.title,
             description: project.tagline,
-            url: project.repoUrl,
-            codeRepository: project.repoUrl,
+            ...(project.liveUrl ?? project.repoUrl
+              ? { url: project.liveUrl ?? project.repoUrl }
+              : {}),
+            ...(project.repoUrl ? { codeRepository: project.repoUrl } : {}),
             applicationCategory: "WebApplication",
             operatingSystem: "Web",
             datePublished: project.year,

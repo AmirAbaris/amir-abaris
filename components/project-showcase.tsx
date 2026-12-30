@@ -19,7 +19,9 @@ import {
 
 import { ClarityLadderList } from "@/components/clarity-ladder";
 import { DifflyIcon } from "@/components/diffly-icon";
+import { MelkbotIcon } from "@/components/melkbot-icon";
 import { MetricText } from "@/components/metric-text";
+import { ProjectGalleryStage } from "@/components/project-gallery-stage";
 import { ProjectStackIcons } from "@/components/project-stack-icons";
 import { ProjectVideoStage } from "@/components/project-video-stage";
 import { Badge } from "@/components/ui/badge";
@@ -44,6 +46,7 @@ const fallbackIcons = [Code2Icon, CalendarDaysIcon, WandSparklesIcon, BotIcon];
 
 function getProjectIcon(title: string, index: number) {
   const normalized = title.toLowerCase();
+  if (normalized.includes("melkbot")) return MelkbotIcon;
   if (normalized.includes("diffly")) return DifflyIcon;
   if (normalized.includes("webhook")) return WebhookIcon;
   if (normalized.includes("rag")) return SearchCodeIcon;
@@ -124,12 +127,14 @@ function ProjectShowcaseActions({
             </Link>
           </Button>
         ) : null}
-        <Button variant="ghost" size="sm" asChild>
-          <Link href={project.repoUrl} target="_blank" rel="noopener noreferrer">
-            View source
-            <ArrowUpRightIcon aria-hidden="true" data-icon="inline-end" />
-          </Link>
-        </Button>
+        {project.repoUrl ? (
+          <Button variant="ghost" size="sm" asChild>
+            <Link href={project.repoUrl} target="_blank" rel="noopener noreferrer">
+              View source
+              <ArrowUpRightIcon aria-hidden="true" data-icon="inline-end" />
+            </Link>
+          </Button>
+        ) : null}
       </div>
       <CollapsibleTrigger asChild>
         <Button
@@ -158,8 +163,8 @@ export function FeaturedProjectCard({
   index: number;
 }) {
   const Icon = getProjectIcon(project.title, index);
-  const isFlagship = Boolean(project.demo);
-  const primaryLabel = project.installCommand ? "Read docs" : "Live site";
+  const isFlagship = Boolean(project.stage);
+  const primaryLabel = project.liveLabel ?? "Live site";
 
   return (
     <Collapsible asChild>
@@ -197,9 +202,16 @@ export function FeaturedProjectCard({
           </CardContent>
         ) : null}
 
-        {project.demo ? (
+        {project.stage ? (
           <CardContent className="portfolio-showcase-stage px-0">
-            <ProjectVideoStage demo={project.demo} />
+            {project.stage.kind === "video" ? (
+              <ProjectVideoStage demo={project.stage.demo} />
+            ) : (
+              <ProjectGalleryStage
+                screenshots={project.stage.screenshots}
+                label={project.stage.label}
+              />
+            )}
           </CardContent>
         ) : null}
 

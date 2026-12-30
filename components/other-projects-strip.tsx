@@ -93,16 +93,18 @@ export function OtherProjectsStrip({
                     {displayedProject.tagline}
                   </p>
                   <div className="portfolio-other-project-links">
-                    <Button variant="ghost" size="xs" asChild>
-                      <Link
-                        href={displayedProject.repoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        Source
-                        <ArrowUpRightIcon aria-hidden="true" data-icon="inline-end" />
-                      </Link>
-                    </Button>
+                    {displayedProject.repoUrl ? (
+                      <Button variant="ghost" size="xs" asChild>
+                        <Link
+                          href={displayedProject.repoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Source
+                          <ArrowUpRightIcon aria-hidden="true" data-icon="inline-end" />
+                        </Link>
+                      </Button>
+                    ) : null}
                     {displayedProject.liveUrl ? (
                       <Button variant="ghost" size="xs" asChild>
                         <Link
@@ -110,7 +112,7 @@ export function OtherProjectsStrip({
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          {displayedProject.liveUrl.includes("sibapp") ? "SibApp" : "Live"}
+                          {displayedProject.liveLabel ?? "Live"}
                           <ArrowUpRightIcon aria-hidden="true" data-icon="inline-end" />
                         </Link>
                       </Button>

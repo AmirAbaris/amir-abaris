@@ -22,6 +22,18 @@ export type ProjectDemo = {
   label: string;
 };
 
+export type ProjectScreenshot = {
+  src: string;
+  alt: string;
+  caption: string;
+  width: number;
+  height: number;
+};
+
+export type ProjectStage =
+  | { kind: "video"; demo: ProjectDemo }
+  | { kind: "gallery"; screenshots: ProjectScreenshot[]; label: string };
+
 export type Project = {
   title: string;
   tagline: string;
@@ -30,16 +42,12 @@ export type Project = {
   tier: "featured" | "other";
   stack: string[];
   ladder: ClarityLadder;
-  repoUrl: string;
-  /** Optional link to a live site or app store listing for the project. */
+  repoUrl?: string;
   liveUrl?: string;
-  /** Single high-signal metric or status badge shown in the card header. */
+  liveLabel?: string;
   proof?: string;
-  /** Optional copyable install command for developer libraries. */
   installCommand?: string;
-  /** Optional muted product walkthrough video shown as the flagship stage. */
-  demo?: ProjectDemo;
-  /** Show the public repository star count only when it adds useful context. */
+  stage?: ProjectStage;
   showGitHubStars?: boolean;
   previewImage?: string;
 };
@@ -104,6 +112,55 @@ export const experiences: Experience[] = [
 
 export const projects: Project[] = [
   {
+    title: "Melkbot",
+    tagline:
+      "B2B real-estate agent network on Cafe Bazaar with voice-first requests, regional feeds, and instant deal handoff",
+    year: "2025",
+    role: "Frontend Engineer · MelkPro (Contract)",
+    tier: "featured",
+    proof: "100+ B2B installs",
+    stack: ["Expo", "React Native", "TypeScript", "Next.js", "TanStack Query", "Zustand"],
+    ladder: {
+      problem:
+        "Regional real-estate agents trade listings across noisy messaging groups where deals get buried and map browsing lags on mobile.",
+      decision:
+        "Built the **Expo / React Native** mobile app and B2C **Next.js** web app from a shared UI library, with **viewport-based map fetching** (TanStack Query + Zustand) and **active-chat notification suppression**.",
+      result:
+        "Shipped to **100+ active B2B installs** on **Cafe Bazaar**, giving agents voice-recorded property requests, real-time regional feeds, and cross-screen read sync.",
+    },
+    liveUrl: "https://cafebazaar.ir/app/com.melkbot.android?l=en",
+    liveLabel: "Cafe Bazaar",
+    previewImage: "/images/melkbot/feed.jpg",
+    stage: {
+      kind: "gallery",
+      label:
+        "Melkbot mobile app screens showing regional property feed, voice request capture, and listing detail with audio notes",
+      screenshots: [
+        {
+          src: "/images/melkbot/feed.jpg",
+          alt: "Melkbot regional property feed showing live agent listings and filters",
+          caption: "Live regional feed",
+          width: 864,
+          height: 1821,
+        },
+        {
+          src: "/images/melkbot/voice-request.jpg",
+          alt: "Melkbot voice-first property request capture screen with audio recorder",
+          caption: "Voice-first request",
+          width: 864,
+          height: 1821,
+        },
+        {
+          src: "/images/melkbot/listing-detail.jpg",
+          alt: "Melkbot listing detail screen with property specs and embedded audio notes",
+          caption: "Listing detail & audio",
+          width: 941,
+          height: 1672,
+        },
+      ],
+    },
+  },
+  {
     title: "Diffly",
     tagline: "Agentic code-review arena with a streaming AI coach and deterministic PR scoring",
     year: "2026",
@@ -129,12 +186,15 @@ export const projects: Project[] = [
     },
     repoUrl: "https://github.com/AmirAbaris/diffly",
     liveUrl: "https://diffly-sigma.vercel.app",
-    demo: {
-      src: "https://ytl5th3czs2wdcnx.public.blob.vercel-storage.com/videos/diffly-demo.mp4?v=2",
-      poster: "/videos/diffly-poster.jpg",
-      width: 1280,
-      height: 800,
-      label: "Diffly walkthrough showing code-review diff flagging, deterministic scoring, and Agent Coach",
+    stage: {
+      kind: "video",
+      demo: {
+        src: "https://ytl5th3czs2wdcnx.public.blob.vercel-storage.com/videos/diffly-demo.mp4?v=2",
+        poster: "/videos/diffly-poster.jpg",
+        width: 1280,
+        height: 800,
+        label: "Diffly walkthrough showing code-review diff flagging, deterministic scoring, and Agent Coach",
+      },
     },
   },
   {
@@ -154,6 +214,7 @@ export const projects: Project[] = [
     },
     repoUrl: "https://github.com/AmirAbaris/webhook-kit",
     liveUrl: "https://webhook-kit.vercel.app",
+    liveLabel: "Read docs",
     installCommand: "npm i @amirabaris/webhook-kit",
   },
   {
@@ -264,5 +325,6 @@ export const projects: Project[] = [
     },
     repoUrl: "https://github.com/AmirAbaris/Parked",
     liveUrl: "https://sibapp.com/applications/parked",
+    liveLabel: "SibApp",
   },
 ];
